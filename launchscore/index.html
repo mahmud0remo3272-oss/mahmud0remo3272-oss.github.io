@@ -696,6 +696,7 @@ body.partners .pricing{grid-template-columns:repeat(2,1fr);max-width:760px;margi
 .hero.photo .wrap>div>*:nth-child(4){animation-delay:.36s}.hero.photo .wrap>div>*:nth-child(5){animation-delay:.5s}
 .hero.photo .sky i{animation:ls-drift 45s ease-in-out infinite alternate;will-change:transform,opacity}
 .scroll-cue{position:absolute;left:50%;bottom:18px;width:26px;height:40px;border:2px solid rgba(255,255,255,.55);border-radius:14px;animation:ls-bob 2.2s ease-in-out infinite;z-index:1}
+@media(max-width:640px){.scroll-cue{display:none}}
 .scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff}
 .hero-cta .btn-sky{position:relative;overflow:hidden}
 .hero-cta .btn-sky::after,#toBot::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:ls-shine 5s ease-in-out infinite 1.5s;pointer-events:none}
