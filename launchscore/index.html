@@ -166,7 +166,11 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .seg label{text-align:center;font-size:14px;font-weight:700;padding:9px 6px;border-radius:9px;cursor:pointer;color:var(--muted)}
 .seg input:checked+label{background:var(--brand);color:var(--brand-ink)}
 .seg input:focus-visible+label{outline:3px solid var(--sky)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.two-top{align-items:start}
+.stepn{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-size:12px;font-weight:800;margin-right:8px;vertical-align:1px}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:-2px 3.6em 0 0}
+.seg-h label{padding:8px 4px;line-height:1.25}.seg-h label b{display:block}.seg-h label small{display:block;font-size:11.5px;font-weight:600;opacity:.85;margin-top:2px}
+.unit{position:relative}.unit input{padding-right:74px}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;color:var(--muted);pointer-events:none}
 .result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .result-head h3{font-size:22px}
 .result-head p{color:var(--muted);font-size:14px;margin-top:4px}
@@ -799,33 +803,35 @@ body:not(.partners) .p-only{display:none!important}body.partners .c-only{display
     <div class="sec-head rv"><span class="kicker" data-i18n="c_k">Быстрый расчёт</span><h2 data-i18n="c_t">Прикиньте шанс за минуту</h2><p data-i18n="c_p">Упрощённая модель. Точный ответ даст отчёт.</p></div>
     <div class="tool">
       <form class="panel" id="demoForm" aria-label="Calculator">
-        <div class="field"><label for="bizType" data-i18n="l_biz">Вид бизнеса</label>
-          <select id="bizType">
-            <option value="bakery" selected data-i18n="b_bakery">Пекарня</option>
+        <div class="field"><label for="bizType"><span class="stepn" aria-hidden="true">1</span><span data-i18n="l_biz">Что открываете?</span></label>
+          <select id="bizType"><option value="bakery" selected data-i18n="b_bakery">Пекарня</option>
             <option value="coffee" data-i18n="b_coffee">Кофейня</option>
             <option value="pharmacy" data-i18n="b_pharmacy">Аптека</option>
             <option value="copy" data-i18n="b_copy">Копицентр</option>
             <option value="beauty" data-i18n="b_beauty">Салон красоты</option>
-            <option value="clothes" data-i18n="b_clothes">Магазин одежды</option><option value="fastfood" data-i18n="b_fastfood">Фастфуд</option><option value="grocery" data-i18n="b_grocery">Продукты</option><option value="carwash" data-i18n="b_carwash">Автомойка</option><option value="phones" data-i18n="b_phones">Телефоны и аксессуары</option>
-          </select></div>
-        <div class="field"><label for="city" data-i18n="l_city">Город</label>
-          <select id="city">
-            <option value="tashkent" selected data-i18n="c_tashkent">Ташкент</option>
+            <option value="clothes" data-i18n="b_clothes">Магазин одежды</option><option value="fastfood" data-i18n="b_fastfood">Фастфуд</option><option value="grocery" data-i18n="b_grocery">Продукты</option><option value="carwash" data-i18n="b_carwash">Автомойка</option><option value="phones" data-i18n="b_phones">Телефоны и аксессуары</option></select></div>
+        <div class="field"><label for="city"><span class="stepn" aria-hidden="true">2</span><span data-i18n="l_city">В каком городе?</span></label>
+          <select id="city"><option value="tashkent" selected data-i18n="c_tashkent">Ташкент</option>
             <option value="jizzakh" data-i18n="c_jizzakh">Джизак</option>
             <option value="samarkand" data-i18n="c_samarkand">Самарканд</option>
-            <option value="namangan" data-i18n="c_namangan">Наманган</option>
-          </select></div>
-        <div class="field"><label for="comp" data-i18n="l_comp">Похожих точек в радиусе 500 м</label>
-          <div class="range-row"><input type="range" id="comp" min="0" max="10" value="5"><output id="compOut" for="comp">5</output></div></div>
-        <div class="field"><span class="flabel" id="trafficLbl" data-i18n="l_traffic">Поток людей</span>
-          <div class="seg" role="radiogroup" aria-labelledby="trafficLbl">
-            <input type="radio" name="traffic" id="t1" value="low"><label for="t1" data-i18n="t_low">Мало</label>
-            <input type="radio" name="traffic" id="t2" value="mid" checked><label for="t2" data-i18n="t_mid">Средне</label>
-            <input type="radio" name="traffic" id="t3" value="high"><label for="t3" data-i18n="t_high">Много</label>
+            <option value="namangan" data-i18n="c_namangan">Наманган</option></select></div>
+        <div class="field"><label for="comp"><span class="stepn" aria-hidden="true">3</span><span data-i18n="l_comp">Сколько таких же точек рядом?</span></label>
+          <span class="hint" id="compHint" data-i18n="h_comp">В радиусе 500 м — это 5–7 минут пешком. Посчитайте на Яндекс Картах или 2GIS.</span>
+          <div class="range-row"><input type="range" id="comp" min="0" max="10" value="5" aria-describedby="compHint"><output id="compOut" for="comp">5</output></div>
+          <div class="ticks" aria-hidden="true"><span>0</span><span>5</span><span>10+</span></div></div>
+        <div class="field"><span class="flabel" id="trafficLbl"><span class="stepn" aria-hidden="true">4</span><span data-i18n="l_traffic">Сколько людей проходит мимо?</span></span>
+          <div class="seg seg-h" role="radiogroup" aria-labelledby="trafficLbl">
+            <input type="radio" name="traffic" id="t1" value="low"><label for="t1"><b data-i18n="t_low">Мало</b><small data-i18n="t_low_h">тихая улица</small></label>
+            <input type="radio" name="traffic" id="t2" value="mid" checked><label for="t2"><b data-i18n="t_mid">Средне</b><small data-i18n="t_mid_h">жилой район</small></label>
+            <input type="radio" name="traffic" id="t3" value="high"><label for="t3"><b data-i18n="t_high">Много</b><small data-i18n="t_high_h">рынок, метро, вуз</small></label>
           </div></div>
-        <div class="two">
-          <div class="field" style="margin-bottom:0"><label for="budget" data-i18n="l_budget">Бюджет, млн сум</label><input type="number" id="budget" min="5" max="2000" step="5" value="80"></div>
-          <div class="field" style="margin-bottom:0"><label for="rent" data-i18n="l_rent">Аренда/мес, млн</label><input type="number" id="rent" min="0" max="200" step="0.5" value="6"></div>
+        <div class="two two-top">
+          <div class="field" style="margin-bottom:0"><label for="budget"><span class="stepn" aria-hidden="true">5</span><span data-i18n="l_budget">Деньги на открытие</span></label>
+            <div class="unit"><input type="number" id="budget" min="5" max="2000" step="5" value="80" aria-describedby="budgetHint"><span data-i18n="u_mln">млн сум</span></div>
+            <span class="hint" id="budgetHint" data-i18n="h_budget">ремонт, оборудование, первый товар</span></div>
+          <div class="field" style="margin-bottom:0"><label for="rent"><span class="stepn" aria-hidden="true">6</span><span data-i18n="l_rent">Аренда в месяц</span></label>
+            <div class="unit"><input type="number" id="rent" min="0" max="200" step="0.5" value="6" aria-describedby="rentHint"><span data-i18n="u_mln">млн сум</span></div>
+            <span class="hint" id="rentHint" data-i18n="h_rent">своё помещение — поставьте 0</span></div>
         </div>
       </form>
       <div class="panel" aria-live="polite">
@@ -1133,7 +1139,7 @@ body:not(.partners) .p-only{display:none!important}body.partners .c-only{display
         <div id="bizFields">
           <div class="two">
             <div class="row"><label for="oBiz" data-i18n="o_biz">Бизнес</label><select id="oBiz"><option value="bakery" data-i18n="b_bakery">Пекарня</option><option value="coffee" data-i18n="b_coffee">Кофейня</option><option value="pharmacy" data-i18n="b_pharmacy">Аптека</option><option value="copy" data-i18n="b_copy">Копицентр</option><option value="beauty" data-i18n="b_beauty">Салон красоты</option><option value="clothes" data-i18n="b_clothes">Магазин одежды</option><option value="fastfood" data-i18n="b_fastfood">Фастфуд</option><option value="grocery" data-i18n="b_grocery">Продукты</option><option value="carwash" data-i18n="b_carwash">Автомойка</option><option value="phones" data-i18n="b_phones">Телефоны и аксессуары</option><option value="other" data-i18n="b_other">Другое</option></select></div>
-            <div class="row"><label for="oBudget" data-i18n="l_budget">Бюджет, млн сум</label><input id="oBudget" type="number" min="0" step="5" placeholder="80"></div>
+            <div class="row"><label for="oBudget" data-i18n="o_budget">Бюджет, млн сум</label><input id="oBudget" type="number" min="0" step="5" placeholder="80"></div>
           </div>
           <div class="row" style="margin-top:14px"><label for="oAddr" data-i18n="o_addr">Город и адрес</label><input id="oAddr" type="text" placeholder="Ташкент, Чиланзар, ул. Бунёдкор, 12" data-i18n-ph="o_addr_ph"></div>
         </div>
@@ -1193,8 +1199,8 @@ s2:{uz:'Tahlil',en:'Analysis'},s2p:{uz:'Raqobatchilar, talab, ijara, koʻchani j
 s3:{uz:'Hisobot',en:'Report'},s3p:{uz:'Omon qolish ehtimoli, oʻzini oqlash, maslahat va biznes-reja.',en:'Survival score, payback, advice and a business plan.'},s3t:{uz:'Telegram yoki PDF',en:'Telegram or PDF'},
 s4:{uz:'Pul',en:'Funding'},s4p:{uz:'Roziligingiz bilan loyihani bank yoki investorlarga yuboramiz.',en:'With your consent, we pass the project to banks or investors.'},s4t:{uz:'Ehtimol yuqori boʻlsa',en:'If the score is high'},
 c_k:{uz:'Tezkor hisob',en:'Quick estimate'},c_t:{uz:'Bir daqiqada ehtimolni baholang',en:'Estimate your odds in a minute'},c_p:{uz:'Soddalashtirilgan model. Aniq javobni hisobot beradi.',en:'A simplified model. The report gives the exact answer.'},
-l_biz:{uz:'Biznes turi',en:'Business type'},l_city:{uz:'Shahar',en:'City'},l_comp:{uz:'500 m radiusdagi oʻxshash nuqtalar',en:'Similar shops within 500 m'},l_traffic:{uz:'Odamlar oqimi',en:'Foot traffic'},t_low:{uz:'Kam',en:'Low'},t_mid:{uz:'Oʻrtacha',en:'Medium'},t_high:{uz:'Koʻp',en:'High'},
-l_budget:{uz:'Byudjet, mln soʻm',en:'Budget, M UZS'},l_rent:{uz:'Ijara/oy, mln',en:'Rent/month, M'},
+l_biz:{uz:'Nima ochmoqchisiz?',en:'What are you opening?'},l_city:{uz:'Qaysi shaharda?',en:'Which city?'},l_comp:{uz:'Yaqinda shunday nuqtalar nechta?',en:'How many similar shops nearby?'},l_traffic:{uz:'Yonidan qancha odam oʻtadi?',en:'How many people walk past?'},h_comp:{uz:'500 m radiusda — bu piyoda 5–7 daqiqa. Yandex Xaritalar yoki 2GIS’da sanang.',en:'Within 500 m, about a 5–7 minute walk. Count them on Yandex Maps or 2GIS.'},t_low_h:{uz:'tinch koʻcha',en:'quiet street'},t_mid_h:{uz:'turar-joy hududi',en:'residential area'},t_high_h:{uz:'bozor, metro, OTM',en:'market, metro, university'},o_budget:{uz:'Byudjet, mln soʻm',en:'Budget, M UZS'},u_mln:{uz:'mln soʻm',en:'M UZS'},h_budget:{uz:'taʼmir, uskunalar, birinchi tovar',en:'renovation, equipment, first stock'},h_rent:{uz:'oʻz binongiz boʻlsa — 0 qoʻying',en:'own premises — enter 0'},t_low:{uz:'Kam',en:'Low'},t_mid:{uz:'Oʻrtacha',en:'Medium'},t_high:{uz:'Koʻp',en:'High'},
+l_budget:{uz:'Ochish uchun pul',en:'Money to open'},l_rent:{uz:'Oylik ijara',en:'Monthly rent'},
 b_bakery:{uz:'Novvoyxona',en:'Bakery'},b_coffee:{uz:'Qahvaxona',en:'Coffee shop'},b_pharmacy:{uz:'Dorixona',en:'Pharmacy'},b_copy:{uz:'Nusxa markazi',en:'Copy center'},b_beauty:{uz:'Goʻzallik saloni',en:'Beauty salon'},b_clothes:{uz:'Kiyim doʻkoni',en:'Clothing store'},b_other:{uz:'Boshqa',en:'Other'},b_fastfood:{uz:'Fastfud',en:'Fast food'},b_grocery:{uz:'Oziq-ovqat',en:'Grocery'},b_carwash:{uz:'Avtoyuvish',en:'Car wash'},b_phones:{uz:'Telefon va aksessuarlar',en:'Phones & accessories'},nav_back:{uz:'← Tadbirkorlarga',en:'← For entrepreneurs'},nav_sample:{uz:'Hisobot namunasi',en:'Sample report'},nav_partners:{uz:'Hamkorlarga',en:'Partners'},pt_t:{uz:'Banklar, MMT va investorlar uchun LaunchScore',en:'LaunchScore for banks, MFIs and investors'},pt_p:{uz:'Ochilishdan oldin tekshirilgan kichik biznes loyihalari, mahalliy maʼlumotlar boʻyicha 0–100 risk bahosi bilan. Bank uchun — 10 ta ariza bepul pilot.',en:'Small-business projects checked before launch, with a 0–100 risk score from local data. Free 10-application pilot for banks.'},pt_b3:{uz:'Hamkorlikni muhokama qilish',en:'Discuss a partnership'},iv_soon:{uz:'Vitrina birinchi tekshirilgan loyihalardan keyin ochiladi. Hozir investorlar roʻyxatini yigʻmoqdamiz.',en:'The showcase opens after the first verified projects. We are building the investor list now.'},c_bot:{uz:'Telegram’da davom etish',en:'Continue on Telegram'},tr_k:{uz:'Hisobotlarni kim tayyorlaydi',en:'Who prepares the reports'},tr_t:{uz:'Maxmud Burxanov, LaunchScore asoschisi',en:'Maxmud Burxanov, founder of LaunchScore'},tr_p:{uz:'Har bir hisobotni ochiq v1.0 metodikasi boʻyicha oʻzim hisoblayman: xaritalarda raqobatchilarni, eʼlonlarda ijarani va tuman statistikasini koʻraman. Manbalar va farazlar hisobotda koʻrsatiladi. Oʻzini oʻzi band qilgan shaxs sifatida rasmiy ishlayman, toʻlov — ommaviy oferta boʻyicha.',en:'I calculate every report myself using the open methodology v1.0: competitors on maps, rent from listings and district statistics. Sources and assumptions are listed in the report. I work officially as a self-employed person; payment follows the public offer.'},tr_b1:{uz:'✓ Oʻzini oʻzi band qilgan shaxs, guvohnoma № 0015075185',en:'✓ Registered self-employed, certificate № 0015075185'},tr_b2:{uz:'✓ Ommaviy oferta',en:'✓ Public offer'},tr_b3:{uz:'✓ Muddatga ulgurmasak — pul qaytariladi',en:'✓ Refund if we miss the deadline'},tr_pdf_ru:{uz:'Hisobot namunasi PDF (RU)',en:'Sample report PDF (RU)'},tr_pdf_uz:{uz:'Hisobot namunasi PDF (UZ)',en:'Sample report PDF (UZ)'},tr_note:{uz:'Namunada — Toshkentdagi xayoliy qahvaxona; haqiqiy hisobot shunday koʻrinadi.',en:'The sample uses a fictional coffee shop in Tashkent; a real report looks like this.'},
 c_tashkent:{uz:'Toshkent',en:'Tashkent'},c_jizzakh:{uz:'Jizzax',en:'Jizzakh'},c_samarkand:{uz:'Samarqand',en:'Samarkand'},c_namangan:{uz:'Namangan',en:'Namangan'},
 res_sub:{uz:'Dastlabki hisob',en:'Preliminary estimate'},m_clients:{uz:'Kunlik xaridorlar',en:'Customers per day'},m_rev:{uz:'Oylik tushum',en:'Monthly revenue'},m_profit:{uz:'Oylik foyda',en:'Monthly profit'},
@@ -1324,7 +1330,7 @@ function calc(){
   var d=D[lang], t=T[$('bizType').value], k=C[$('city').value], comp=+$('comp').value;
   var trf=(document.querySelector('input[name=traffic]:checked')||{}).value||'mid';
   var budget=Math.max(1,+$('budget').value||0), rent=Math.max(0,+$('rent').value||0);
-  $('compOut').textContent=comp;
+  $('compOut').textContent=comp>=10?'10+':comp;
   var clients=TR[trf]*t.f*k/(1+comp*0.35), rev=clients*t.check*30/1000, profit=rev*t.m-rent;
   var payback=profit>0?budget/profit:Infinity, bonus=trf==='high'?6:trf==='low'?-6:0;
   var score=profit<=0?6:Math.round(Math.max(5,Math.min(97,100-payback*1.5-comp*3+bonus)));
