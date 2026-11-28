@@ -671,15 +671,23 @@ body:not(.partners) .p-only{display:none!important}body.partners .c-only{display
 .trust{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;max-width:880px;margin:0 auto}
 .trust .av{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#8b97ff,#2f3cb8);color:#fff;display:grid;place-items:center;font-weight:800;font-size:30px}
 .trust h3{margin:0 0 6px}.trust p{margin:0;color:var(--muted)}.trust .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.trust .badges span{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--line)}
-@media(max-width:640px){.trust{grid-template-columns:1fr;text-align:center}.trust .av{margin:0 auto}.trust .acts,.trust .badges{justify-content:center}}/* photo hero: our own Tashkent photo (Unsplash licence, free for commercial use) */
-.hero.photo{background:linear-gradient(180deg,rgba(12,16,34,.62) 0%,rgba(12,16,34,.38) 30%,rgba(12,16,34,.60) 62%,#121826 100%),url(hero-tashkent.jpg) center 30%/cover no-repeat!important;min-height:min(86vh,800px);display:flex;align-items:center}
-.hero.photo::before,.hero.photo .orb,.hero.photo .rc-wrap{display:none!important}
+@media(max-width:640px){.trust{grid-template-columns:1fr;text-align:center}.trust .av{margin:0 auto}.trust .acts,.trust .badges{justify-content:center}}/* photo hero: our own Tashkent photo (Unsplash licence, free for commercial use).
+   Lighting follows the visitor's clock: JS sets --br/--sat (photo), --a1..--a3 (navy veil), --warm (sunrise/sunset glow). */
+.hero.photo{background:#121826!important;min-height:min(86vh,800px);display:flex;align-items:center;isolation:isolate;
+  --br:.9;--sat:1;--a1:.5;--a2:.45;--a3:.62;--warm:0}
+.hero.photo::before{display:block!important;content:"";position:absolute;inset:0;z-index:-2;opacity:1!important;
+  background:url(hero-tashkent.jpg) center 30%/cover no-repeat!important;filter:brightness(var(--br)) saturate(var(--sat)) sepia(var(--sep,0));transition:filter 3s linear}
+.hero.photo::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity 3s;
+  background:radial-gradient(120% 55% at 50% 38%,rgba(255,146,84,var(--warm)),transparent 70%),
+  linear-gradient(180deg,rgba(12,16,34,var(--a1)) 0%,rgba(12,16,34,var(--a2)) 30%,rgba(12,16,34,var(--a3)) 62%,#121826 100%)}
+.hero.photo .orb,.hero.photo .rc-wrap{display:none!important}
 .hero.photo .wrap{grid-template-columns:1fr!important;justify-items:center;text-align:center;padding-block:88px 64px;width:100%}
-.hero.photo h1{font-size:clamp(38px,6.4vw,76px);max-width:12em;margin-inline:auto;text-shadow:0 2px 28px rgba(0,0,0,.35)}
-.hero.photo .lead{margin-inline:auto;max-width:34em;color:#eef0ff;text-shadow:0 1px 16px rgba(0,0,0,.4)}
+.hero.photo h1{font-size:clamp(38px,6.4vw,76px);max-width:12em;margin-inline:auto;text-shadow:0 2px 28px rgba(0,0,0,.4)}
+.hero.photo .lead{margin-inline:auto;max-width:34em;color:#eef0ff;text-shadow:0 1px 16px rgba(0,0,0,.45)}
 .hero.photo .hero-cta{justify-content:center}
 .hero.photo .hero-facts{border:1px solid rgba(255,255,255,.16);background:rgba(16,22,46,.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:18px;padding:18px 26px;max-width:760px;margin:40px auto 0;text-align:left;width:100%}
-@media(max-width:640px){.hero.photo{background:linear-gradient(180deg,rgba(12,16,34,.62) 0%,rgba(12,16,34,.38) 30%,rgba(12,16,34,.60) 62%,#121826 100%),url(hero-tashkent-m.jpg) center top/cover no-repeat!important;min-height:auto}.hero.photo .wrap{padding-block:56px 36px}.hero.photo .hero-facts{padding:14px 18px}}
+@media(max-width:640px){.hero.photo{min-height:auto}.hero.photo::before{background-image:url(hero-tashkent-m.jpg)!important;background-position:center top!important}.hero.photo .wrap{padding-block:56px 36px}.hero.photo .hero-facts{padding:14px 18px}}
+@media (prefers-reduced-motion:reduce){.hero.photo::before,.hero.photo::after{transition:none}}
 </style>
 
 <header class="hdr">
@@ -1386,6 +1394,16 @@ var LS_API='https://launchscore-api.kfu-work-api.workers.dev';
 // funnel events (no personal data): calculator used, bot opened, sample PDF, partners view, request sent → /stats in the bot
 var evSent={};function ev(name){if(evSent[name]||!/github\.io$/.test(location.hostname))return;evSent[name]=1;try{var body=JSON.stringify({path:'ev/'+name,src:'site'});if(navigator.sendBeacon)navigator.sendBeacon(LS_API+'/hit',body);else fetch(LS_API+'/hit',{method:'POST',body:body,keepalive:true});}catch(e){}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;if(/t\.me\/LaunchScore_bot/.test(a.href))ev('bot');var n=a.getAttribute('data-ev');if(n)ev(n);});
+// hero lighting follows the real time of day (visitor's clock; Tashkent sunrise/sunset by season). ?t=HH:MM previews a time.
+(function(){var h=document.querySelector('.hero.photo');if(!h)return;
+  function sky(){var d=new Date(),q=location.search.match(/[?&]t=(\d{1,2}):(\d{2})/),hr=q?(+q[1])+(+q[2])/60:d.getHours()+d.getMinutes()/60;
+    var doy=(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5;
+    var len=12+3*Math.sin(2*Math.PI*(doy-80)/365),noon=12.5,rise=noon-len/2,set=noon+len/2; // ~9h winter, ~15h summer at 41°N
+    var x=(hr-(rise-1.1))/((set+1.1)-(rise-1.1)),L=x<=0||x>=1?0:Math.pow(Math.sin(Math.PI*x),.6); // 0 night … 1 midday
+    var W=Math.min(1,Math.max(0,1-Math.abs(hr-rise-.2)/1.6)+Math.max(0,1-Math.abs(hr-set+.2)/1.6)); // golden hours
+    var v={'--br':(.55+.5*L).toFixed(3),'--sat':(.6+.45*L+.3*W).toFixed(3),'--sep':(.35*W).toFixed(3),'--a1':(.6-.34*L).toFixed(3),'--a2':(.58-.26*L).toFixed(3),'--a3':(.74-.16*L).toFixed(3),'--warm':(.55*W).toFixed(3)};
+    for(var k in v)h.style.setProperty(k,v[k]);}
+  sky();setInterval(sky,60000);})();
 // two views on one page: entrepreneurs by default, partners for #partners and the partner sections
 var P_IDS=['partners','roles','banks','investors','market','compete','status'],C_IDS=['top','how','check','method','sample','trust','faq'];
 function route(){var h=location.hash.slice(1).split('=')[0];var p=P_IDS.indexOf(h)>=0?true:(C_IDS.indexOf(h)>=0||h===''||h==='calc')?false:document.body.classList.contains('partners');
