@@ -660,7 +660,7 @@ table.cmp .us{background:rgba(125,140,255,.12)}
   .mcta .btn{width:100%;justify-content:center}
   footer{padding-bottom:84px}
 }
-@media print{.mcta{display:none!important}}</style>
+@media print{.mcta{display:none!important}}.agree{font-size:12.5px;color:var(--muted);margin:0}.agree a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style>
 
 <header class="hdr">
   <div class="wrap">
@@ -1112,7 +1112,7 @@ table.cmp .us{background:rgba(125,140,255,.12)}
         </div>
         <div class="row" id="orgRow" hidden><label for="oOrg" data-i18n="o_org">Организация</label><input id="oOrg" type="text" placeholder="Название банка, МФО или фонда" data-i18n-ph="o_org_ph"></div>
         <div class="row"><label for="oNote" data-i18n="o_note">Комментарий</label><textarea id="oNote" placeholder="Необязательно" data-i18n-ph="o_note_ph"></textarea></div>
-        <p class="field-err" id="oErr" hidden></p>
+        <p class="field-err" id="oErr" hidden></p><p class="agree" data-i18n="o_agree">Отправляя заявку, вы принимаете <a href="https://mahmud0remo3272-oss.github.io/launchscore/offer.html" target="_blank" rel="noopener">условия публичной оферты</a>.</p>
         <button class="btn btn-sky" type="submit" data-i18n="o_send">Отправить заявку</button>
       </form>
       <div class="form order-ok" id="orderOk" hidden>
@@ -1137,12 +1137,13 @@ table.cmp .us{background:rgba(125,140,255,.12)}
     <div><h4 data-i18n="ft_s">Сервис</h4><a href="#check" data-i18n="c_k">Быстрый расчёт</a><a href="#pricing" data-i18n="nav_price">Цены</a><a href="#faq">FAQ</a></div>
     <div><h4 data-i18n="ft_p2">Партнёрам</h4><a href="#banks" data-i18n="bk_k">Банкам и МФО</a><a href="#investors" data-i18n="nav_inv">Инвесторам</a><span style="display:block;padding:3px 0">Telegram: @mikchuo</span></div>
   </div>
-  <div class="foot-bottom"><div class="wrap"><span>© 2026 LaunchScore</span><a href="#top" data-i18n="ft_top">Наверх ↑</a></div></div>
+  <div class="foot-bottom"><div class="wrap"><span>© 2026 LaunchScore · <a href="https://mahmud0remo3272-oss.github.io/launchscore/offer.html" target="_blank" rel="noopener" data-i18n="ft_offer">Публичная оферта</a></span><a href="#top" data-i18n="ft_top">Наверх ↑</a></div></div>
 </footer><div class="mcta no-print" id="mcta"><a class="btn btn-brand" href="#check" id="mctaBtn"></a></div>
 
 <script>
 (function(){
 var I={
+o_agree:{uz:'Ariza yuborib, siz <a href="https://mahmud0remo3272-oss.github.io/launchscore/offer.html" target="_blank" rel="noopener">ommaviy oferta shartlarini</a> qabul qilasiz.',en:'By sending a request you accept the <a href="https://mahmud0remo3272-oss.github.io/launchscore/offer.html" target="_blank" rel="noopener">public offer terms</a>.'},ft_offer:{uz:'Ommaviy oferta',en:'Public offer'},
 nav_how:{uz:'Qanday ishlaydi',en:'How it works'},nav_check:{uz:'Hisob-kitob',en:'Calculator'},nav_banks:{uz:'Banklarga',en:'For banks'},nav_inv:{uz:'Investorlarga',en:'For investors'},nav_price:{uz:'Narxlar',en:'Pricing'},
 cta_apply:{uz:'Ariza qoldirish',en:'Get in touch'},
 h_eyebrow:{uz:'Tadbirkor · Bank · Investor',en:'Entrepreneur · Bank · Investor'},
