@@ -671,23 +671,22 @@ body:not(.partners) .p-only{display:none!important}body.partners .c-only{display
 .trust{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;max-width:880px;margin:0 auto}
 .trust .av{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#8b97ff,#2f3cb8);color:#fff;display:grid;place-items:center;font-weight:800;font-size:30px}
 .trust h3{margin:0 0 6px}.trust p{margin:0;color:var(--muted)}.trust .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.trust .badges span{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--line)}
-@media(max-width:640px){.trust{grid-template-columns:1fr;text-align:center}.trust .av{margin:0 auto}.trust .acts,.trust .badges{justify-content:center}}/* photo hero: our own Tashkent photo (Unsplash licence, free for commercial use).
-   Lighting follows the visitor's clock: JS sets --br/--sat (photo), --a1..--a3 (navy veil), --warm (sunrise/sunset glow). */
-.hero.photo{background:#121826!important;min-height:min(86vh,800px);display:flex;align-items:center;isolation:isolate;
-  --br:.9;--sat:1;--a1:.5;--a2:.45;--a3:.62;--warm:0}
-.hero.photo::before{display:block!important;content:"";position:absolute;inset:0;z-index:-2;opacity:1!important;
-  background:url(hero-tashkent.jpg) center 30%/cover no-repeat!important;filter:brightness(var(--br)) saturate(var(--sat)) sepia(var(--sep,0));transition:filter 3s linear}
-.hero.photo::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity 3s;
-  background:radial-gradient(120% 55% at 50% 38%,rgba(255,146,84,var(--warm)),transparent 70%),
-  linear-gradient(180deg,rgba(12,16,34,var(--a1)) 0%,rgba(12,16,34,var(--a2)) 30%,rgba(12,16,34,var(--a3)) 62%,#121826 100%)}
+@media(max-width:640px){.trust{grid-template-columns:1fr;text-align:center}.trust .av{margin:0 auto}.trust .acts,.trust .badges{justify-content:center}}/* photo hero: real Tashkent photos (Unsplash licence, free for commercial use), one per part of the day.
+   JS puts two of them in .sky and crossfades by the visitor's clock; --a1..--a3 keep the text readable. */
+.hero.photo{background:#121826 url(hero-day.jpg) center 30%/cover no-repeat!important;min-height:min(86vh,800px);display:flex;align-items:center;isolation:isolate;--a1:.5;--a2:.42;--a3:.62}
+.hero.photo::before{display:none!important}
+.hero.photo .sky{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#121826}
+.hero.photo .sky i{position:absolute;inset:0;background:center 35%/cover no-repeat;opacity:0;transition:opacity 4s ease}
+.hero.photo::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(12,16,34,var(--a1)) 0%,rgba(12,16,34,var(--a2)) 32%,rgba(12,16,34,var(--a3)) 64%,#121826 100%)}
 .hero.photo .orb,.hero.photo .rc-wrap{display:none!important}
 .hero.photo .wrap{grid-template-columns:1fr!important;justify-items:center;text-align:center;padding-block:88px 64px;width:100%}
-.hero.photo h1{font-size:clamp(38px,6.4vw,76px);max-width:12em;margin-inline:auto;text-shadow:0 2px 28px rgba(0,0,0,.4)}
-.hero.photo .lead{margin-inline:auto;max-width:34em;color:#eef0ff;text-shadow:0 1px 16px rgba(0,0,0,.45)}
+.hero.photo h1{font-size:clamp(38px,6.4vw,76px);max-width:12em;margin-inline:auto;text-shadow:0 2px 28px rgba(0,0,0,.45)}
+.hero.photo .lead{margin-inline:auto;max-width:34em;color:#eef0ff;text-shadow:0 1px 16px rgba(0,0,0,.5)}
 .hero.photo .hero-cta{justify-content:center}
-.hero.photo .hero-facts{border:1px solid rgba(255,255,255,.16);background:rgba(16,22,46,.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:18px;padding:18px 26px;max-width:760px;margin:40px auto 0;text-align:left;width:100%}
-@media(max-width:640px){.hero.photo{min-height:auto}.hero.photo::before{background-image:url(hero-tashkent-m.jpg)!important;background-position:center top!important}.hero.photo .wrap{padding-block:56px 36px}.hero.photo .hero-facts{padding:14px 18px}}
-@media (prefers-reduced-motion:reduce){.hero.photo::before,.hero.photo::after{transition:none}}
+.hero.photo .hero-facts{border:1px solid rgba(255,255,255,.16);background:rgba(16,22,46,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:18px;padding:18px 26px;max-width:760px;margin:40px auto 0;text-align:left;width:100%}
+@media(max-width:640px){.hero.photo{min-height:auto;background-image:url(hero-day-m.jpg)!important;background-position:center top!important}.hero.photo .sky i{background-position:center top}.hero.photo .wrap{padding-block:56px 36px}.hero.photo .hero-facts{padding:14px 18px}}
+@media (prefers-reduced-motion:reduce){.hero.photo .sky i{transition:none}}
 </style>
 
 <header class="hdr">
@@ -1394,16 +1393,27 @@ var LS_API='https://launchscore-api.kfu-work-api.workers.dev';
 // funnel events (no personal data): calculator used, bot opened, sample PDF, partners view, request sent → /stats in the bot
 var evSent={};function ev(name){if(evSent[name]||!/github\.io$/.test(location.hostname))return;evSent[name]=1;try{var body=JSON.stringify({path:'ev/'+name,src:'site'});if(navigator.sendBeacon)navigator.sendBeacon(LS_API+'/hit',body);else fetch(LS_API+'/hit',{method:'POST',body:body,keepalive:true});}catch(e){}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;if(/t\.me\/LaunchScore_bot/.test(a.href))ev('bot');var n=a.getAttribute('data-ev');if(n)ev(n);});
-// hero lighting follows the real time of day (visitor's clock; Tashkent sunrise/sunset by season). ?t=HH:MM previews a time.
-(function(){var h=document.querySelector('.hero.photo');if(!h)return;
-  function sky(){var d=new Date(),q=location.search.match(/[?&]t=(\d{1,2}):(\d{2})/),hr=q?(+q[1])+(+q[2])/60:d.getHours()+d.getMinutes()/60;
-    var doy=(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5;
-    var len=12+3*Math.sin(2*Math.PI*(doy-80)/365),noon=12.5,rise=noon-len/2,set=noon+len/2; // ~9h winter, ~15h summer at 41°N
-    var x=(hr-(rise-1.1))/((set+1.1)-(rise-1.1)),L=x<=0||x>=1?0:Math.pow(Math.sin(Math.PI*x),.6); // 0 night … 1 midday
-    var W=Math.min(1,Math.max(0,1-Math.abs(hr-rise-.2)/1.6)+Math.max(0,1-Math.abs(hr-set+.2)/1.6)); // golden hours
-    var v={'--br':(.55+.5*L).toFixed(3),'--sat':(.6+.45*L+.3*W).toFixed(3),'--sep':(.35*W).toFixed(3),'--a1':(.6-.34*L).toFixed(3),'--a2':(.58-.26*L).toFixed(3),'--a3':(.74-.16*L).toFixed(3),'--warm':(.55*W).toFixed(3)};
-    for(var k in v)h.style.setProperty(k,v[k]);}
-  sky();setInterval(sky,60000);})();
+// hero photo follows the real time of day: dawn → day → dusk → night, snowy day in Dec–Feb (Tashkent sunrise/sunset by season).
+// Only the two photos being blended are loaded. Preview with ?t=HH:MM and ?d=MM-DD.
+(function(){var h=document.querySelector('.hero.photo');if(!h)return;var sky=document.createElement('div');sky.className='sky';sky.setAttribute('aria-hidden','true');h.insertBefore(sky,h.firstChild);
+  var layers={},mob=matchMedia('(max-width:640px)').matches;
+  function layer(k){if(!layers[k]){var i=document.createElement('i');i.style.backgroundImage='url(hero-'+k+(mob?'-m':'')+'.jpg)';sky.appendChild(i);layers[k]=i;}return layers[k];}
+  function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
+  function sky_(){var d=new Date(),q=location.search,mt=q.match(/[?&]t=(\d{1,2}):(\d{2})/),md=q.match(/[?&]d=(\d{1,2})-(\d{1,2})/);
+    var hr=mt?(+mt[1])+(+mt[2])/60:d.getHours()+d.getMinutes()/60,mon=md?+md[1]:d.getMonth()+1,day=md?+md[2]:d.getDate();
+    var doy=Math.round((Date.UTC(2026,mon-1,day)-Date.UTC(2026,0,0))/864e5);
+    var len=12+3*Math.sin(2*Math.PI*(doy-80)/365),rise=12.5-len/2,set=12.5+len/2; // ~9h winter, ~15h summer at 41°N
+    var dayK=(mon===12||mon<=2)?'winter':'day';
+    var keys=[[rise-1,'night'],[rise+.4,'dawn'],[rise+2,dayK],[set-1.5,dayK],[set+.1,'dusk'],[set+1.3,'night']];
+    var a=keys[keys.length-1],b=keys[0],t0=a[0]-24,t1=b[0];
+    for(var i=0;i<keys.length;i++){var n=keys[(i+1)%keys.length],nt=i+1<keys.length?n[0]:n[0]+24;if(hr>=keys[i][0]&&hr<nt){a=keys[i];b=n;t0=a[0];t1=nt;break;}}
+    if(hr<keys[0][0]){a=keys[keys.length-1];b=keys[0];t0=a[0]-24;t1=b[0];}
+    var f=sm((hr-t0)/(t1-t0)),la=layer(a[1]),lb=layer(b[1]);
+    for(var k in layers){if(layers[k]!==la&&layers[k]!==lb){layers[k].style.opacity=0;layers[k].style.zIndex=0;}}
+    la.style.zIndex=1;la.style.opacity=1;if(lb!==la){lb.style.zIndex=2;lb.style.opacity=f.toFixed(3);}
+    var dark=(a[1]==='night'?1-f:0)+(b[1]==='night'?f:0); // a little more veil at night, lighter at day
+    h.style.setProperty('--a1',(.42+.2*dark).toFixed(3));h.style.setProperty('--a2',(.36+.22*dark).toFixed(3));h.style.setProperty('--a3',(.58+.14*dark).toFixed(3));}
+  sky_();setInterval(sky_,60000);})();
 // two views on one page: entrepreneurs by default, partners for #partners and the partner sections
 var P_IDS=['partners','roles','banks','investors','market','compete','status'],C_IDS=['top','how','check','method','sample','trust','faq'];
 function route(){var h=location.hash.slice(1).split('=')[0];var p=P_IDS.indexOf(h)>=0?true:(C_IDS.indexOf(h)>=0||h===''||h==='calc')?false:document.body.classList.contains('partners');
