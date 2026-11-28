@@ -714,6 +714,11 @@ body.partners .pricing{grid-template-columns:repeat(2,1fr);max-width:760px;margi
 .qz-links{margin-top:14px;display:flex;gap:18px;justify-content:center}.qz-links button{background:none;border:0;color:var(--muted);font:600 13.5px var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.qz{padding:28px 18px;border-radius:20px}.qz-opts{grid-template-columns:1fr}.qz-card{grid-template-columns:auto 1fr}.qz-pct{grid-column:2;text-align:left;display:flex;gap:6px;align-items:baseline}.qz-pct strong{display:inline;font-size:18px}.qz-meter{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.qz-run,.qz-res{animation:none}}
+.bk-check{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 28px}
+.bk-check h3{margin:0 0 12px}.bk-check ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bk-check li{display:flex;gap:10px;align-items:flex-start}.bk-check li::before{content:"";flex:0 0 18px;height:18px;margin-top:2px;border-radius:50%;background:#3fd0a3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e1220' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.bk-note{display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-left:1px solid var(--line);padding-left:24px}.bk-note p{color:var(--muted);margin:0}
+@media(max-width:800px){.bk-check{grid-template-columns:1fr}.bk-note{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}}
 /* motion: hero entrance, slow photo drift, scroll cue, CTA shine, staggered reveals, card hover, pulses */
 @keyframes ls-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes ls-drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
@@ -857,7 +862,7 @@ body.partners .pricing{grid-template-columns:repeat(2,1fr);max-width:760px;margi
 <section class="band p-only" id="partners">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker" data-i18n="nav_partners">Партнёрам</span><h2 data-i18n="pt_t">LaunchScore для банков, МФО и инвесторов</h2><p data-i18n="pt_p">Проекты малого бизнеса, проверенные до открытия, с оценкой риска 0–100 по местным данным. Для банка — бесплатный пилот на 10 заявок.</p>
-      <div class="pt-acts"><a class="btn btn-brand" href="#banks" data-i18n="bk_k">Банкам и МФО</a><a class="btn btn-line" href="#investors" data-i18n="nav_inv">Инвесторам</a><a class="btn btn-line" href="#order" data-role="bank" data-i18n="pt_b3">Обсудить партнёрство</a></div></div>
+      <div class="pt-acts"><a class="btn btn-brand" href="#banks" data-i18n="bk_k">Банкам и МФО</a><a class="btn btn-line" href="#investors" data-i18n="nav_inv">Инвесторам</a><a class="btn btn-line" href="#order" data-role="bank" data-i18n="pt_b3">Обсудить партнёрство</a><a class="btn btn-line" href="LaunchScore-dlya-bankov.pdf" target="_blank" rel="noopener" data-ev="bankpdf" data-i18n="bp_pdf">Презентация для банков (PDF)</a></div></div>
   </div>
 </section>
 
@@ -1111,6 +1116,24 @@ body.partners .pricing{grid-template-columns:repeat(2,1fr);max-width:760px;margi
   </div>
 </section>
 
+<section class="band p-only" id="pilot">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" data-i18n="bp_k">Пилот для банка</span><h2 data-i18n="bp_t">Как проходит бесплатный пилот</h2><p data-i18n="bp_p">Без интеграций и долгих согласований: на старте достаточно Telegram, почты и таблицы.</p></div>
+    <div class="steps four">
+      <div class="step rv"><h3 data-i18n="bp1">Присылаете 10 заявок</h3><p data-i18n="bp1p">Можно обезличенно: вид бизнеса, адрес, сумма кредита, бюджет и расходы из анкеты.</p><span class="time" data-i18n="bp1t">1 день</span></div>
+      <div class="step rv"><h3 data-i18n="bp2">Мы проверяем</h3><p data-i18n="bp2p">Конкуренты рядом, поток людей, аренда, реалистичность выручки и нагрузка по кредиту.</p><span class="time" data-i18n="bp2t">3–5 рабочих дней</span></div>
+      <div class="step rv"><h3 data-i18n="bp3">Отчёт по каждой</h3><p data-i18n="bp3p">Балл 0–100, плохой сценарий, покрытие платежа прибылью и вывод по риску.</p><span class="time" data-i18n="bp3t">PDF и таблица</span></div>
+      <div class="step rv"><h3 data-i18n="bp4">Сравниваете</h3><p data-i18n="bp4p">С решениями вашего кредитного комитета. Если оценка полезна — договариваемся о подписке.</p><span class="time" data-i18n="bp4t">Без обязательств</span></div>
+    </div>
+    <div class="bk-check rv">
+      <div><h3 data-i18n="bc_t">Что проверяем в каждой заявке</h3>
+        <ul><li data-i18n="bc1">Локацию и конкурентов в радиусе 500 м и 1 км</li><li data-i18n="bc2">Реалистична ли выручка, указанная в анкете</li><li data-i18n="bc3">Долю аренды в выручке</li><li data-i18n="bc4">Покрытие платежа прибылью (DSCR) и плохой сценарий</li><li data-i18n="bc5">Сезонность и запас денег на старте</li><li data-i18n="bc6">Красные флаги: завышенные ожидания, нет опыта, перенасыщенная улица</li></ul></div>
+      <div class="bk-note"><p data-i18n="bc_n">Данные заёмщиков используем только для оценки и не передаём третьим лицам. Заявки можно присылать без ФИО и паспортных данных.</p>
+        <div class="pt-acts"><a class="btn btn-sky" href="#order" data-role="bank" data-i18n="bc_b">Начать пилот</a><a class="btn btn-line" href="LaunchScore-dlya-bankov.pdf" target="_blank" rel="noopener" data-ev="bankpdf" data-i18n="bp_pdf">Презентация для банков (PDF)</a></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="band p-only" id="investors">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker" data-i18n="nav_inv">Инвесторам</span><h2 data-i18n="iv_t">Витрина проверенных проектов</h2><p data-i18n="iv_p">Только бизнесы с высоким шансом выжить. Прогноз и риски видны до вложения.</p></div>
@@ -1136,6 +1159,19 @@ body.partners .pricing{grid-template-columns:repeat(2,1fr);max-width:760px;margi
       </form>
     </div>
     <p class="legal" data-i18n="legal">Сейчас мы только знакомим проекты с инвесторами и банками и сами деньги не принимаем. Приём инвестиций — после получения необходимых разрешений.</p>
+  </div>
+</section>
+
+<section class="band band-alt p-only" id="select">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" data-i18n="nav_inv">Инвесторам</span><h2 data-i18n="is_t">Как проект попадает на витрину</h2><p data-i18n="is_p">Отбор строже, чем для обычного отчёта: инвестор видит только то, что прошло все фильтры.</p></div>
+    <div class="steps four">
+      <div class="step rv"><h3 data-i18n="is1">Анализ LaunchScore</h3><p data-i18n="is1p">Тот же разбор, что для банка: место, конкуренты, спрос, окупаемость.</p><span class="time" data-i18n="is1t">Каждый проект</span></div>
+      <div class="step rv"><h3 data-i18n="is2">Порог 65 из 100</h3><p data-i18n="is2p">Проекты с баллом ниже на витрину не попадают — даже если владелец просит.</p><span class="time" data-i18n="is2t">Без исключений</span></div>
+      <div class="step rv"><h3 data-i18n="is3">Документы и владелец</h3><p data-i18n="is3p">Регистрация, договор аренды или предварительное соглашение, смета, опыт владельца.</p><span class="time" data-i18n="is3t">Проверяем</span></div>
+      <div class="step rv"><h3 data-i18n="is4">Прозрачные цифры</h3><p data-i18n="is4p">Прогноз и плохой сценарий до вложения, а после открытия — выручка по месяцам с согласия владельца.</p><span class="time" data-i18n="is4t">До и после</span></div>
+    </div>
+    <p class="legal rv" data-i18n="is_n">Мы знакомим инвесторов с проектами и не принимаем деньги. Условия сделки инвестор и владелец согласуют напрямую.</p>
   </div>
 </section>
 
@@ -1191,6 +1227,19 @@ body.partners .pricing{grid-template-columns:repeat(2,1fr);max-width:760px;margi
         <li data-i18n="ask3"><b>Посевные инвестиции или грант</b> — на автоматизацию и запуск в регионах</li>
       </ul>
       <a class="btn btn-sky" href="#order" data-role="inv" data-i18n="ask_b">Обсудить партнёрство</a>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt p-only" id="pfaq">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker">FAQ</span><h2 data-i18n="pf_t">Вопросы банков и инвесторов</h2></div>
+    <div class="faq">
+      <details open><summary data-i18n="pq1">Сколько стоит после пилота?</summary><p data-i18n="pa1">Оплата за каждую проверенную заявку или месячная подписка — сумма зависит от объёма. Пилот на 10 заявок бесплатный.</p></details>
+      <details><summary data-i18n="pq2">Как защищены данные заёмщиков?</summary><p data-i18n="pa2">Берём только то, что нужно для оценки; можно без ФИО и паспортных данных. Не передаём третьим лицам и удаляем по запросу.</p></details>
+      <details><summary data-i18n="pq3">Нужна интеграция с нашей системой?</summary><p data-i18n="pa3">Нет. На старте хватает Telegram, почты и таблицы. Подключение через API — позже, если понадобится.</p></details>
+      <details><summary data-i18n="pq4">Вы гарантируете, что заёмщик вернёт кредит?</summary><p data-i18n="pa4">Нет. Мы даём независимую оценку риска проекта; решение и ответственность остаются за банком.</p></details>
+      <details><summary data-i18n="pq5">Как инвестору получить проекты?</summary><p data-i18n="pa5">Оставьте контакт в форме ниже — пришлём первые проверенные проекты, как только они пройдут отбор.</p></details>
     </div>
   </div>
 </section>
@@ -1284,7 +1333,7 @@ body.partners .pricing{grid-template-columns:repeat(2,1fr);max-width:760px;margi
 <script>
 (function(){
 var I={
-o_agree:{uz:'Ariza yuborib, siz <a href="https://mahmud0remo3272-oss.github.io/launchscore/offer.html" target="_blank" rel="noopener">ommaviy oferta shartlarini</a> qabul qilasiz.',en:'By sending a request you accept the <a href="https://mahmud0remo3272-oss.github.io/launchscore/offer.html" target="_blank" rel="noopener">public offer terms</a>.'},pc5w:{uz:'Joy tanlayapsizmi',en:'Choosing premises'},pc5:{uz:'Joy tanlash',en:'Location choice'},pc5a:{uz:'750 ming <small>soʻm</small>',en:'750k <small>UZS</small>'},pc5l1:{uz:'3 manzil — 3 hisobot',en:'3 addresses — 3 reports'},pc5l2:{uz:'Solishtirish va eng yaxshi manzil',en:'Comparison and the best address'},pc5l3:{uz:'Ijara boʻyicha qayerda savdolashish',en:'Where to negotiate the rent'},pc5l4:{uz:'Yana bir manzil — +200 ming',en:'Extra address — +200k'},pc5b:{uz:'Manzillarni solishtirish',en:'Compare addresses'},o_place:{uz:'«Joy tanlash» xizmati: 3 manzilni solishtirish. Manzillar: ',en:'«Location choice»: compare 3 addresses. Addresses: '},hdr_bot:{uz:'Bepul tekshirish',en:'Check for free'},op1:{uz:'Ish kuni davomida javob beramiz',en:'Reply within a working day'},op2:{uz:'Toʻlov faqat narx va muddat kelishilgandan keyin',en:'Pay only after we agree on price and timing'},op3:{uz:'Hisobot 5 ish kunidan koʻp kechiksa — pulni qaytaramiz',en:'Report late by more than 5 working days — money back'},nav_quiz:{uz:'Test',en:'Quiz'},ft_seller:{uz:'Ijrochi: oʻzini oʻzi band qilgan shaxs Burxanov M. R.',en:'Provider: self-employed Burxanov M. R.'},ft_offer:{uz:'Ommaviy oferta',en:'Public offer'},
+o_agree:{uz:'Ariza yuborib, siz <a href="https://mahmud0remo3272-oss.github.io/launchscore/offer.html" target="_blank" rel="noopener">ommaviy oferta shartlarini</a> qabul qilasiz.',en:'By sending a request you accept the <a href="https://mahmud0remo3272-oss.github.io/launchscore/offer.html" target="_blank" rel="noopener">public offer terms</a>.'},pc5w:{uz:'Joy tanlayapsizmi',en:'Choosing premises'},pc5:{uz:'Joy tanlash',en:'Location choice'},pc5a:{uz:'750 ming <small>soʻm</small>',en:'750k <small>UZS</small>'},pc5l1:{uz:'3 manzil — 3 hisobot',en:'3 addresses — 3 reports'},pc5l2:{uz:'Solishtirish va eng yaxshi manzil',en:'Comparison and the best address'},pc5l3:{uz:'Ijara boʻyicha qayerda savdolashish',en:'Where to negotiate the rent'},pc5l4:{uz:'Yana bir manzil — +200 ming',en:'Extra address — +200k'},pc5b:{uz:'Manzillarni solishtirish',en:'Compare addresses'},o_place:{uz:'«Joy tanlash» xizmati: 3 manzilni solishtirish. Manzillar: ',en:'«Location choice»: compare 3 addresses. Addresses: '},hdr_bot:{uz:'Bepul tekshirish',en:'Check for free'},op1:{uz:'Ish kuni davomida javob beramiz',en:'Reply within a working day'},op2:{uz:'Toʻlov faqat narx va muddat kelishilgandan keyin',en:'Pay only after we agree on price and timing'},op3:{uz:'Hisobot 5 ish kunidan koʻp kechiksa — pulni qaytaramiz',en:'Report late by more than 5 working days — money back'},nav_quiz:{uz:'Test',en:'Quiz'},bp_pdf:{uz:"Banklar uchun taqdimot (PDF)",en:"Deck for banks (PDF)"},bp_k:{uz:"Bank uchun pilot",en:"Bank pilot"},bp_t:{uz:"Bepul pilot qanday oʻtadi",en:"How the free pilot works"},bp_p:{uz:"Integratsiya va uzoq kelishuvlarsiz: boshida Telegram, pochta va jadval yetarli.",en:"No integrations or long approvals: Telegram, email and a spreadsheet are enough to start."},bp1:{uz:"10 ta ariza yuborasiz",en:"You send 10 applications"},bp1p:{uz:"Anonim boʻlishi mumkin: biznes turi, manzil, kredit summasi, anketadagi byudjet va xarajatlar.",en:"They can be anonymised: business type, address, loan amount, budget and costs from the form."},bp1t:{uz:"1 kun",en:"1 day"},bp2:{uz:"Biz tekshiramiz",en:"We check them"},bp2p:{uz:"Yaqindagi raqobatchilar, odamlar oqimi, ijara, tushumning realligi va kredit yuklamasi.",en:"Nearby competitors, foot traffic, rent, how realistic the revenue is and the loan burden."},bp2t:{uz:"3–5 ish kuni",en:"3–5 working days"},bp3:{uz:"Har biri boʻyicha hisobot",en:"A report for each"},bp3p:{uz:"0–100 ball, yomon ssenariy, toʻlovning foyda bilan qoplanishi va risk boʻyicha xulosa.",en:"A 0–100 score, a downside case, payment coverage by profit and a risk verdict."},bp3t:{uz:"PDF va jadval",en:"PDF and spreadsheet"},bp4:{uz:"Solishtirasiz",en:"You compare"},bp4p:{uz:"Kredit qoʻmitangiz qarorlari bilan. Baho foydali boʻlsa — obuna boʻyicha kelishamiz.",en:"With your credit committee’s decisions. If the scoring helps, we agree on a subscription."},bp4t:{uz:"Majburiyatsiz",en:"No obligation"},bc_t:{uz:"Har bir arizada nimani tekshiramiz",en:"What we check in every application"},bc1:{uz:"500 m va 1 km radiusdagi joy va raqobatchilar",en:"Location and competitors within 500 m and 1 km"},bc2:{uz:"Anketadagi tushum realmi",en:"Whether the stated revenue is realistic"},bc3:{uz:"Ijaraning tushumdagi ulushi",en:"Rent as a share of revenue"},bc4:{uz:"Toʻlovning foyda bilan qoplanishi (DSCR) va yomon ssenariy",en:"Debt service coverage (DSCR) and a downside case"},bc5:{uz:"Mavsumiylik va boshlang‘ich pul zaxirasi",en:"Seasonality and the starting cash buffer"},bc6:{uz:"Qizil bayroqlar: oshirilgan kutish, tajriba yoʻq, raqobat haddan tashqari koʻp koʻcha",en:"Red flags: inflated expectations, no experience, an oversaturated street"},bc_n:{uz:"Qarz oluvchilar maʼlumotlaridan faqat baholash uchun foydalanamiz va uchinchi shaxslarga bermaymiz. Arizalarni F.I.Sh. va pasport maʼlumotlarisiz yuborish mumkin.",en:"We use borrower data only for the assessment and never share it. Applications can be sent without names or passport details."},bc_b:{uz:"Pilotni boshlash",en:"Start the pilot"},is_t:{uz:"Loyiha vitrinaga qanday tushadi",en:"How a project reaches the showcase"},is_p:{uz:"Tanlov oddiy hisobotdan qattiqroq: investor faqat barcha filtrlardan oʻtganini koʻradi.",en:"Stricter than a regular report: investors only see what passed every filter."},is1:{uz:"LaunchScore tahlili",en:"LaunchScore analysis"},is1p:{uz:"Bank uchun boʻlgani kabi: joy, raqobatchilar, talab, oʻzini oqlash.",en:"The same review as for banks: location, competitors, demand, payback."},is1t:{uz:"Har bir loyiha",en:"Every project"},is2:{uz:"100 dan 65 chegarasi",en:"A 65/100 threshold"},is2p:{uz:"Balli past loyihalar vitrinaga tushmaydi — egasi soʻrasa ham.",en:"Projects below it never reach the showcase — even if the owner asks."},is2t:{uz:"Istisnosiz",en:"No exceptions"},is3:{uz:"Hujjatlar va egasi",en:"Documents and owner"},is3p:{uz:"Roʻyxatdan oʻtish, ijara shartnomasi yoki dastlabki kelishuv, smeta, egasining tajribasi.",en:"Registration, a lease or preliminary agreement, a budget and the owner’s experience."},is3t:{uz:"Tekshiramiz",en:"Checked"},is4:{uz:"Shaffof raqamlar",en:"Transparent numbers"},is4p:{uz:"Sarmoyadan oldin prognoz va yomon ssenariy, ochilgandan keyin — egasining roziligi bilan oylik tushum.",en:"Forecast and downside before investing; after opening, monthly revenue with the owner’s consent."},is4t:{uz:"Oldin va keyin",en:"Before and after"},is_n:{uz:"Biz investorlarni loyihalar bilan tanishtiramiz va pul qabul qilmaymiz. Bitim shartlarini investor va egasi bevosita kelishadi.",en:"We introduce investors to projects and do not take money. The investor and owner agree the deal terms directly."},pf_t:{uz:"Banklar va investorlar savollari",en:"Questions from banks and investors"},pq1:{uz:"Pilotdan keyin qancha turadi?",en:"What does it cost after the pilot?"},pa1:{uz:"Har bir tekshirilgan ariza uchun toʻlov yoki oylik obuna — summa hajmga bogʻliq. 10 ta arizalik pilot bepul.",en:"A fee per checked application or a monthly subscription, depending on volume. The 10-application pilot is free."},pq2:{uz:"Qarz oluvchilar maʼlumotlari qanday himoyalangan?",en:"How is borrower data protected?"},pa2:{uz:"Faqat baholash uchun keraklisini olamiz; F.I.Sh. va pasportsiz ham boʻladi. Uchinchi shaxslarga bermaymiz va soʻrov boʻyicha oʻchiramiz.",en:"We take only what the assessment needs; names and passports aren’t required. We never share it and delete it on request."},pq3:{uz:"Tizimimiz bilan integratsiya kerakmi?",en:"Do we need an integration?"},pa3:{uz:"Yoʻq. Boshida Telegram, pochta va jadval yetarli. API orqali ulanish — keyinroq, kerak boʻlsa.",en:"No. Telegram, email and a spreadsheet are enough to start. An API comes later if needed."},pq4:{uz:"Qarz oluvchi kreditni qaytarishini kafolatlaysizmi?",en:"Do you guarantee the borrower will repay?"},pa4:{uz:"Yoʻq. Biz loyiha riskini mustaqil baholaymiz; qaror va javobgarlik bankda qoladi.",en:"No. We give an independent risk assessment of the project; the decision and responsibility stay with the bank."},pq5:{uz:"Investor loyihalarni qanday oladi?",en:"How does an investor get projects?"},pa5:{uz:"Pastdagi shaklda kontakt qoldiring — birinchi tekshirilgan loyihalar tanlovdan oʻtishi bilan yuboramiz.",en:"Leave your contact in the form below — we’ll send the first vetted projects as soon as they pass selection."},ft_seller:{uz:'Ijrochi: oʻzini oʻzi band qilgan shaxs Burxanov M. R.',en:'Provider: self-employed Burxanov M. R.'},ft_offer:{uz:'Ommaviy oferta',en:'Public offer'},
 nav_how:{uz:'Qanday ishlaydi',en:'How it works'},nav_check:{uz:'Hisob-kitob',en:'Calculator'},nav_banks:{uz:'Banklarga',en:'For banks'},nav_inv:{uz:'Investorlarga',en:'For investors'},nav_price:{uz:'Narxlar',en:'Pricing'},
 cta_apply:{uz:'Ariza qoldirish',en:'Get in touch'},
 h_eyebrow:{uz:'Toshkent · Jizzax · butun Oʻzbekiston',en:'Tashkent · Jizzakh · all of Uzbekistan'},
@@ -1508,7 +1557,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     h.style.setProperty('--a1',(.42+.2*dark).toFixed(3));h.style.setProperty('--a2',(.36+.22*dark).toFixed(3));h.style.setProperty('--a3',(.58+.14*dark).toFixed(3));}
   sky_();setInterval(sky_,60000);})();
 // two views on one page: entrepreneurs by default, partners for #partners and the partner sections
-var P_IDS=['partners','roles','banks','investors','market','compete','status'],C_IDS=['top','how','quiz','check','method','sample','trust','faq'];
+var P_IDS=['partners','roles','banks','pilot','investors','select','pfaq','market','compete','status'],C_IDS=['top','how','quiz','check','method','sample','trust','faq'];
 function route(){var h=location.hash.slice(1).split('=')[0];var p=P_IDS.indexOf(h)>=0?true:(C_IDS.indexOf(h)>=0||h===''||h==='calc')?false:document.body.classList.contains('partners');
   if(document.body.classList.contains('partners')!==p){document.body.classList.toggle('partners',p);if(p)ev('partners');var el=h&&document.getElementById(h);if(el)setTimeout(function(){el.scrollIntoView()},0);else scrollTo(0,0);}}
 addEventListener('hashchange',route);route();
