@@ -1,0 +1,555 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KFU Startup Hub</title><meta name="description" content="KFU Startup Hub — 8 недель от идеи студента до первых клиентов: наставники, LaunchScore и Demo Day с банками и инвесторами."><meta name="theme-color" content="#111111"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta property="og:title" content="KFU Startup Hub"><meta property="og:description" content="KFU Startup Hub — 8 недель от идеи студента до первых клиентов: наставники, LaunchScore и Demo Day с банками и инвесторами."><meta property="og:image" content="icon.png"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: Techstars-like editorial sheet. White, huge black type, one green "marker". Single light look on purpose. */
+:root{color-scheme:light;--f:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--ink:#141414;--muted:#5a5a5a;--line:#e9e9e9;--soft:#f5f5f4;--green:#37C26A;--green-bg:#ebf8f0;--black:#111}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--black)}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+.strip{background:var(--black);color:#cfcfcf;font-size:13px}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px;flex-wrap:wrap}
+.strip b{color:#fff;font-variant-numeric:tabular-nums}
+.cd{display:inline-flex;gap:6px;margin-left:6px}
+.cd span{background:rgba(255,255,255,.1);border-radius:6px;padding:1px 7px;color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
+.logo img{width:34px;height:34px;display:block}
+.logo u{text-decoration:none;color:var(--green)}
+.links{display:flex;gap:20px;margin-left:auto;font-weight:600;font-size:15px}
+.links a{text-decoration:none}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px}
+.lang button{font:800 12.5px var(--f);border:0;background:none;border-radius:999px;padding:6px 9px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--black);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:700 15px var(--f);border-radius:999px;padding:12px 22px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn-g{background:var(--green);color:#0b0b0b}.btn-g:hover{background:#2fb35f}
+.btn-k{background:var(--black);color:#fff}.btn-k:hover{background:#2a2a2a}
+.btn-s{background:var(--soft);color:var(--ink)}.btn-s:hover{background:#ebebea}
+h1,h2,h3{margin:0;letter-spacing:-.035em;text-wrap:balance}
+.hero{padding-block:72px 56px}
+.hero h1{font-size:clamp(42px,7.4vw,96px);line-height:1.14;font-weight:800}
+.mark{background:var(--green);color:#0b0b0b;padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-top:40px}
+.hero-row p{margin:0;font-size:20px;font-weight:600;max-width:30em}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:26px 22px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.facts span{display:block;margin-top:8px;color:var(--muted);font-size:14.5px}
+section{scroll-margin-top:80px}
+.band{padding-block:84px}
+.band.soft{background:var(--soft)}
+.kick{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.band h2{font-size:clamp(32px,4.6vw,56px);line-height:1.16;font-weight:800;margin-top:10px;max-width:16em}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.wk{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.wk small{font-size:13px;font-weight:800;color:var(--green)}
+.wk h3{font-size:21px;margin-top:6px}
+.wk p{color:var(--muted);font-size:15px;margin:8px 0 0}
+.wk .out{display:block;margin-top:12px;font-size:13px;font-weight:700;color:var(--ink)}
+.path{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:40px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
+.step{padding:28px;border-right:1px solid var(--line);min-width:0}
+.step:last-child{border-right:0}
+.step .num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;overflow:hidden}
+.step .num img{width:44px;height:44px;display:block}
+.step h3{font-size:24px;margin-top:16px}
+.step p{color:var(--muted);margin:8px 0 14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--green-bg);color:#1a7a43}
+.step.hl{background:var(--black);color:#fff}
+.step.hl p{color:#bdbdbd}
+.step.hl .tag{background:rgba(55,194,106,.18);color:#7fe2a5}
+/* idea check quiz */
+.quiz{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:40px;align-items:start}
+.qlist{display:grid;gap:10px}
+.q{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+.q span{font-weight:600}
+.yn{display:flex;gap:6px;flex:0 0 auto}
+.yn button{font:700 14px var(--f);border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;min-width:58px}
+.yn button[aria-pressed="true"].y{background:var(--green);border-color:var(--green);color:#0b0b0b}
+.yn button[aria-pressed="true"].n{background:var(--black);border-color:var(--black);color:#fff}
+.qres{background:var(--black);color:#fff;border-radius:22px;padding:28px;position:sticky;top:90px}
+.qres small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9a9a9a}
+.qscore{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}
+.qscore span{font-size:22px;color:#9a9a9a}
+.qbar{height:10px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin:16px 0}
+.qbar i{display:block;height:100%;width:0;background:var(--green);border-radius:9px;transition:width .4s}
+.qres h3{font-size:22px}
+.qres p{color:#bdbdbd;margin:8px 0 18px}
+.ment{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.m{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;min-width:0}
+.ava{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;background:var(--soft);border:2px dashed #cfcfcf;color:#9a9a9a}
+.m h3{font-size:18px;margin-top:14px}
+.m p{color:var(--muted);font-size:14.5px;margin:4px 0 0}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.demo{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch;margin-top:40px}
+.demo-card{background:var(--black);color:#fff;border-radius:24px;padding:34px;min-width:0}
+.demo-card h3{font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.12}
+.demo-card p{color:#bdbdbd;margin:14px 0 22px}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who span{font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1)}
+.side{display:grid;gap:14px}
+.sbox{border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0;background:#fff}
+.sbox h3{font-size:20px}
+.sbox p{color:var(--muted);margin:6px 0 0;font-size:15px}
+.sbox.g{background:var(--green-bg);border-color:#cdeed9}
+.eco{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.e{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff;min-width:0;display:flex;gap:14px;align-items:flex-start}
+.e img{width:48px;height:48px;border-radius:12px;flex:0 0 48px}
+.e small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.e h3{font-size:21px;margin-top:2px}
+.e p{color:var(--muted);font-size:15px;margin:6px 0 0}
+.e.me{border:2px solid var(--black)}
+.faq{display:grid;gap:10px;margin-top:34px;max-width:860px}
+details{border:1px solid var(--line);border-radius:16px;padding:4px 20px;background:#fff}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:700;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--green);font-weight:800}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 16px;color:var(--muted)}
+.apply{background:var(--green);padding-block:76px}
+.apply .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.apply h2{font-size:clamp(34px,5vw,64px);line-height:1.08;font-weight:800;color:#0b0b0b}
+.apply p{font-size:18px;color:#0f3b21;margin:16px 0 0;max-width:28em}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px;font-weight:700;color:#0b0b0b}
+.checks li::before{content:"✓  "}
+.form{background:#fff;border-radius:22px;padding:26px;display:grid;gap:14px}
+.form label{font-size:14px;font-weight:700}
+.form input,.form select,.form textarea{width:100%;font:600 15px var(--f);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px}
+.form textarea{min-height:90px;resize:vertical}
+.row{display:grid;gap:7px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cnt{font-size:12px;color:var(--muted);text-align:right}
+.err{font-size:13px;color:#b42318;margin:0}
+.ok{display:grid;gap:12px}
+.ok pre{margin:0;white-space:pre-wrap;font:500 14px/1.5 var(--f);background:var(--soft);border-radius:12px;padding:12px 14px}
+footer{background:var(--black);color:#bdbdbd;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-block:28px}
+footer b{color:#fff}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;cursor:pointer}
+.sticky{display:none}
+/* teams directory */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:34px}
+.pill{font:700 14px var(--f);border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--black);border-color:var(--black);color:#fff}
+.srch{margin-left:auto;font:600 15px var(--f);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-width:220px;background:#fff;color:var(--ink)}
+.teams{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.tm{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;min-width:0;display:grid;gap:10px;align-content:start}
+.tm .th{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tm h3{font-size:20px}
+.tm p{margin:0;color:var(--muted);font-size:15px}
+.ring{--v:0;width:52px;height:52px;border-radius:50%;flex:0 0 52px;display:grid;place-items:center;background:conic-gradient(var(--c,var(--green)) calc(var(--v)*1%),var(--soft) 0);font-weight:800;font-size:15px;position:relative}
+.ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+.ring b{position:relative}
+.tmeta{display:flex;gap:6px;flex-wrap:wrap}
+.tmeta span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft)}
+.tmeta .st{background:var(--green-bg);color:#1a7a43}
+.empty{color:var(--muted);padding:20px 0}
+/* events */
+.evs{display:grid;gap:10px;margin-top:34px}
+.ev{display:grid;grid-template-columns:86px 1fr auto;gap:18px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:#fff}
+.ev .dt{text-align:center;border-right:1px solid var(--line);padding-right:16px}
+.ev .dt b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.ev .dt span{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.ev h3{font-size:19px}
+.ev p{margin:3px 0 0;color:var(--muted);font-size:14.5px}
+.ev .soon{display:inline-block;font-size:12px;font-weight:800;color:#1a7a43;background:var(--green-bg);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:3px}
+.ev.key{border:2px solid var(--black)}
+.m .btn{margin-top:14px;padding:9px 16px;font-size:14px}
+/* booking dialog */
+dialog{border:0;border-radius:22px;padding:26px;max-width:440px;width:calc(100% - 32px);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{font-size:24px}
+dialog p{color:var(--muted);margin:6px 0 14px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.x{position:absolute;right:14px;top:12px;background:none;border:0;font-size:26px;cursor:pointer;color:var(--muted)}
+/* multi-step application */
+.steps{display:flex;gap:6px;margin-bottom:4px}
+.steps i{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.steps i.on{background:var(--black)}
+.stp{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.navb{display:flex;gap:10px}
+.navb .btn{flex:1}
+.draft{font-size:12.5px;color:var(--muted);text-align:center;margin:0}
+.sel{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;counter-reset:s}
+.sel li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;color:#0b0b0b;font-weight:600}
+.sel li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:#0b0b0b;color:var(--green);display:grid;place-items:center;font-weight:800;font-size:14px}
+.sel li small{display:block;font-weight:500;color:#0f3b21;font-size:14px}
+@media (max-width:1060px){
+  .teams{grid-template-columns:1fr 1fr}
+  .links{display:none}.menu{display:grid;place-items:center}
+  .links.open{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:12px max(20px,env(safe-area-inset-left,0px)) 18px;gap:6px}
+  .links.open a{padding:10px 0}
+  .lang{margin-left:auto}
+  .weeks,.ment{grid-template-columns:1fr 1fr}
+  .facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .path,.demo,.eco,.apply .wrap,.quiz{grid-template-columns:1fr}
+  .qres{position:static}
+  .step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}
+  .nav-cta{display:none}
+}
+@media (max-width:640px){
+  .weeks,.ment,.two,.teams{grid-template-columns:1fr}
+  .srch{margin-left:0;width:100%;min-width:0}
+  .ev{grid-template-columns:64px 1fr;gap:12px}.ev .dt{padding-right:10px}.ev .dt b{font-size:24px}.ev .btn{grid-column:1/-1}.band{padding-block:60px}.hero{padding-block:48px 40px}.facts b{font-size:32px}.demo-card{padding:24px}
+  .logo span{display:none}
+  .q{flex-direction:column;align-items:flex-start}
+  .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
+  .sticky .btn{width:100%}
+  footer{padding-bottom:70px}
+}
+.swipe{display:none}
+.m{display:flex;flex-direction:column}.m .btn{margin-top:auto;align-self:flex-start}.m p{margin-bottom:14px}
+@media (max-width:640px){
+  .band{padding-block:48px!important}.band h2{margin-bottom:0}
+  .weeks{grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:24px!important}.wk{padding:14px!important}.wk h3{font-size:17px!important}.wk p{font-size:13px!important}.wk .out{font-size:12px!important}
+  .ment{grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:24px!important}.m{padding:14px!important}.m .ava{width:42px;height:42px;font-size:15px}.m h3{font-size:15px!important;margin-top:10px!important}.m p{font-size:13px!important}.m .btn{width:100%;padding:8px 10px!important;font-size:13px!important}
+  .teams{display:grid!important;grid-auto-flow:column;grid-auto-columns:84%;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;padding-bottom:6px;margin-right:calc(-1*max(20px,env(safe-area-inset-right,0px)));padding-right:20px;scrollbar-width:none}
+  .teams::-webkit-scrollbar{display:none}
+  .tm{scroll-snap-align:start}
+  .swipe{display:block;font-size:12.5px;color:var(--muted);margin:14px 0 0;text-align:right}
+  .tools{margin-top:22px!important}
+  .ev{grid-template-columns:52px 1fr auto!important;gap:10px!important;padding:12px 12px!important;align-items:center}
+  .ev .dt{padding-right:8px!important}.ev .dt b{font-size:22px!important}.ev h3{font-size:15.5px!important}.ev p{font-size:12.5px!important}
+  .ev .btn{grid-column:auto!important;padding:8px 10px!important;font-size:12px!important;white-space:normal;line-height:1.15;max-width:86px;text-align:center}
+  .evs{margin-top:22px!important}
+  .path{margin-top:24px!important}.step{padding:20px!important}
+  .quiz{margin-top:24px!important}
+}</style>
+
+<div class="strip"><div class="wrap"><span><span data-i18n="strip">Набор в весенний поток закрывается через</span><span class="cd" id="cd"></span></span><span data-i18n="strip2">КФУ · филиал в Джизаке</span></div></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%23111'/%3E%3Cpath d='M256 360V250' stroke='%23fff' stroke-width='30' stroke-linecap='round'/%3E%3Cpath d='M256 250c0-62 46-104 112-104 0 64-44 106-112 104z' fill='%2337C26A'/%3E%3Cpath d='M256 290c0-50-38-84-92-84 0 52 36 86 92 84z' fill='%2337C26A'/%3E%3Crect x='146' y='380' width='220' height='30' rx='15' fill='%2337C26A'/%3E%3C/svg%3E" alt=""><span>kfu startup hub<u>_</u></span></a>
+  <nav class="links" id="links"><a href="#program" data-i18n="n1">Программа</a><a href="#check" data-i18n="n2">Проверь идею</a><a href="#teams" data-i18n="n5">Команды</a><a href="#mentors" data-i18n="n4">Наставники</a><a href="#events" data-i18n="n6">События</a><a href="#demo">Demo Day</a><a href="#faq">FAQ</a></nav>
+  <div class="lang" role="group" aria-label="Til / Язык / Language"><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="uz" aria-pressed="false">UZ</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  <a class="btn btn-g nav-cta" href="#apply" data-i18n="cta">Подать заявку</a>
+  <button class="menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <h1 data-i18n="h1">Из идеи студента <span class="mark">в настоящий бизнес</span> за 8 недель.</h1>
+  <div class="hero-row"><p data-i18n="hp">Наставники, проверка идеи в LaunchScore и встреча с банками и инвесторами на Demo Day.</p>
+    <div class="acts"><a class="btn btn-k" href="#apply" data-i18n="cta">Подать заявку</a><a class="btn btn-s" href="#check" data-i18n="hc2">Проверить идею за минуту</a></div></div>
+</div></section>
+
+<div class="wrap"><div class="facts">
+  <div><b>8</b><span data-i18n="f1">недель программы</span></div>
+  <div><b>12</b><span data-i18n="f2">команд в потоке</span></div>
+  <div><b data-i18n="f3n">0 сум</b><span data-i18n="f3">участие для студентов</span></div>
+  <div><b>1</b><span data-i18n="f4">Demo Day с инвесторами</span></div>
+</div></div>
+
+<section class="band" id="program"><div class="wrap">
+  <span class="kick" data-i18n="n1">Программа</span>
+  <h2 data-i18n="p_t">Восемь недель. Одна цель — <span class="mark">первые клиенты</span>.</h2>
+  <div class="weeks">
+    <div class="wk"><small data-i18n="w1k">Недели 1–2</small><h3 data-i18n="w1">Проблема</h3><p data-i18n="w1p">Интервью с 20 клиентами. Понимаем, за что люди готовы платить.</p><span class="out" data-i18n="w1o">Итог: подтверждённая проблема</span></div>
+    <div class="wk"><small data-i18n="w2k">Недели 3–4</small><h3 data-i18n="w2">Проверка</h3><p data-i18n="w2p">Отчёт LaunchScore: спрос, конкуренты, окупаемость, балл 0–100.</p><span class="out" data-i18n="w2o">Итог: балл и цифры</span></div>
+    <div class="wk"><small data-i18n="w3k">Недели 5–6</small><h3 data-i18n="w3">Продукт</h3><p data-i18n="w3p">Первая версия и первые продажи. Команду усиливают студенты из KFU Work.</p><span class="out" data-i18n="w3o">Итог: первые клиенты</span></div>
+    <div class="wk"><small data-i18n="w4k">Недели 7–8</small><h3 data-i18n="w4">Питч</h3><p data-i18n="w4p">Тренировки выступлений и Demo Day перед банками и инвесторами.</p><span class="out" data-i18n="w4o">Итог: выступление на Demo Day</span></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="check"><div class="wrap">
+  <span class="kick" data-i18n="n2">Проверь идею</span>
+  <h2 data-i18n="q_t">Готова ли ваша идея? <span class="mark">Ответьте на 5 вопросов</span></h2>
+  <div class="quiz">
+    <div class="qlist" id="qlist">
+      <div class="q"><span data-i18n="q1">Я могу описать проблему клиента в одном предложении</span><div class="yn" data-q="0"><button type="button" class="y" data-i18n="yes">Да</button><button type="button" class="n" data-i18n="no">Нет</button></div></div>
+      <div class="q"><span data-i18n="q2">Я говорил хотя бы с 5 будущими клиентами</span><div class="yn" data-q="1"><button type="button" class="y" data-i18n="yes">Да</button><button type="button" class="n" data-i18n="no">Нет</button></div></div>
+      <div class="q"><span data-i18n="q3">Люди уже платят за похожее решение</span><div class="yn" data-q="2"><button type="button" class="y" data-i18n="yes">Да</button><button type="button" class="n" data-i18n="no">Нет</button></div></div>
+      <div class="q"><span data-i18n="q4">У меня есть хотя бы один напарник</span><div class="yn" data-q="3"><button type="button" class="y" data-i18n="yes">Да</button><button type="button" class="n" data-i18n="no">Нет</button></div></div>
+      <div class="q"><span data-i18n="q5">Готов уделять проекту 10 часов в неделю</span><div class="yn" data-q="4"><button type="button" class="y" data-i18n="yes">Да</button><button type="button" class="n" data-i18n="no">Нет</button></div></div>
+    </div>
+    <div class="qres" aria-live="polite">
+      <small data-i18n="qr_k">Готовность идеи</small>
+      <div class="qscore"><b id="qScore">0</b><span>/100</span></div>
+      <div class="qbar"><i id="qBar"></i></div>
+      <h3 id="qTitle"></h3>
+      <p id="qText"></p>
+      <a class="btn btn-g" href="#apply" data-i18n="cta">Подать заявку</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="path"><div class="wrap">
+  <span class="kick" data-i18n="pa_k">Путь студента</span>
+  <h2 data-i18n="pa_t">Опыт → идея → деньги</h2>
+  <div class="path">
+    <div class="step"><span class="num"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%232AABEE'/%3E%3Cpath d='M196 168v-22a30 30 0 0 1 30-30h60a30 30 0 0 1 30 30v22' fill='none' stroke='%23fff' stroke-width='30' stroke-linecap='round'/%3E%3Crect x='108' y='168' width='296' height='220' rx='44' fill='%23fff'/%3E%3Cpath d='M190 280l46 46 92-98' fill='none' stroke='%231c8fd6' stroke-width='36' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"></span><h3>KFU Work</h3><p data-i18n="pa1">Зарабатываете на заказах, собираете Паспорт карьеры и находите будущую команду.</p><span class="tag" data-i18n="pa1t">Опыт и команда</span></div>
+    <div class="step hl"><span class="num"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%2337C26A'/%3E%3Cpath d='M256 360V250' stroke='%23111' stroke-width='30' stroke-linecap='round'/%3E%3Cpath d='M256 250c0-62 46-104 112-104 0 64-44 106-112 104z' fill='%23111'/%3E%3Cpath d='M256 290c0-50-38-84-92-84 0 52 36 86 92 84z' fill='%23111'/%3E%3Crect x='146' y='380' width='220' height='30' rx='15' fill='%23111'/%3E%3C/svg%3E"></span><h3>Startup Hub</h3><p data-i18n="pa2">8 недель с наставниками превращают идею в работающий бизнес.</p><span class="tag" data-i18n="pa2t">Вы здесь</span></div>
+    <div class="step"><span class="num"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%235266EB'/%3E%3Cpath d='M116 340a140 140 0 0 1 280 0' fill='none' stroke='rgba(255,255,255,.35)' stroke-width='38' stroke-linecap='round'/%3E%3Cpath d='M116 340a140 140 0 0 1 238-100' fill='none' stroke='%23fff' stroke-width='38' stroke-linecap='round'/%3E%3Cpath d='M256 340l86-118' stroke='%23fff' stroke-width='26' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='340' r='30' fill='%23fff'/%3E%3C/svg%3E"></span><h3>LaunchScore</h3><p data-i18n="pa3">Балл шанса выжить и пакет документов открывают дорогу к банкам и инвесторам.</p><span class="tag" data-i18n="pa3t">Деньги на запуск</span></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="teams"><div class="wrap">
+  <span class="kick" data-i18n="n5">Команды</span>
+  <h2 data-i18n="tm_t">Каждая команда — <span class="mark">с баллом LaunchScore</span></h2>
+  <div class="tools" role="group" aria-label="Filter">
+    <button type="button" class="pill" data-stage="all" aria-pressed="true" data-i18n="tf0">Все</button><button type="button" class="pill" data-stage="0" aria-pressed="false" data-i18n="tf1">Идея</button><button type="button" class="pill" data-stage="1" aria-pressed="false" data-i18n="tf2">Прототип</button><button type="button" class="pill" data-stage="2" aria-pressed="false" data-i18n="tf3">Первые продажи</button>
+    <input class="srch" id="tmQ" type="search" data-i18n-ph="tf_q" placeholder="Поиск по командам" aria-label="Search">
+  </div>
+  <p class="swipe" id="teamSwipe"></p><div class="teams" id="teamList"></div>
+  <p class="note" data-i18n="tm_n">Пример: так будет выглядеть витрина команд первого потока. Названия и баллы условные.</p>
+</div></section>
+
+<section class="band soft" id="mentors"><div class="wrap">
+  <span class="kick" data-i18n="n4">Наставники</span>
+  <h2 data-i18n="m_t">Рядом люди, которые <span class="mark">уже прошли</span> этот путь</h2>
+  <div class="ment">
+    <div class="m"><div class="ava">?</div><h3 data-i18n="m1">Предприниматель</h3><p data-i18n="m1p">Свой бизнес в Джизаке, помогает с продажами</p><button type="button" class="btn btn-s" data-mentor="m1" data-i18n="bk">Записаться</button></div>
+    <div class="m"><div class="ava">?</div><h3 data-i18n="m2">Банкир</h3><p data-i18n="m2p">Кредитование малого бизнеса</p><button type="button" class="btn btn-s" data-mentor="m2" data-i18n="bk">Записаться</button></div>
+    <div class="m"><div class="ava">?</div><h3 data-i18n="m3">Преподаватель КФУ</h3><p data-i18n="m3p">Экономика и финансы</p><button type="button" class="btn btn-s" data-mentor="m3" data-i18n="bk">Записаться</button></div>
+    <div class="m"><div class="ava">?</div><h3 data-i18n="m4">IT-специалист</h3><p data-i18n="m4p">Продукт и технологии</p><button type="button" class="btn btn-s" data-mentor="m4" data-i18n="bk">Записаться</button></div>
+  </div>
+  <p class="note" data-i18n="m_n">Места для наставников. Фото и имена появятся после подтверждения.</p>
+</div></section>
+
+<section class="band" id="events"><div class="wrap">
+  <span class="kick" data-i18n="n6">События</span>
+  <h2 data-i18n="ev_t">Ближайшие события <span class="mark">открыты для всех</span></h2>
+  <div class="evs" id="evList"></div>
+  <p class="note" data-i18n="ev_n">Даты предварительные и уточняются с филиалом.</p>
+</div></section>
+
+<dialog id="bk" aria-labelledby="bkT"><form method="dialog"><button class="x" aria-label="×">×</button></form>
+  <h3 id="bkT"></h3><p data-i18n="bk_p">Консультация 30 минут, бесплатно. Выберите время и тему.</p>
+  <div class="slots" id="bkSlots"></div>
+  <div class="form" style="padding:0">
+    <div class="row"><label for="bkN" data-i18n="l1">Имя</label><input id="bkN" type="text" autocomplete="name"></div>
+    <div class="row"><label for="bkTopic" data-i18n="bk_l">О чём хотите спросить</label><textarea id="bkTopic" maxlength="200" style="min-height:70px"></textarea></div>
+    <p class="err" id="bkE" hidden></p>
+    <a class="btn btn-k" id="bkGo" href="https://t.me/mikchuo" target="_blank" rel="noopener" data-i18n="bk_go">Отправить запрос в Telegram</a>
+  </div>
+</dialog>
+
+<section class="band" id="demo"><div class="wrap">
+  <span class="kick">Demo Day</span>
+  <h2 data-i18n="d_t">Пять минут, которые меняют всё</h2>
+  <div class="demo">
+    <div class="demo-card"><h3 data-i18n="d_h">Команды выступают перед теми, кто даёт деньги.</h3><p data-i18n="d_p">Каждый проект приходит с отчётом LaunchScore, поэтому разговор сразу идёт о цифрах, а не об обещаниях.</p>
+      <div class="who"><span data-i18n="d1">Банки и МФО</span><span data-i18n="d2">Бизнес-ангелы</span><span data-i18n="d3">Фонды</span><span data-i18n="d4">Исламские банки</span></div></div>
+    <div class="side">
+      <div class="sbox g"><h3 data-i18n="s1">Для команд</h3><p data-i18n="s1p">Шанс получить кредит, инвестиции или грант уже в день выступления.</p></div>
+      <div class="sbox"><h3 data-i18n="s2">Для инвесторов</h3><p data-i18n="s2p">Отобранные проекты с баллом риска и прогнозом окупаемости.</p></div>
+      <div class="sbox"><h3 data-i18n="s3">Для университета</h3><p data-i18n="s3p">Собственные стартапы, рейтинг и рабочие места в регионе.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band soft" id="faq"><div class="wrap">
+  <span class="kick">FAQ</span>
+  <h2 data-i18n="fq_t">Частые вопросы</h2>
+  <div class="faq">
+    <details open><summary data-i18n="fq1">Нужна ли готовая идея?</summary><p data-i18n="fa1">Нет. Можно прийти с проблемой, которую хотите решить. Идею найдём в первые две недели.</p></details>
+    <details><summary data-i18n="fq2">Сколько стоит участие?</summary><p data-i18n="fa2">Для студентов КФУ бесплатно. Доли в вашем бизнесе мы не забираем.</p></details>
+    <details><summary data-i18n="fq3">Можно без команды?</summary><p data-i18n="fa3">Да. Напарников можно найти среди участников или через KFU Work.</p></details>
+    <details><summary data-i18n="fq4">Сколько времени нужно?</summary><p data-i18n="fa4">Около 10 часов в неделю: одна встреча и самостоятельная работа.</p></details>
+  </div>
+</div></section>
+
+<section class="apply" id="apply"><div class="wrap">
+  <div><h2 data-i18n="ap_t">Есть идея? Подавайте заявку.</h2><p data-i18n="ap_p">Можно одному или командой до 4 человек. Ответим в Telegram в течение недели.</p>
+    <ul class="checks"><li data-i18n="c1">Бесплатно для студентов</li><li data-i18n="c2">Без доли в вашем бизнесе</li><li data-i18n="c3">Сертификат КФУ по окончании</li></ul>
+    <ol class="sel"><li><span data-i18n="se1">Заявка<small>3 шага, около 5 минут</small></span></li><li><span data-i18n="se2">Разговор 15 минут<small>в Telegram или в филиале</small></span></li><li><span data-i18n="se3">Отбор 12 команд<small>ответ в течение недели</small></span></li><li><span data-i18n="se4">Старт программы<small>8 недель до Demo Day</small></span></li></ol></div>
+  <div>
+    <form class="form" id="hubForm" novalidate>
+      <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <span class="stp" id="stpL"></span>
+      <div data-step="0">
+        <div class="two">
+          <div class="row"><label for="hName" data-i18n="l1">Имя</label><input id="hName" type="text" placeholder="Aziz" autocomplete="name"></div>
+          <div class="row"><label for="hTg">Telegram</label><input id="hTg" type="text" placeholder="@username"></div>
+        </div>
+        <div class="two" style="margin-top:14px">
+          <div class="row"><label for="hFac" data-i18n="l2">Факультет и курс</label><input id="hFac" type="text" data-i18n-ph="l2ph" placeholder="Экономика, 2 курс"></div>
+          <div class="row"><label for="hTeam" data-i18n="l3">Команда</label><select id="hTeam"><option value="1" data-i18n="t1">Один</option><option value="2" data-i18n="t2">2 человека</option><option value="3" data-i18n="t3">3 человека</option><option value="4" data-i18n="t4">4 человека</option></select></div>
+        </div>
+      </div>
+      <div data-step="1" hidden>
+        <div class="row"><label for="hIdea" data-i18n="l4">Идея в двух предложениях</label><textarea id="hIdea" maxlength="300" data-i18n-ph="l4ph" placeholder="Какую проблему решаете и для кого"></textarea><span class="cnt" id="hCnt">0 / 300</span></div>
+        <div class="two" style="margin-top:4px">
+          <div class="row"><label for="hStage" data-i18n="l5">Стадия</label><select id="hStage"><option data-i18n="tf1">Идея</option><option data-i18n="tf2">Прототип</option><option data-i18n="tf3">Первые продажи</option></select></div>
+          <div class="row"><label for="hNeed" data-i18n="l6">Что нужнее всего</label><select id="hNeed"><option data-i18n="nd1">Наставник</option><option data-i18n="nd2">Команда</option><option data-i18n="nd3">Деньги на запуск</option><option data-i18n="nd4">Первые клиенты</option></select></div>
+        </div>
+      </div>
+      <div data-step="2" hidden>
+        <p style="margin:0;color:var(--muted)" data-i18n="rv">Проверьте заявку. Балл из теста «Готова ли идея» добавится автоматически.</p>
+        <pre id="hPrev" style="margin:0;white-space:pre-wrap;font:500 14px/1.5 var(--f);background:var(--soft);border-radius:12px;padding:12px 14px"></pre>
+      </div>
+      <p class="err" id="hErr" hidden></p>
+      <div class="navb"><button class="btn btn-s" type="button" id="hBack" data-i18n="back" hidden>Назад</button><button class="btn btn-k" type="submit" id="hNext"></button></div>
+      <p class="draft" id="hDraft" data-i18n="draft">Черновик сохраняется на этом устройстве автоматически.</p>
+    </form>
+    <div class="form ok" id="hOk" hidden>
+      <h3 style="font-size:22px" data-i18n="ok_t">Почти готово</h3>
+      <p style="margin:0;color:var(--muted)" data-i18n="ok_p">Отправьте заявку сообщением в Telegram <b>@mikchuo</b>.</p>
+      <pre id="hText"></pre>
+      <div class="acts"><a class="btn btn-g" id="hTgLink" href="https://t.me/mikchuo" target="_blank" rel="noopener" data-i18n="ok_tg">Открыть Telegram</a><button class="btn btn-s" type="button" id="hCopy" data-i18n="ok_c">Скопировать</button></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<div class="sticky"><a class="btn btn-k" href="#apply" data-i18n="cta">Подать заявку</a></div>
+<footer><div class="wrap"><span><b>kfu startup hub_</b> · <span data-i18n="strip2">КФУ · филиал в Джизаке</span></span><span>KFU Work · Startup Hub · LaunchScore</span></div></footer>
+
+<script>
+(function(){
+var I={
+strip:{uz:'Bahorgi oqimga qabul yopilishiga',en:'Spring intake closes in'},strip2:{uz:'QFU · Jizzax filiali',en:'KFU · Jizzakh branch'},
+n1:{uz:'Dastur',en:'Program'},n2:{uz:'Gʻoyani tekshir',en:'Check your idea'},n3:{uz:'Yoʻl',en:'Path'},n4:{uz:'Murabbiylar',en:'Mentors'},cta:{uz:'Ariza topshirish',en:'Apply now'},
+h1:{uz:'Talaba gʻoyasidan <span class="mark">haqiqiy biznesga</span> 8 haftada.',en:'From a student idea <span class="mark">to a real business</span> in 8 weeks.'},
+hp:{uz:'Murabbiylar, LaunchScore’da gʻoyani tekshirish va Demo Day’da banklar hamda investorlar bilan uchrashuv.',en:'Mentors, an idea check in LaunchScore and a Demo Day with banks and investors.'},
+hc2:{uz:'Gʻoyani bir daqiqada tekshirish',en:'Check your idea in a minute'},
+f1:{uz:'haftalik dastur',en:'weeks of program'},f2:{uz:'jamoa bir oqimda',en:'teams per intake'},f3n:{uz:'0 soʻm',en:'Free'},f3:{uz:'talabalar uchun',en:'for students'},f4:{uz:'investorlar bilan Demo Day',en:'Demo Day with investors'},
+p_t:{uz:'Sakkiz hafta. Bitta maqsad — <span class="mark">birinchi mijozlar</span>.',en:'Eight weeks. One goal: <span class="mark">first customers</span>.'},
+w1k:{uz:'1–2-haftalar',en:'Weeks 1–2'},w1:{uz:'Muammo',en:'Problem'},w1p:{uz:'20 ta mijoz bilan suhbat. Odamlar nima uchun pul toʻlashini tushunamiz.',en:'Interviews with 20 customers to learn what people will pay for.'},w1o:{uz:'Natija: tasdiqlangan muammo',en:'Outcome: a validated problem'},
+w2k:{uz:'3–4-haftalar',en:'Weeks 3–4'},w2:{uz:'Tekshiruv',en:'Validation'},w2p:{uz:'LaunchScore hisoboti: talab, raqobatchilar, oʻzini oqlash, 0–100 ball.',en:'A LaunchScore report: demand, competitors, payback, a 0–100 score.'},w2o:{uz:'Natija: ball va raqamlar',en:'Outcome: a score and numbers'},
+w3k:{uz:'5–6-haftalar',en:'Weeks 5–6'},w3:{uz:'Mahsulot',en:'Product'},w3p:{uz:'Birinchi versiya va birinchi sotuvlar. Jamoani KFU Work talabalari kuchaytiradi.',en:'A first version and first sales. KFU Work students strengthen the team.'},w3o:{uz:'Natija: birinchi mijozlar',en:'Outcome: first customers'},
+w4k:{uz:'7–8-haftalar',en:'Weeks 7–8'},w4:{uz:'Pitch',en:'Pitch'},w4p:{uz:'Chiqishlar mashqi va banklar hamda investorlar oldida Demo Day.',en:'Pitch practice and a Demo Day in front of banks and investors.'},w4o:{uz:'Natija: Demo Day’da chiqish',en:'Outcome: a Demo Day pitch'},
+q_t:{uz:'Gʻoyangiz tayyormi? <span class="mark">5 ta savolga javob bering</span>',en:'Is your idea ready? <span class="mark">Answer 5 questions</span>'},
+q1:{uz:'Mijoz muammosini bitta gapda tushuntira olaman',en:'I can describe the customer’s problem in one sentence'},q2:{uz:'Kamida 5 ta boʻlajak mijoz bilan gaplashganman',en:'I’ve talked to at least 5 future customers'},q3:{uz:'Odamlar oʻxshash yechim uchun allaqachon pul toʻlaydi',en:'People already pay for a similar solution'},q4:{uz:'Kamida bitta sherigim bor',en:'I have at least one teammate'},q5:{uz:'Loyihaga haftasiga 10 soat ajrata olaman',en:'I can give the project 10 hours a week'},
+yes:{uz:'Ha',en:'Yes'},no:{uz:'Yoʻq',en:'No'},qr_k:{uz:'Gʻoya tayyorligi',en:'Idea readiness'},
+pa_k:{uz:'Talaba yoʻli',en:'Student path'},pa_t:{uz:'Tajriba → gʻoya → pul',en:'Experience → idea → funding'},
+pa1:{uz:'Buyurtmalarda pul ishlaysiz, Karyera pasportini toʻplaysiz va kelajakdagi jamoani topasiz.',en:'Earn on orders, build your Career Passport and find your future team.'},pa1t:{uz:'Tajriba va jamoa',en:'Experience and team'},
+pa2:{uz:'Murabbiylar bilan 8 hafta gʻoyani ishlaydigan biznesga aylantiradi.',en:'Eight weeks with mentors turn an idea into a working business.'},pa2t:{uz:'Siz shu yerdasiz',en:'You are here'},
+pa3:{uz:'Omon qolish balli va hujjatlar toʻplami banklar va investorlarga yoʻl ochadi.',en:'A survival score and a document pack open the way to banks and investors.'},pa3t:{uz:'Ishga tushirish uchun pul',en:'Launch funding'},
+m_t:{uz:'Yoningizda bu yoʻlni <span class="mark">allaqachon bosib oʻtganlar</span>',en:'Mentors who have <span class="mark">already walked</span> this path'},
+m1:{uz:'Tadbirkor',en:'Entrepreneur'},m1p:{uz:'Jizzaxda oʻz biznesi bor, sotuvda yordam beradi',en:'Runs a business in Jizzakh, helps with sales'},m2:{uz:'Bankir',en:'Banker'},m2p:{uz:'Kichik biznesni kreditlash',en:'Small-business lending'},m3:{uz:'QFU oʻqituvchisi',en:'KFU lecturer'},m3p:{uz:'Iqtisodiyot va moliya',en:'Economics and finance'},m4:{uz:'IT mutaxassis',en:'IT specialist'},m4p:{uz:'Mahsulot va texnologiyalar',en:'Product and technology'},
+m_n:{uz:'Murabbiylar uchun joylar. Surat va ismlar tasdiqlangandan keyin chiqadi.',en:'Mentor slots. Photos and names will appear once confirmed.'},
+d_t:{uz:'Hammasini oʻzgartiradigan besh daqiqa',en:'Five minutes that change everything'},d_h:{uz:'Jamoalar pul beradiganlar oldida chiqish qiladi.',en:'Teams pitch to the people who fund them.'},d_p:{uz:'Har bir loyiha LaunchScore hisoboti bilan keladi, shuning uchun suhbat vaʼdalar emas, raqamlar haqida boradi.',en:'Every project comes with a LaunchScore report, so the talk is about numbers, not promises.'},
+d1:{uz:'Banklar va MMT',en:'Banks and MFIs'},d2:{uz:'Biznes-farishtalar',en:'Business angels'},d3:{uz:'Fondlar',en:'Funds'},d4:{uz:'Islomiy banklar',en:'Islamic banks'},
+s1:{uz:'Jamoalar uchun',en:'For teams'},s1p:{uz:'Chiqish kuniyoq kredit, investitsiya yoki grant olish imkoniyati.',en:'A chance to get a loan, investment or grant on the day.'},s2:{uz:'Investorlar uchun',en:'For investors'},s2p:{uz:'Risk balli va oʻzini oqlash prognozi bilan tanlangan loyihalar.',en:'Curated projects with a risk score and payback forecast.'},s3:{uz:'Universitet uchun',en:'For the university'},s3p:{uz:'Oʻz startaplari, reyting va hududda ish oʻrinlari.',en:'Its own startups, ranking and jobs in the region.'},
+fq_t:{uz:'Koʻp beriladigan savollar',en:'Frequently asked questions'},
+fq1:{uz:'Tayyor gʻoya kerakmi?',en:'Do I need a ready idea?'},fa1:{uz:'Yoʻq. Hal qilmoqchi boʻlgan muammo bilan kelish mumkin. Gʻoyani dastlabki ikki haftada topamiz.',en:'No. Come with a problem you want to solve; we’ll find the idea in the first two weeks.'},
+fq2:{uz:'Ishtirok qancha turadi?',en:'How much does it cost?'},fa2:{uz:'QFU talabalari uchun bepul. Biznesingizdan ulush olmaymiz.',en:'Free for KFU students. We take no equity in your business.'},
+fq3:{uz:'Jamoasiz boʻladimi?',en:'Can I join without a team?'},fa3:{uz:'Ha. Sheriklarni ishtirokchilar orasidan yoki KFU Work orqali topish mumkin.',en:'Yes. Find teammates among participants or through KFU Work.'},
+fq4:{uz:'Qancha vaqt kerak?',en:'How much time does it take?'},fa4:{uz:'Haftasiga taxminan 10 soat: bitta uchrashuv va mustaqil ish.',en:'About 10 hours a week: one meeting plus independent work.'},
+ap_t:{uz:'Gʻoyangiz bormi? Ariza topshiring.',en:'Got an idea? Apply.'},ap_p:{uz:'Yakka yoki 4 kishigacha jamoa boʻlib. Bir hafta ichida Telegramda javob beramiz.',en:'Solo or in a team of up to 4. We reply on Telegram within a week.'},
+c1:{uz:'Talabalar uchun bepul',en:'Free for students'},c2:{uz:'Biznesingizdan ulush olinmaydi',en:'No equity taken'},c3:{uz:'Yakunda QFU sertifikati',en:'KFU certificate at the end'},
+l1:{uz:'Ism',en:'Name'},l2:{uz:'Fakultet va kurs',en:'Faculty and year'},l2ph:{uz:'Iqtisodiyot, 2-kurs',en:'Economics, year 2'},l3:{uz:'Jamoa',en:'Team'},t1:{uz:'Yakka',en:'Solo'},t2:{uz:'2 kishi',en:'2 people'},t3:{uz:'3 kishi',en:'3 people'},t4:{uz:'4 kishi',en:'4 people'},
+l4:{uz:'Gʻoya ikki gapda',en:'Your idea in two sentences'},l4ph:{uz:'Qaysi muammoni kim uchun hal qilasiz',en:'What problem you solve and for whom'},send:{uz:'Arizani yuborish',en:'Send application'},
+ok_t:{uz:'Deyarli tayyor',en:'Almost done'},ok_p:{uz:'Arizani Telegramda <b>@mikchuo</b> ga xabar qilib yuboring.',en:'Send the application as a Telegram message to <b>@mikchuo</b>.'},ok_tg:{uz:'Telegramni ochish',en:'Open Telegram'},ok_c:{uz:'Nusxalash',en:'Copy'},
+n5:{uz:'Jamoalar',en:'Teams'},n6:{uz:'Tadbirlar',en:'Events'},tm_t:{uz:'Har bir jamoa — <span class="mark">LaunchScore balli bilan</span>',en:'Every team comes <span class="mark">with a LaunchScore</span>'},
+tf0:{uz:'Hammasi',en:'All'},tf1:{uz:'Gʻoya',en:'Idea'},tf2:{uz:'Prototip',en:'Prototype'},tf3:{uz:'Birinchi sotuvlar',en:'First sales'},tf_q:{uz:'Jamoalar boʻyicha qidiruv',en:'Search teams'},
+tm_n:{uz:'Namuna: birinchi oqim jamoalari vitrinasi shunday koʻrinadi. Nomlar va ballar shartli.',en:'Example: this is how the first intake’s team showcase will look. Names and scores are illustrative.'},
+bk:{uz:'Yozilish',en:'Book a slot'},bk_p:{uz:'30 daqiqalik bepul maslahat. Vaqt va mavzuni tanlang.',en:'A free 30-minute session. Pick a time and a topic.'},bk_l:{uz:'Nima haqida soʻramoqchisiz',en:'What do you want to ask'},bk_go:{uz:'Telegramda soʻrov yuborish',en:'Send request on Telegram'},
+ev_t:{uz:'Yaqin tadbirlar <span class="mark">hamma uchun ochiq</span>',en:'Upcoming events <span class="mark">open to everyone</span>'},ev_n:{uz:'Sanalar taxminiy va filial bilan aniqlashtiriladi.',en:'Dates are preliminary and confirmed with the branch.'},
+se1:{uz:'Ariza<small>3 qadam, taxminan 5 daqiqa</small>',en:'Application<small>3 steps, about 5 minutes</small>'},se2:{uz:'15 daqiqalik suhbat<small>Telegramda yoki filialda</small>',en:'A 15-minute talk<small>on Telegram or at the branch</small>'},se3:{uz:'12 jamoani tanlash<small>bir hafta ichida javob</small>',en:'12 teams selected<small>answer within a week</small>'},se4:{uz:'Dastur boshlanishi<small>Demo Day’gacha 8 hafta</small>',en:'Program starts<small>8 weeks to Demo Day</small>'},
+l5:{uz:'Bosqich',en:'Stage'},l6:{uz:'Eng kerakli narsa',en:'What you need most'},nd1:{uz:'Murabbiy',en:'A mentor'},nd2:{uz:'Jamoa',en:'A team'},nd3:{uz:'Ishga tushirish uchun pul',en:'Launch money'},nd4:{uz:'Birinchi mijozlar',en:'First customers'},
+rv:{uz:'Arizani tekshiring. «Gʻoya tayyormi» testi balli avtomatik qoʻshiladi.',en:'Check your application. Your idea-readiness score is added automatically.'},back:{uz:'Orqaga',en:'Back'},draft:{uz:'Qoralama shu qurilmada avtomatik saqlanadi.',en:'Your draft is saved on this device automatically.'}
+};
+var D={
+ru:{d:'д',h:'ч',m:'мин',err:'Укажите имя, Telegram и опишите идею хотя бы одним предложением.',copied:'Скопировано',sel:'Выделено: Ctrl+C',head:'Заявка в KFU Startup Hub',f:['Имя','Telegram','Факультет','Команда','Идея'],
+ lv:[['Начните с проблемы','Отметьте ответы слева. Даже с низким баллом можно подать заявку: идею доработаем вместе.'],['Хорошее начало','Поговорите с клиентами и найдите напарника. Программа поможет пройти этот путь.'],['Почти готово','Идея проверяется в жизни. В Hub вы превратите её в первые продажи.'],['Вы готовы к Hub','Сильная заявка. Подавайте, пока открыт набор.']]},
+uz:{d:'k',h:'s',m:'daq',err:'Ism, Telegram va gʻoyani kamida bitta gap bilan kiriting.',copied:'Nusxalandi',sel:'Belgilandi: Ctrl+C',head:'KFU Startup Hub’ga ariza',f:['Ism','Telegram','Fakultet','Jamoa','Gʻoya'],
+ lv:[['Muammodan boshlang','Chapdagi javoblarni belgilang. Past ball bilan ham ariza topshirish mumkin: gʻoyani birga yaxshilaymiz.'],['Yaxshi boshlanish','Mijozlar bilan gaplashing va sherik toping. Dastur bu yoʻlda yordam beradi.'],['Deyarli tayyor','Gʻoya hayotda sinalmoqda. Hub’da uni birinchi sotuvlarga aylantirasiz.'],['Siz Hub’ga tayyorsiz','Kuchli ariza. Qabul ochiqligida topshiring.']]},
+en:{d:'d',h:'h',m:'min',err:'Enter your name, Telegram and at least one sentence about your idea.',copied:'Copied',sel:'Selected: press Ctrl+C',head:'KFU Startup Hub application',f:['Name','Telegram','Faculty','Team','Idea'],
+ lv:[['Start with the problem','Answer on the left. You can apply even with a low score: we’ll shape the idea together.'],['A good start','Talk to customers and find a teammate. The program helps you get there.'],['Almost there','Your idea is meeting reality. In the Hub you’ll turn it into first sales.'],['You’re ready for the Hub','A strong application. Apply while the intake is open.']]}
+};
+var $=function(id){return document.getElementById(id)}, lang='ru', root=document.documentElement;
+var els=[].slice.call(document.querySelectorAll('[data-i18n]')), phs=[].slice.call(document.querySelectorAll('[data-i18n-ph]'));
+els.forEach(function(e){e.__ru=e.innerHTML}); phs.forEach(function(e){e.__ru=e.getAttribute('placeholder')});
+function applyLang(l){lang=l;root.setAttribute('lang',l);
+  els.forEach(function(e){var k=e.getAttribute('data-i18n'),v=l!=='ru'&&I[k]&&I[k][l];e.innerHTML=v||e.__ru;});
+  phs.forEach(function(e){var k=e.getAttribute('data-i18n-ph'),v=l!=='ru'&&I[k]&&I[k][l];e.setAttribute('placeholder',v||e.__ru);});
+  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l));});
+  try{localStorage.setItem('hub-lang',l)}catch(e){} quiz(); tick(); teams(); events(); showStep();}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang'))})});
+var mb=$('menuBtn'),ln=$('links');
+mb.addEventListener('click',function(){var o=ln.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+ln.addEventListener('click',function(e){if(e.target.tagName==='A'){ln.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+// countdown to intake close (edit this date)
+var DEADLINE=new Date('2027-01-15T23:59:00+05:00');
+function tick(){var d=D[lang],ms=Math.max(0,DEADLINE-new Date()),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4),c=$('cd');c.textContent='';
+  [[dd,d.d],[hh,d.h],[mm,d.m]].forEach(function(p){var s=document.createElement('span');s.textContent=p[0]+' '+p[1];c.appendChild(s);});}
+setInterval(tick,30000);
+// idea readiness quiz
+var ans=[null,null,null,null,null];
+document.querySelectorAll('.yn').forEach(function(g){var i=+g.getAttribute('data-q');g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){ans[i]=b.classList.contains('y');g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});quiz();});});});
+function quiz(){var s=ans.filter(function(a){return a===true}).length*20,lv=s<=20?0:s<=40?1:s<=80?2:3;$('qScore').textContent=s;$('qBar').style.width=s+'%';$('qTitle').textContent=D[lang].lv[lv][0];$('qText').textContent=D[lang].lv[lv][1];}
+// strings for the new blocks: [ru, uz, en]
+var X={
+ stp:[['Шаг 1 из 3 · О вас','Шаг 2 из 3 · Идея','Шаг 3 из 3 · Проверка'],['1/3-qadam · Siz haqingizda','2/3-qadam · Gʻoya','3/3-qadam · Tekshiruv'],['Step 1 of 3 · About you','Step 2 of 3 · Idea','Step 3 of 3 · Review']],
+ next:['Дальше','Keyingi','Next'],send:['Отправить заявку','Arizani yuborish','Send application'],
+ e0:['Укажите имя и Telegram.','Ism va Telegramni kiriting.','Enter your name and Telegram.'],e1:['Опишите идею хотя бы одним предложением.','Gʻoyani kamida bitta gap bilan yozing.','Describe your idea in at least one sentence.'],
+ f2:[['Стадия','Нужнее всего','Балл готовности'],['Bosqich','Eng kerakli','Tayyorlik balli'],['Stage','Needs most','Readiness score']],
+ bkT:['Запись: ','Yozilish: ','Booking: '],bkE:['Выберите время и укажите имя.','Vaqtni tanlang va ismingizni kiriting.','Pick a time and enter your name.'],bkH:['Запись на консультацию KFU Startup Hub','KFU Startup Hub maslahatiga yozilish','KFU Startup Hub mentor session'],
+ bkF:[['Наставник','Время','Имя','Тема'],['Murabbiy','Vaqt','Ism','Mavzu'],['Mentor','Time','Name','Topic']],
+ slots:[['Вт 16:00','Чт 18:00','Сб 11:00'],['Se 16:00','Pa 18:00','Sh 11:00'],['Tue 16:00','Thu 18:00','Sat 11:00']],
+ cal:['В календарь','Taqvimga','Add to calendar'],inD:[function(n){return n===0?'сегодня':'через '+n+' дн.'},function(n){return n===0?'bugun':n+' kundan keyin'},function(n){return n===0?'today':'in '+n+' days'}],
+ team:['чел.','kishi','people'],swipe:['Листайте команды →','Jamoalarni suring →','Swipe teams →'],none:['Ничего не нашлось.','Hech narsa topilmadi.','Nothing found.'],st:[['Идея','Прототип','Продажи'],['Gʻoya','Prototip','Sotuvlar'],['Idea','Prototype','Sales']]
+};
+function x(k){return X[k][{ru:0,uz:1,en:2}[lang]]}
+// teams directory (demo data)
+var TEAMS=[{n:'AgroSklad',s:2,sc:78,p:3,d:['Холодильный склад для фермеров по подписке','Fermerlar uchun obunali sovutgichli ombor','A subscription cold store for farmers']},
+ {n:'MedNavbat',s:1,sc:71,p:3,d:['Запись к врачу через Telegram без очередей','Telegram orqali navbatsiz shifokorga yozilish','Book a doctor on Telegram, no queues']},
+ {n:'HunarMarket',s:2,sc:69,p:2,d:['Онлайн-витрина для ремесленников Джизака','Jizzax hunarmandlari uchun onlayn vitrina','An online shop for Jizzakh artisans']},
+ {n:'TilKids',s:1,sc:64,p:2,d:['Кружок английского для школьников района','Tuman maktab oʻquvchilari uchun ingliz tili toʻgaragi','An English club for local schoolkids']},
+ {n:'EcoPack',s:0,sc:52,p:4,d:['Бумажные пакеты вместо пластика для базаров','Bozorlar uchun plastik oʻrniga qogʻoz paketlar','Paper bags instead of plastic for bazaars']},
+ {n:'ParkUp',s:0,sc:45,p:3,d:['Поиск свободной парковки в центре города','Shahar markazida boʻsh avtoturargoh topish','Find free parking downtown']}];
+var tmS='all',tmQ='';
+function teams(){var box=$('teamList');box.textContent='';var tsw=$('teamSwipe');if(tsw)tsw.textContent=x('swipe');var L={ru:0,uz:1,en:2}[lang];
+  var l=TEAMS.filter(function(t){return (tmS==='all'||t.s===+tmS)&&(t.n+' '+t.d[L]).toLowerCase().indexOf(tmQ)>-1}).sort(function(a,b){return b.sc-a.sc});
+  if(!l.length){var e=document.createElement('p');e.className='empty';e.textContent=x('none');box.appendChild(e);return}
+  l.forEach(function(t){var c=document.createElement('article');c.className='tm';c.innerHTML='<div class="th"><h3></h3><div class="ring"><b></b></div></div><p></p><div class="tmeta"><span class="st"></span><span></span><span>LaunchScore</span></div>';
+    c.querySelector('h3').textContent=t.n;var r=c.querySelector('.ring');r.style.setProperty('--v',t.sc);r.style.setProperty('--c',t.sc>=70?'#37C26A':t.sc>=55?'#f5b301':'#f04438');r.querySelector('b').textContent=t.sc;
+    c.querySelector('p').textContent=t.d[L];var sp=c.querySelectorAll('.tmeta span');sp[0].textContent=x('st')[t.s];sp[1].textContent=t.p+' '+x('team');box.appendChild(c)});}
+document.querySelectorAll('[data-stage]').forEach(function(b){b.addEventListener('click',function(){tmS=b.getAttribute('data-stage');document.querySelectorAll('[data-stage]').forEach(function(y){y.setAttribute('aria-pressed',String(y===b))});teams()})});
+$('tmQ').addEventListener('input',function(){tmQ=this.value.trim().toLowerCase();teams()});
+// events (preliminary dates; edit here)
+var EVS=[{d:'2026-12-05T15:00',h:2,t:['День открытых дверей Hub','Hub ochiq eshiklar kuni','Hub open day'],p:['Знакомство с программой и наставниками · КФУ Джизак','Dastur va murabbiylar bilan tanishuv · QFU Jizzax','Meet the program and mentors · KFU Jizzakh']},
+ {d:'2026-12-12T16:00',h:2,t:['Воркшоп: как говорить с клиентами','Vorkshop: mijozlar bilan qanday gaplashish','Workshop: how to talk to customers'],p:['Готовим 10 вопросов для интервью','Suhbat uchun 10 ta savol tayyorlaymiz','We prepare 10 interview questions']},
+ {d:'2026-12-19T17:00',h:1,t:['Office hours с банкиром','Bankir bilan office hours','Office hours with a banker'],p:['Кредиты и гранты для студентов: вопросы и ответы','Talabalar uchun kredit va grantlar: savol-javob','Loans and grants for students: Q&A']},
+ {d:'2027-01-15T23:59',h:0,k:1,t:['Последний день подачи заявок','Ariza topshirishning oxirgi kuni','Application deadline'],p:['Заявки после этой даты — в следующий поток','Bu sanadan keyingi arizalar — keyingi oqimga','Later applications go to the next intake']},
+ {d:'2027-02-01T15:00',h:2,t:['Старт весеннего потока','Bahorgi oqim boshlanishi','Spring intake kicks off'],p:['Первая встреча 12 команд с наставниками','12 jamoaning murabbiylar bilan birinchi uchrashuvi','First meeting of 12 teams with mentors']},
+ {d:'2027-03-27T14:00',h:3,k:1,t:['Demo Day','Demo Day','Demo Day'],p:['Команды выступают перед банками и инвесторами','Jamoalar banklar va investorlar oldida chiqadi','Teams pitch to banks and investors']}];
+function gdate(dt){return dt.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
+function events(){var box=$('evList');box.textContent='';var L={ru:0,uz:1,en:2}[lang],loc=lang==='en'?'en-US':lang==='uz'?'uz-UZ':'ru-RU',now=new Date();
+  EVS.forEach(function(e){var dt=new Date(e.d+':00+05:00');if(dt<now)return;var days=Math.floor((dt-now)/864e5),c=document.createElement('div');c.className='ev'+(e.k?' key':'');
+    c.innerHTML='<div class="dt"><b></b><span></span></div><div><h3></h3><p></p></div><a class="btn btn-s" target="_blank" rel="noopener"></a>';
+    c.querySelector('.dt b').textContent=dt.getDate();c.querySelector('.dt span').textContent=dt.toLocaleDateString(loc,{month:'short'}).replace('.','');
+    var h=c.querySelector('h3');h.textContent=e.t[L];var s=document.createElement('span');s.className='soon';s.textContent=x('inD')(days);h.appendChild(s);
+    c.querySelector('p').textContent=dt.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'})+' · '+e.p[L];
+    var end=new Date(dt.getTime()+(e.h||1)*36e5),a=c.querySelector('a');a.textContent=x('cal');
+    a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.t[L]+' · KFU Startup Hub')+'&dates='+gdate(dt)+'/'+gdate(end)+'&details='+encodeURIComponent(e.p[L])+'&location='+encodeURIComponent('KFU Jizzakh');box.appendChild(c)});}
+// mentor booking
+var bk=$('bk'),bkM=null,bkS=null;
+function bkLink(){var f=x('bkF'),n=$('bkN').value.trim();var txt=[x('bkH'),f[0]+': '+(bkM?document.querySelector('[data-i18n="'+bkM+'"]').textContent:''),f[1]+': '+(bkS||'—'),f[2]+': '+(n||'—'),f[3]+': '+($('bkTopic').value.trim()||'—')].join('\n');$('bkGo').href='https://t.me/mikchuo?text='+encodeURIComponent(txt)}
+function bkOpen(m){bkM=m;bkS=null;$('bkT').textContent=x('bkT')+document.querySelector('[data-i18n="'+m+'"]').textContent;$('bkE').hidden=true;var sl=$('bkSlots');sl.textContent='';
+  x('slots').forEach(function(s){var b=document.createElement('button');b.type='button';b.className='pill';b.textContent=s;b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){bkS=s;sl.querySelectorAll('button').forEach(function(y){y.setAttribute('aria-pressed',String(y===b))});bkLink()});sl.appendChild(b)});
+  bkLink();if(bk.showModal)bk.showModal();else bk.setAttribute('open','')}
+document.querySelectorAll('[data-mentor]').forEach(function(b){b.addEventListener('click',function(){bkOpen(b.getAttribute('data-mentor'))})});
+['bkN','bkTopic'].forEach(function(id){$(id).addEventListener('input',bkLink)});
+$('bkGo').addEventListener('click',function(e){if(!bkS||$('bkN').value.trim().length<2){e.preventDefault();$('bkE').hidden=false;$('bkE').textContent=x('bkE');return}setTimeout(function(){bk.close&&bk.close()},300)});
+bk.addEventListener('click',function(e){if(e.target===bk&&bk.close)bk.close()});
+// multi-step application with draft autosave
+var step=0,FIELDS=['hName','hTg','hFac','hTeam','hIdea','hStage','hNeed'];
+try{var dr=JSON.parse(localStorage.getItem('hub-draft')||'{}');FIELDS.forEach(function(id){if(dr[id]!=null)$(id)[$(id).tagName==='SELECT'?'selectedIndex':'value']=dr[id]})}catch(e){}
+function saveDraft(){var o={};FIELDS.forEach(function(id){o[id]=$(id).tagName==='SELECT'?$(id).selectedIndex:$(id).value});try{localStorage.setItem('hub-draft',JSON.stringify(o))}catch(e){}}
+FIELDS.forEach(function(id){$(id).addEventListener('input',saveDraft);$(id).addEventListener('change',saveDraft)});
+function optT(id){var s=$(id);return s.options[s.selectedIndex].textContent}
+function appText(){var d=D[lang],f=x('f2'),sc=ans.filter(function(a){return a===true}).length*20;return [d.head,d.f[0]+': '+$('hName').value.trim(),d.f[1]+': '+$('hTg').value.trim(),d.f[2]+': '+($('hFac').value.trim()||'—'),d.f[3]+': '+optT('hTeam'),d.f[4]+': '+$('hIdea').value.trim(),f[0]+': '+optT('hStage'),f[1]+': '+optT('hNeed'),f[2]+': '+(ans.some(function(a){return a!==null})?sc+'/100':'—')].join('\n')}
+function showStep(){document.querySelectorAll('[data-step]').forEach(function(s){s.hidden=+s.getAttribute('data-step')!==step});document.querySelectorAll('.steps i').forEach(function(i,k){i.className=k<=step?'on':''});
+  $('stpL').textContent=x('stp')[step];$('hBack').hidden=step===0;$('hNext').textContent=step<2?x('next'):x('send');if(step===2)$('hPrev').textContent=appText();$('hErr').hidden=true}
+$('hBack').addEventListener('click',function(){step--;showStep()});
+$('hIdea').addEventListener('input',function(){$('hCnt').textContent=this.value.length+' / 300'});$('hCnt').textContent=$('hIdea').value.length+' / 300';
+$('hubForm').addEventListener('submit',function(e){e.preventDefault();var err=$('hErr');
+  if(step===0&&($('hName').value.trim().length<2||$('hTg').value.trim().length<3)){err.hidden=false;err.textContent=x('e0');return}
+  if(step===1&&$('hIdea').value.trim().length<10){err.hidden=false;err.textContent=x('e1');return}
+  if(step<2){step++;showStep();return}
+  var text=appText();$('hText').textContent=text;$('hTgLink').href='https://t.me/mikchuo?text='+encodeURIComponent(text);$('hubForm').hidden=true;$('hOk').hidden=false;try{localStorage.removeItem('hub-draft')}catch(e){}});
+$('hCopy').addEventListener('click',function(){var b=this,t=$('hText').textContent,d=D[lang];function sel(){var r=document.createRange();r.selectNodeContents($('hText'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=d.sel;}try{navigator.clipboard.writeText(t).then(function(){b.textContent=d.copied},sel)}catch(e){sel()}});
+var st='ru';try{var sl0=localStorage.getItem('hub-lang');if(sl0&&D[sl0])st=sl0}catch(e){}
+applyLang(st);
+})();
+</script>
+</body></html>
