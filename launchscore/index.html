@@ -1,0 +1,1416 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LaunchScore</title><meta name="description" content="LaunchScore — проверка бизнеса до открытия: балл шанса выжить 0–100, окупаемость и связь с банками и инвесторами в Узбекистане."><meta name="theme-color" content="#0f1220"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta property="og:title" content="LaunchScore"><meta property="og:description" content="LaunchScore — проверка бизнеса до открытия: балл шанса выжить 0–100, окупаемость и связь с банками и инвесторами в Узбекистане."><meta property="og:image" content="icon.png"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<meta name="description" content="LaunchScore — проверка бизнеса до открытия и связь проверенных проектов с банками и инвесторами. Русский, oʻzbekcha, English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: navy "street-map" hero with a live report card, then light editorial bands; each band = one question an entrepreneur or investor asks. */
+:root{
+  --bg:#eef4fb; --bg-2:#e2ecf8; --surface:#fafcff; --ink:#0b1b33; --muted:#51627c; --line:#cfdcec;
+  --brand:#3d4fd6; --brand-ink:#ffffff; --sky:#8b97ff; --navy:#121826; --navy-2:#1a2140;
+  --hero-ink:#eaf4ff; --hero-muted:#b7bdd6; --hero-line:rgba(169,196,228,.22); --hero-card:rgba(9,40,84,.72);
+  --ok:#14866a; --ok-bg:#dff3ec; --warn:#a86b00; --warn-bg:#fbefd6; --bad:#c23b3b; --bad-bg:#fbe3e3;
+  --shadow:0 18px 40px -22px rgba(10,12,24,.45);
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:16px; --wrap:1160px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#07111e; --bg-2:#0b1828; --surface:#0f1e33; --ink:#e6eefa; --muted:#93a7c3; --line:#1d3352;
+  --brand:#8b97ff; --brand-ink:#0e1220; --sky:#b3bbff; --navy:#041a38; --navy-2:#06264f;
+  --hero-ink:#eaf4ff; --hero-muted:#9fb9d9; --hero-line:rgba(159,185,217,.18); --hero-card:rgba(10,32,64,.78);
+  --ok:#3fd0a3; --ok-bg:#0d2f27; --warn:#f0bd52; --warn-bg:#33270d; --bad:#ff7a7a; --bad-bg:#3a1717;
+  --shadow:0 18px 40px -22px rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#07111e; --bg-2:#0b1828; --surface:#0f1e33; --ink:#e6eefa; --muted:#93a7c3; --line:#1d3352;
+  --brand:#8b97ff; --brand-ink:#0e1220; --sky:#b3bbff; --navy:#041a38; --navy-2:#06264f;
+  --hero-ink:#eaf4ff; --hero-muted:#9fb9d9; --hero-line:rgba(159,185,217,.18); --hero-card:rgba(10,32,64,.78);
+  --ok:#3fd0a3; --ok-bg:#0d2f27; --warn:#f0bd52; --warn-bg:#33270d; --bad:#ff7a7a; --bad-bg:#3a1717;
+  --shadow:0 18px 40px -22px rgba(0,0,0,.7); color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--navy)}
+a{color:inherit}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--hero-line)}
+.hdr .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--hero-ink);font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#8b97ff,#3d4fd6);display:grid;place-items:center;color:#fff;font-size:17px;font-weight:800}
+.logo b{color:#8b97ff}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{color:var(--hero-muted);text-decoration:none;font-size:14px;font-weight:600;padding:8px 10px;border-radius:9px;transition:color .2s,background .2s}
+.nav a:hover{color:var(--hero-ink);background:rgba(255,255,255,.07)}
+.hdr-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--hero-line);background:transparent;color:var(--hero-ink);display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{background:rgba(255,255,255,.08)}
+.menu-btn{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px/1 var(--f-body);padding:13px 20px;border-radius:12px;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-sky{background:#8b97ff;color:#0e1220;box-shadow:0 10px 24px -12px rgba(139,151,255,.8)}
+.btn-sky:hover{background:#a4adff}
+.btn-ghost{background:transparent;color:var(--hero-ink);border-color:rgba(169,196,228,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+.btn-brand{background:var(--brand);color:var(--brand-ink)}
+.btn-brand:hover{filter:brightness(1.08)}
+.btn-line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-line:hover{border-color:var(--brand);color:var(--brand)}
+.btn-sm{padding:10px 14px;font-size:14px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;color:var(--hero-ink);background:
+  radial-gradient(900px 420px at 85% 10%,rgba(139,151,255,.22),transparent 60%),
+  radial-gradient(700px 400px at 0% 100%,rgba(61,79,214,.55),transparent 60%),
+  linear-gradient(160deg,var(--navy-2),var(--navy) 70%);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;background-image:
+  linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:linear-gradient(180deg,#000 10%,transparent 85%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-block:72px 84px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b3bbff}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#8b97ff;box-shadow:0 0 0 4px rgba(139,151,255,.18)}
+.hero h1{font-size:clamp(34px,5.2vw,58px);font-weight:800;margin-top:16px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#8b97ff,#c9cfff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-top:18px;font-size:clamp(16px,1.6vw,19px);color:var(--hero-muted);max-width:34em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px;padding-top:24px;border-top:1px solid var(--hero-line)}
+.hero-facts div{display:flex;flex-direction:column;gap:2px}
+.hero-facts strong{font-size:28px;font-weight:800;color:#fff}
+.hero-facts span{font-size:13px;color:var(--hero-muted);max-width:15em;line-height:1.4}
+
+/* report card (hero visual) */
+.rcard{background:var(--hero-card);border:1px solid rgba(179,187,255,.25);border-radius:20px;padding:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.rcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.rcard-top small{display:block;color:var(--hero-muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.rcard-top h3{font-size:19px;margin-top:4px;color:#fff}
+.rcard-top p{font-size:13px;color:var(--hero-muted)}
+.tag-demo{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0e1220;background:#ffd166;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.rcard-body{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;margin-top:16px}
+.map{border-radius:14px;overflow:hidden;border:1px solid var(--hero-line);background:#1a2036;aspect-ratio:1/1;max-width:100%}
+.map svg{display:block;width:100%;height:100%}
+.gauge{text-align:center}
+.gauge svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.gauge .g-val{font-size:36px;font-weight:800;fill:#fff}
+.gauge .g-lbl{font-size:11px;font-weight:700;fill:var(--hero-muted);letter-spacing:.08em}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill-ok{color:#3fd0a3;background:rgba(63,208,163,.14)}
+.pill-warn{color:#f0bd52;background:rgba(240,189,82,.14)}
+.pill-bad{color:#ff8a8a;background:rgba(255,122,122,.14)}
+.rcard-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.rcard-rows div{background:rgba(255,255,255,.05);border:1px solid var(--hero-line);border-radius:12px;padding:10px 12px;min-width:0}
+.rcard-rows span{display:block;font-size:11px;color:var(--hero-muted);font-weight:600}
+.rcard-rows b{font-size:16px;color:#fff}
+.rcard-tip{margin-top:14px;font-size:14px;color:var(--hero-ink);background:rgba(139,151,255,.1);border-left:3px solid #8b97ff;padding:10px 12px;border-radius:0 10px 10px 0}
+
+/* ---------- sections ---------- */
+section{scroll-margin-top:80px}
+.band{padding-block:88px}
+.band-alt{background:var(--bg-2)}
+.sec-head{max-width:720px;margin-bottom:44px}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.sec-head h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;margin-top:10px}
+.sec-head p{margin-top:14px;color:var(--muted);font-size:17px}
+.src{font-size:12.5px;color:var(--muted);margin-top:14px}
+.src a{color:var(--muted)}
+
+/* problem */
+.problem{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.funnel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.funnel h3{font-size:16px;color:var(--muted);font-weight:700}
+.bar-row{margin-top:20px}
+.bar-row .lbl{display:flex;justify-content:space-between;font-weight:700;font-size:15px;gap:12px}
+.bar{height:14px;border-radius:99px;background:var(--bg-2);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--brand)}
+.bar i.red{background:var(--bad)}
+.big-stat{display:flex;align-items:baseline;gap:14px;margin-top:26px;padding-top:22px;border-top:1px dashed var(--line)}
+.big-stat strong{font-size:54px;font-weight:800;color:var(--bad);line-height:1}
+.big-stat span{color:var(--muted);font-weight:600}
+.story{display:grid;gap:18px}
+.story p{font-size:18px}
+.story .quote{font-size:22px;font-weight:700;line-height:1.4;padding-left:18px;border-left:4px solid var(--sky)}
+.story ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.story li{display:flex;gap:10px;color:var(--muted)}
+.story li::before{content:"✕";color:var(--bad);font-weight:800}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:18px}
+.step h3{font-size:20px;margin-top:18px}
+.step p{margin-top:8px;color:var(--muted)}
+.step .time{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent);padding:4px 10px;border-radius:99px}
+.data-src{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:center}
+.data-src span{font-size:14px;color:var(--muted);font-weight:600;margin-right:4px}
+.chip{font-size:14px;font-weight:700;padding:7px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}
+
+/* demo tool */
+.tool{display:grid;grid-template-columns:400px 1fr;gap:24px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow);min-width:0}
+.field{display:grid;gap:7px;margin-bottom:18px}
+.field label,.field .flabel{font-size:14px;font-weight:700}
+.field .hint{font-size:12.5px;color:var(--muted)}
+select,input[type=number]{font:600 15px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 12px;width:100%}
+select:focus,input:focus{outline:2px solid var(--brand);outline-offset:1px}
+input[type=range]{width:100%;accent-color:var(--brand)}
+.range-row{display:flex;align-items:center;gap:12px}
+.range-row output{min-width:2.4em;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{text-align:center;font-size:14px;font-weight:700;padding:9px 6px;border-radius:9px;cursor:pointer;color:var(--muted)}
+.seg input:checked+label{background:var(--brand);color:var(--brand-ink)}
+.seg input:focus-visible+label{outline:3px solid var(--sky)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.result-head h3{font-size:22px}
+.result-head p{color:var(--muted);font-size:14px;margin-top:4px}
+.score-wrap{display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:center;margin-top:18px}
+.score-wrap svg{width:100%;max-width:220px;height:auto}
+.score-val{font-size:44px;font-weight:800;fill:var(--ink)}
+.score-cap{font-size:11px;font-weight:700;fill:var(--muted);letter-spacing:.08em}
+.verdict{font-size:15px;font-weight:800;padding:6px 12px;border-radius:99px;display:inline-flex;gap:8px;align-items:center}
+.verdict::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.v-ok{color:var(--ok);background:var(--ok-bg)}
+.v-warn{color:var(--warn);background:var(--warn-bg)}
+.v-bad{color:var(--bad);background:var(--bad-bg)}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.metric{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);min-width:0}
+.metric span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.metric b{font-size:19px;font-variant-numeric:tabular-nums}
+.advice{margin-top:20px;display:grid;gap:10px;padding:0;list-style:none}
+.advice li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.advice li::before{content:"→";color:var(--brand);font-weight:800}
+.disclaimer{margin-top:18px;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
+
+/* report contents */
+.report-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ritem{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}
+.ritem .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand)}
+.ritem .ico svg{width:22px;height:22px}
+.ritem h3{font-size:17px;margin-top:14px}
+.ritem p{margin-top:6px;color:var(--muted);font-size:14.5px}
+.plan-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.plan-box{border-radius:var(--r);padding:20px 22px;border:1px solid var(--line);background:var(--surface)}
+.plan-box h3{font-size:17px}
+.plan-box p{margin-top:6px;color:var(--muted);font-size:14.5px}
+.plan-box.free{border-style:dashed}
+
+/* audiences */
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.acard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.acard h3{font-size:19px}
+.acard .who{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.acard ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.acard li{display:flex;gap:9px;color:var(--muted);font-size:15px}
+.acard li::before{content:"✓";color:var(--ok);font-weight:800}
+
+/* money */
+.pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.price{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.price.feat{border:2px solid var(--brand);box-shadow:var(--shadow)}
+.price .who{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.price h3{font-size:20px}
+.price .amt{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.price .amt small{font-size:14px;color:var(--muted);font-weight:600}
+.price p{color:var(--muted);font-size:14.5px}
+.badge{position:absolute;top:-12px;left:22px;font-size:12px;font-weight:800;color:var(--brand-ink);background:var(--brand);padding:4px 9px;border-radius:7px}
+.econ{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:28px;align-items:start}
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:420px}
+th,td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.minus td{color:var(--muted)}
+tr.total td{font-weight:800;border-bottom:0;font-size:17px}
+tr.total td.r{color:var(--ok)}
+.why-list{display:grid;gap:12px}
+.why{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.why b{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:10px;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);font-size:15px}
+.why h3{font-size:16px}
+.why p{font-size:14px;color:var(--muted);margin-top:2px}
+.note{margin-top:16px;font-size:13px;color:var(--warn);background:var(--warn-bg);border-radius:12px;padding:12px 14px}
+
+/* investors */
+.inv-hero{background:linear-gradient(150deg,var(--navy-2),var(--navy));color:var(--hero-ink);border-radius:24px;padding:44px;position:relative;overflow:hidden}
+.inv-hero::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(139,151,255,.3),transparent 70%)}
+.inv-hero .kicker{color:#b3bbff}
+.inv-hero h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;margin-top:10px;max-width:18em;position:relative;z-index:1}
+.inv-hero p{color:var(--hero-muted);margin-top:14px;max-width:44em;font-size:17px;position:relative;z-index:1}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;position:relative;z-index:1}
+.compare div{border:1px solid var(--hero-line);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.04)}
+.compare small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-muted)}
+.compare p{margin-top:6px;color:#fff;font-weight:600;font-size:16px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px;counter-reset:f}
+.fstep{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;min-width:0}
+.fstep::before{counter-increment:f;content:counter(f);font-size:13px;font-weight:800;color:var(--brand)}
+.fstep h3{font-size:16px;margin-top:6px}
+.fstep p{font-size:14px;color:var(--muted);margin-top:4px}
+.inv-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.inv-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+.inv-box h3{font-size:19px}
+.inv-box ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.inv-box li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:15px}
+.inv-box li b{color:var(--ink)}
+.inv-box li span{color:var(--muted)}
+.inv-box li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);margin-top:8px}
+.halal{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.halal .moon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.halal h3{font-size:19px}
+.halal p{color:var(--muted);margin-top:6px;font-size:15px}
+.legal{margin-top:16px;font-size:14px;color:var(--warn);background:var(--warn-bg);border-radius:14px;padding:14px 16px}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.road::before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:var(--line)}
+.rstep{position:relative;padding-right:18px}
+.rstep .dot{width:40px;height:40px;border-radius:50%;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;position:relative;z-index:1;font-weight:800;color:var(--muted)}
+.rstep.now .dot{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 18%,transparent)}
+.rstep small{display:block;margin-top:16px;font-size:13px;font-weight:800;color:var(--brand);letter-spacing:.04em;text-transform:uppercase}
+.rstep h3{font-size:18px;margin-top:4px}
+.rstep p{color:var(--muted);font-size:14.5px;margin-top:6px}
+
+/* risks / faq */
+.faq{display:grid;gap:12px;max-width:860px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 20px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-weight:700;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;font-weight:500;color:var(--brand);transition:transform .2s;flex:0 0 auto}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:18px;color:var(--muted)}
+details .risk{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);margin-right:6px}
+
+/* team + cta */
+.team{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}
+.team-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px;min-width:0}
+.team-card h3{font-size:24px}
+.team-card p{color:var(--muted);margin-top:10px}
+.team-card .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.kfu{background:linear-gradient(150deg,#3d4fd6,#121826);color:#eaf4ff;border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.kfu small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b3bbff}
+.kfu h3{font-size:22px;margin-top:8px}
+.kfu p{color:#b7bdd6;font-size:15px;margin-top:8px}
+.cta{background:linear-gradient(150deg,var(--navy-2),var(--navy));color:var(--hero-ink)}
+.cta .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-block:80px}
+.cta h2{font-size:clamp(28px,3.6vw,44px);font-weight:800}
+.cta p{color:var(--hero-muted);margin-top:14px;font-size:17px}
+.form{background:var(--hero-card);border:1px solid var(--hero-line);border-radius:20px;padding:26px;display:grid;gap:14px}
+.form label{font-size:14px;font-weight:700;color:var(--hero-ink)}
+.form input,.form select{background:rgba(255,255,255,.06);border:1px solid var(--hero-line);color:#fff;border-radius:11px;padding:12px;font:600 15px var(--f-body);width:100%}
+.form select option{color:#0b1b33}
+.form input::placeholder{color:var(--hero-muted)}
+.form .row{display:grid;gap:7px}
+.form-msg{font-size:14px;color:#3fd0a3;background:rgba(63,208,163,.12);border-radius:10px;padding:10px 12px}
+.contact{font-size:14px;color:var(--hero-muted)}
+.contact b{color:#fff;user-select:all}
+footer{background:var(--navy);color:var(--hero-muted);font-size:14px;border-top:1px solid var(--hero-line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:26px}
+footer a{color:var(--hero-muted)}
+
+/* grid children never force the page wider */
+.hero .wrap>*,.problem>*,.tool>*,.econ>*,.team>*,.cta .wrap>*,.inv-grid>*,.score-wrap>*,.two>*{min-width:0}
+
+/* reveal */
+.rv{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{transform:translateY(16px)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .nav{display:none}
+  .menu-btn{display:grid}
+  .nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--navy);padding:10px max(20px,env(safe-area-inset-right,0px)) 18px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--hero-line)}
+  .nav.open a{padding:12px 10px;font-size:16px}
+  .hdr-actions{margin-left:auto}
+  .report-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:920px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px;padding-block:52px 64px}
+  .problem,.tool,.econ,.team,.cta .wrap,.inv-grid{grid-template-columns:1fr}
+  .steps,.aud{grid-template-columns:1fr 1fr}
+  .road{grid-template-columns:1fr 1fr;row-gap:30px}
+  .road::before{display:none}
+}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .band{padding-block:64px}
+  .hdr-cta{display:none}
+  .steps,.aud,.report-grid,.pricing,.plan-split,.compare,.flow,.road{grid-template-columns:1fr}
+  .rcard{padding:18px}
+  .rcard-body{grid-template-columns:104px 1fr;gap:12px}
+  .gauge .g-val{font-size:40px}
+  .rcard-rows{grid-template-columns:1fr 1fr}
+  .rcard-rows div:last-child{grid-column:span 2}
+  .score-wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .metrics{grid-template-columns:1fr 1fr}
+  .inv-hero{padding:28px 22px}
+  .halal{grid-template-columns:1fr}
+  .hero-facts{grid-template-columns:1fr;gap:14px}
+  .hero-facts div{flex-direction:row;align-items:baseline;gap:12px}
+  .hero-facts strong{font-size:22px;flex:0 0 92px}
+  .hero-facts span{max-width:none}
+  .two{grid-template-columns:1fr}
+}
+</style>
+
+<style>
+/* hero orbs, floating chips, section accents */
+.hero{background:radial-gradient(800px 420px at 80% 0%,rgba(139,151,255,.28),transparent 60%),linear-gradient(165deg,#4a5ae0,#3d4fd6 35%,#121826 100%)}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,#d9ddff,#8b97ff 38%,#3d4fd6 75%);box-shadow:0 24px 50px -18px rgba(0,0,0,.55);pointer-events:none}
+.orb.o1{width:96px;height:96px;right:6%;top:70px}
+.orb.o2{width:54px;height:54px;left:-18px;bottom:28%;opacity:.85}
+.orb.o3{width:26px;height:26px;right:42%;top:40px;opacity:.7}
+.chip-float{position:absolute;z-index:2;font-size:13px;font-weight:800;color:#fff;background:#0e1220;border:1px solid rgba(179,187,255,.35);padding:8px 13px;border-radius:999px;box-shadow:0 12px 24px -12px rgba(0,0,0,.6);white-space:nowrap}
+.chip-float b{color:#8b97ff}
+.rc-wrap{position:relative}
+.cf1{left:-26px;top:38%}
+.cf2{left:32px;top:-16px}
+.cf3{right:24px;bottom:-16px}
+.sec-head h2{position:relative;padding-bottom:16px}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--brand),var(--sky))}
+.sec-head p{max-width:40em}
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.role .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand)}
+.role h3{font-size:20px}
+.role p{color:var(--muted);font-size:15px}
+.role a{margin-top:auto;font-weight:800;color:var(--brand);text-decoration:none;font-size:15px}
+.role a:hover{text-decoration:underline}
+/* steps 4 */
+.steps.four{grid-template-columns:repeat(4,1fr)}
+/* bank */
+.bank{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.pack{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);min-width:0}
+.pack-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.pack-head small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pack-head h3{font-size:18px;margin-top:2px}
+.pack-rows{display:grid;gap:10px;margin-top:14px}
+.pack-row{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.pack-row span{color:var(--muted)}
+.pack-row b{font-variant-numeric:tabular-nums;text-align:right}
+.pack-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.feat-list{display:grid;gap:12px}
+.bfeat{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.bfeat .ic{flex:0 0 38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand)}
+.bfeat h3{font-size:16px}
+.bfeat p{font-size:14px;color:var(--muted);margin-top:2px}
+.pilot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:24px;background:linear-gradient(150deg,#3d4fd6,#121826);color:#eaf4ff;border-radius:20px;padding:26px 28px}
+.pilot h3{font-size:22px}
+.pilot p{color:#b7bdd6;margin-top:6px;max-width:36em}
+/* investors */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters span{font-size:14px;font-weight:700;padding:7px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.filters span.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0;position:relative}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.proj-top small{font-size:12px;color:var(--muted);font-weight:700}
+.proj h3{font-size:18px}
+.proj .seal{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--ok);background:var(--ok-bg);padding:4px 8px;border-radius:7px;white-space:nowrap}
+.proj .meter{height:8px;border-radius:99px;background:var(--bg-2);overflow:hidden}
+.proj .meter i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+.proj .meter i.mid{background:var(--warn)}
+.proj dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.proj dt{font-size:12px;color:var(--muted);font-weight:600}
+.proj dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
+.proj .need{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
+.proj .need b{color:var(--ink);font-size:16px}
+.ex-note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.model{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.model small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.model h3{font-size:18px;margin-top:6px}
+.model p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.model.halal-m{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.model.halal-m small{color:var(--ok)}
+.protect{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.protect div{background:var(--bg-2);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.protect b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.inv-cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:24px;background:linear-gradient(150deg,#3d4fd6,#121826);color:#eaf4ff;border-radius:20px;padding:26px 28px}
+.inv-cta h3{font-size:22px}
+.inv-cta p{color:#b7bdd6;margin-top:6px;max-width:34em}
+.inv-cta .waitlist{margin-top:0;flex:1 1 360px;max-width:520px}
+.legal{margin-top:14px}
+/* pricing tweaks */
+.price .cta-row{margin-top:auto;padding-top:8px}
+.price .cta-row .btn{width:100%}
+.price ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.price li{display:flex;gap:8px;font-size:14.5px;color:var(--muted)}
+.price li::before{content:"✓";color:var(--ok);font-weight:800}
+/* order form */
+.waitlist{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.waitlist input{flex:1 1 200px;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(169,196,228,.3);color:#fff;border-radius:11px;padding:12px;font:600 15px var(--f-body)}
+.waitlist input::placeholder{color:#b7bdd6}
+.wl-msg{margin-top:10px;font-size:14px;color:#3fd0a3}
+.wl-msg a{color:#b3bbff}
+.order-ok{display:grid;gap:12px}
+.order-ok h3{font-size:20px;color:#fff}
+.order-ok .ticket{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#b3bbff}
+.order-ok pre{margin:0;white-space:pre-wrap;font:500 14px/1.5 var(--f-body);color:var(--hero-ink);background:rgba(255,255,255,.06);border:1px solid var(--hero-line);border-radius:12px;padding:12px 14px}
+.order-ok .acts{display:flex;flex-wrap:wrap;gap:10px}
+.form .field-err{font-size:13px;color:#ffd166}
+.form textarea{background:rgba(255,255,255,.06);border:1px solid var(--hero-line);color:#fff;border-radius:11px;padding:12px;font:600 15px var(--f-body);width:100%;min-height:76px;resize:vertical}
+.form textarea::placeholder{color:var(--hero-muted)}
+.form .two{grid-template-columns:1fr 1fr}
+.plans-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.plans-pick input{position:absolute;opacity:0;pointer-events:none}
+.plans-pick label{display:block;text-align:center;border:1px solid var(--hero-line);border-radius:12px;padding:10px 8px;cursor:pointer;color:#fff;font-size:14px;font-weight:700}
+.plans-pick input:checked+label{border-color:#8b97ff;background:rgba(139,151,255,.16)}
+.plans-pick input:focus-visible+label{outline:3px solid var(--sky)}
+.contacts{display:grid;gap:12px;margin-top:22px}
+.contacts div{display:flex;gap:12px;align-items:center;color:var(--hero-muted);font-size:15px}
+.contacts b{color:#fff;user-select:all}
+.contacts .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(139,151,255,.12);color:#b3bbff;flex:0 0 36px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding-block:40px 24px}
+.foot-grid h4{margin:0 0 10px;color:var(--hero-ink);font-size:14px}
+.foot-grid a{display:block;text-decoration:none;padding:3px 0}
+.foot-grid a:hover{color:var(--hero-ink)}
+.foot-bottom{border-top:1px solid var(--hero-line)}
+.foot-bottom .wrap{padding-block:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.bank>*,.roles>*,.projects>*{min-width:0}
+.plans-pick,.seg{position:relative}
+.plans-pick input,.seg input{width:1px!important;height:1px!important;padding:0!important;margin:0;border:0}
+.pack-head{flex-wrap:wrap}
+.pack-head .pill{white-space:nowrap}
+@media (max-width:640px){.cf1,.orb.o2{display:none}.cf2{right:auto;left:16px}.plans-pick{grid-template-columns:1fr}}
+@media (max-width:1080px){.projects,.models{grid-template-columns:1fr 1fr}.protect{grid-template-columns:1fr 1fr}.steps.four{grid-template-columns:1fr 1fr}}
+@media (max-width:920px){.bank{grid-template-columns:1fr}.roles{grid-template-columns:1fr}.cf1{left:-8px}}
+@media (max-width:640px){.projects,.models,.protect,.steps.four,.form .two{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.orb.o1{width:60px;height:60px;top:auto;bottom:24px}.orb.o3{display:none}.chip-float{font-size:12px;padding:6px 10px}.cf1{left:-6px;top:auto;bottom:118px}.cf2{right:-6px}.cf3{right:10px}.pilot,.inv-cta{padding:22px}}
+</style>
+
+<style>
+.lang{display:flex;gap:4px;padding:3px;border:1px solid var(--hero-line);border-radius:12px}
+.lang button{font:800 12.5px var(--f-body);color:var(--hero-muted);background:transparent;border:0;border-radius:9px;padding:7px 9px;cursor:pointer;letter-spacing:.02em}
+.lang button[aria-pressed="true"]{background:#8b97ff;color:#0e1220}
+.lang button:hover{color:var(--hero-ink)}
+.logo-mark svg{display:block}
+/* methodology */
+.method{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.method>*{min-width:0}
+.weights{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:18px;box-shadow:var(--shadow)}
+.w-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 48px;gap:16px;align-items:center}
+.w-lbl b{display:block;font-size:15.5px}
+.w-lbl span{font-size:13px;color:var(--muted)}
+.w-bar{height:12px;border-radius:99px;background:var(--bg-2);overflow:hidden}
+.w-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--sky));transform-origin:left}
+.w-bar i{width:0}
+.w-pct{text-align:right;font-size:17px}
+.scale-box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.scale-box h3{font-size:17px}
+.scale{display:grid;grid-template-columns:39fr 25fr 36fr;margin-top:12px;border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:800;text-align:center}
+.scale span{padding:7px 0;color:#fff}
+.s-bad{background:var(--bad)}.s-mid{background:var(--warn)}.s-ok{background:var(--ok)}
+.scale-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.scale-list li{display:flex;gap:10px;font-size:14.5px;color:var(--muted)}
+.scale-list li b{color:var(--ink)}
+.scale-list i{flex:0 0 10px;height:10px;border-radius:50%;margin-top:6px}
+.d-bad{background:var(--bad)}.d-mid{background:var(--warn)}.d-ok{background:var(--ok)}
+/* sample report */
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.doc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 26px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 7%,transparent),transparent)}
+.doc-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--brand)}
+.doc-head h3{font-size:20px;margin-top:8px}
+.doc-head p{color:var(--muted);font-size:14px;margin-top:4px}
+.doc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.doc-sec{padding:20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.doc-sec:nth-child(3n){border-right:0}
+.doc-sec small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.doc-sum{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.doc-score{display:flex;align-items:baseline;gap:4px}
+.doc-score b{font-size:56px;line-height:1;color:var(--ok)}
+.doc-score span{color:var(--muted);font-weight:700}
+.doc-sum p{font-size:14px;color:var(--muted)}
+table.mini{min-width:0;width:100%;margin-top:10px;font-size:14px}
+table.mini td{padding:7px 0;border-bottom:1px dashed var(--line)}
+table.mini tr:last-child td{border-bottom:0}
+table.mini td.r{text-align:right;font-weight:700;white-space:nowrap;padding-left:10px}
+table.mini tr.tot td{font-weight:800;color:var(--ok)}
+.doc-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.doc-list li{display:flex;gap:8px;font-size:14px;color:var(--muted)}
+.doc-list li::before{content:"!";flex:0 0 18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--warn);background:var(--warn-bg)}
+.doc-list.ok li::before{content:"✓";color:var(--ok);background:var(--ok-bg)}
+.doc-foot{padding:14px 26px;font-size:13px;color:var(--muted);background:var(--bg-2)}
+/* market */
+.mk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mk{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.mk b{display:block;font-size:34px;font-weight:800;color:var(--brand);line-height:1.1}
+.mk b.mk-bad{color:var(--bad)}
+.mk h3{font-size:16px;margin-top:8px}
+.mk p{font-size:14px;color:var(--muted);margin-top:6px}
+.som{margin-top:16px;background:linear-gradient(150deg,#3d4fd6,#121826);color:#eaf4ff;border-radius:20px;padding:24px 28px}
+.som small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b3bbff}
+.som h3{font-size:clamp(19px,2.2vw,24px);margin-top:6px}
+.som p{color:#b7bdd6;margin-top:6px;font-size:14.5px}
+/* compare */
+table.cmp{min-width:640px}
+table.cmp th{text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)}
+table.cmp td,table.cmp th{text-align:center}
+table.cmp td:first-child,table.cmp th:first-child{text-align:left}
+table.cmp .us{background:color-mix(in srgb,var(--brand) 9%,transparent);font-weight:800;color:var(--brand)}
+table.cmp th.us{color:var(--brand)}
+table.cmp td.no{color:var(--bad);font-weight:800}
+table.cmp tr:last-child td{border-bottom:0}
+/* status */
+.road2{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.r2{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0;position:relative}
+.r2 small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.r2 h3{font-size:19px;margin-top:6px}
+.r2 ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.r2 li{display:flex;gap:8px;font-size:14.5px;color:var(--muted)}
+.r2 li::before{content:"•";color:var(--brand);font-weight:800}
+.r2.done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.r2.done small{color:var(--ok)}
+.r2.done li::before{content:"✓";color:var(--ok)}
+.r2.now{border:2px solid var(--brand);box-shadow:var(--shadow)}
+.r2.now small{color:var(--brand)}
+.ask{margin-top:20px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.ask small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.ask h3{font-size:20px;margin-top:4px}
+.ask ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.ask li{font-size:14.5px;color:var(--muted)}
+.ask li b{color:var(--ink)}
+@media (max-width:1080px){.mk-grid,.road2{grid-template-columns:1fr 1fr}.doc-grid{grid-template-columns:1fr 1fr}.doc-sec:nth-child(3n){border-right:1px solid var(--line)}.doc-sec:nth-child(2n){border-right:0}.ask{grid-template-columns:1fr}}
+@media (max-width:920px){.method{grid-template-columns:1fr}}
+@media (max-width:640px){.mk-grid,.road2,.doc-grid{grid-template-columns:1fr}.doc-sec{border-right:0!important}.w-row{grid-template-columns:1fr 44px}.w-bar{grid-column:1/-1;grid-row:2}.doc-head{padding:20px}.doc-sec{padding:18px 20px}.mk b{font-size:30px}}
+@media (max-width:1240px){
+  .nav{display:none}
+  .menu-btn{display:grid}
+  .nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--navy);padding:10px max(20px,env(safe-area-inset-right,0px)) 18px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--hero-line)}
+  .nav.open a{padding:12px 10px;font-size:16px}
+  .hdr-actions{margin-left:auto}
+}
+@media (max-width:640px){.lang button{padding:7px 7px}.hdr .wrap{gap:10px}.logo{font-size:16px;gap:8px}.hero-facts strong{flex-basis:112px}}
+@media (max-width:420px){#themeBtn{display:none}}@media (max-width:340px){.logo span:last-child{display:none}}
+
+/* ===== Mercury-style theme layer: dark, calm, glass, indigo ===== */
+:root:root:root{
+  --bg:#0e1220; --bg-2:#131a2c; --surface:rgba(255,255,255,.055); --ink:#eef0f8; --muted:#a3abc4; --line:rgba(255,255,255,.11);
+  --brand:#7d8cff; --brand-ink:#0e1220; --sky:#a4adff; --navy:#0b0f1c; --navy-2:#1a2140;
+  --hero-ink:#eef0f8; --hero-muted:#b7bdd6; --hero-line:rgba(255,255,255,.14); --hero-card:rgba(255,255,255,.07);
+  --ok:#6fe3b0; --ok-bg:rgba(111,227,176,.12); --warn:#f3c86b; --warn-bg:rgba(243,200,107,.12); --bad:#ff8f8f; --bad-bg:rgba(255,143,143,.12);
+  --shadow:0 24px 60px -30px rgba(0,0,0,.8); color-scheme:dark}
+body{background:radial-gradient(1200px 600px at 50% -10%,rgba(125,140,255,.12),transparent 60%),var(--bg)}
+#themeBtn,.orb{display:none!important}
+.hero{background:
+  radial-gradient(900px 420px at 50% 110%,rgba(70,110,90,.55),transparent 70%),
+  radial-gradient(700px 360px at 12% 18%,rgba(214,150,140,.32),transparent 70%),
+  radial-gradient(700px 360px at 88% 12%,rgba(120,140,220,.42),transparent 70%),
+  linear-gradient(180deg,#363f5e 0%,#47506d 45%,#273133 100%)!important}
+.hero::before{opacity:.12}
+.hero h1,.sec-head h2,.inv-hero h2,.cta h2{font-weight:300;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;background:none;-webkit-background-clip:initial;background-clip:initial;color:#d9ddff}
+.sec-head h2::after{display:none}
+.kicker,.eyebrow{color:#b3bbff}
+.eyebrow::before{background:#b3bbff;box-shadow:0 0 0 4px rgba(179,187,255,.18)}
+.btn-sky,.btn-brand{background:#5266EB!important;color:#fff!important;box-shadow:none}
+.btn-sky:hover,.btn-brand:hover{background:#6375f0!important;filter:none}
+.btn-ghost,.btn-line{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:var(--ink)}
+.hdr{background:rgba(14,18,32,.55)!important;backdrop-filter:blur(14px)}
+.role,.step,.panel,.ritem,.acard,.price,.bfeat,.pack,.proj,.model,.mk,.r2,.ask,.weights,.scale-box,.doc,.table-wrap,details,.fstep,.inv-box,.halal,.b2b-cta,.funnel,.tc,.plan-box{background:var(--surface)!important;border-color:var(--line)!important;backdrop-filter:blur(12px)}
+.band-alt{background:rgba(255,255,255,.02)}
+.rcard,.form{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);backdrop-filter:blur(14px)}
+.pilot,.inv-cta,.som{background:linear-gradient(150deg,#2b3566,#161c33)!important}
+.cta,footer{background:#0b0f1c!important}
+select,input[type=number]{background:rgba(255,255,255,.06);color:var(--ink)}
+select option{color:#0e1220}
+.protect div,.doc-foot{background:rgba(255,255,255,.04)}
+table.cmp .us{background:rgba(125,140,255,.12)}
+.lang button[aria-pressed="true"]{background:#5266EB;color:#fff}
+.logo-mark{background:none;overflow:hidden}
+.chip-float{background:rgba(14,18,32,.75);backdrop-filter:blur(10px)}
+.price.feat{border-color:#7d8cff!important}
+.badge{background:#5266EB!important;color:#fff!important}
+.loan{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.loan-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.loan-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.loan-g span{display:block;font-size:12.5px;opacity:.7}.loan-g b{font-size:17px;font-variant-numeric:tabular-nums}
+.scen{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.scen-h{display:flex;justify-content:space-between;align-items:center}
+.scen-h button{background:none;border:0;color:inherit;opacity:.65;cursor:pointer;font:inherit;font-size:13px;text-decoration:underline}
+.scen-t{overflow-x:auto}
+.scen table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px;font-variant-numeric:tabular-nums}
+.scen th,.scen td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.scen td.best{font-weight:800}
+@media (max-width:560px){.loan-g{grid-template-columns:1fr 1fr}}
+@media print{body>*:not(main),header,nav,footer,.no-print,#demoForm,main>section:not(#check),.sec-head,.lang,.menu{display:none!important}#check .tool{display:block!important}#check{padding:0!important}*{box-shadow:none!important;backdrop-filter:none!important}}.acts-c{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.acts-c #toOrder{grid-column:1/-1}
+.acts-c .btn{justify-content:center;text-align:center;min-width:0;white-space:normal;line-height:1.2;padding-left:10px;padding-right:10px}
+.swipe{display:none}
+.mcta{display:none}
+@media (max-width:640px){
+  section[id]{padding-top:52px!important;padding-bottom:52px!important}
+  .sec-head{margin-bottom:26px!important}
+  .steps.four{grid-template-columns:1fr 1fr!important;gap:10px}
+  .step{padding:16px!important;min-width:0}.step p{font-size:13.5px}.step .time{white-space:normal;max-width:100%;display:inline-block}
+  .mk-grid{grid-template-columns:1fr 1fr!important;gap:10px}.mk{padding:16px!important}.mk b{font-size:24px!important}.mk p{font-size:12.5px}
+  .road2{grid-template-columns:1fr 1fr!important;gap:10px}.r2{padding:16px!important}.r2 li{font-size:12.5px}
+  .role{padding:18px!important}
+  .acts-c{grid-template-columns:1fr 1fr}.acts-c #scPrint{grid-column:1/-1}
+  .swipe{display:block;font-size:12.5px;color:var(--muted);margin:0 0 8px;text-align:right}
+  .cmp th:first-child,.cmp td:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
+  .mcta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(12,14,24,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .25s}
+  .mcta.hide{transform:translateY(110%)}
+  .mcta .btn{width:100%;justify-content:center}
+  footer{padding-bottom:84px}
+}
+@media print{.mcta{display:none!important}}</style>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="LaunchScore"><span class="logo-mark"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238b97ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232f3cb8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M116%20340a140%20140%200%200%201%20280%200%22%20fill%3D%22none%22%20stroke%3D%22rgba(255%2C255%2C255%2C.35)%22%20stroke-width%3D%2238%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M116%20340a140%20140%200%200%201%20238-100%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2238%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M256%20340l86-118%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22340%22%20r%3D%2230%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M370%20124l12%2030%2030%2012-30%2012-12%2030-12-30-30-12%2030-12z%22%20fill%3D%22%23d9ddff%22%2F%3E%3C%2Fsvg%3E" alt="" style="width:100%;height:100%;display:block"></span><span>Launch<b>Score</b></span></a>
+    <nav class="nav" id="nav" aria-label="Menu">
+      <a href="#check" data-i18n="nav_check">Расчёт</a>
+      <a href="#method" data-i18n="nav_method">Методика</a>
+      <a href="#banks" data-i18n="nav_banks">Банкам</a>
+      <a href="#investors" data-i18n="nav_inv">Инвесторам</a>
+      <a href="#market" data-i18n="nav_market">Рынок</a>
+      <a href="#pricing" data-i18n="nav_price">Цены</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hdr-actions">
+      <div class="lang" role="group" aria-label="Язык / Til / Language">
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-sky btn-sm hdr-cta" href="#order" data-i18n="cta_apply">Оставить заявку</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" data-i18n="h_eyebrow">Предприниматель · Банк · Инвестор</span>
+      <h1 data-i18n="h_title">Проверьте бизнес до открытия и <em>получите деньги на запуск</em></h1>
+      <p class="lead" data-i18n="h_lead">Оцениваем шанс выжить по адресу, конкурентам и расходам. Проекты с хорошим отчётом передаём банкам и инвесторам.</p>
+      <div class="hero-cta">
+        <a class="btn btn-sky" href="#order" data-i18n="h_cta1">Проверить идею бесплатно</a>
+        <a class="btn btn-ghost" href="#banks" data-i18n="h_cta2">Я банк или инвестор</a>
+      </div>
+      <div class="hero-facts">
+        <div><strong class="num" data-i18n="f1n">1 из 6</strong><span data-i18n="f1">новых бизнесов закрывается за год</span></div>
+        <div><strong class="num" data-i18n="f2n">1–2 дня</strong><span data-i18n="f2">на отчёт</span></div>
+        <div><strong data-i18n="f3n">0 сум</strong><span data-i18n="f3">базовая проверка</span></div>
+      </div>
+    </div>
+
+    <div class="rc-wrap">
+      <span class="chip-float cf1" data-i18n="chip_bank">🏦 Передан в <b>банк</b></span>
+      <span class="chip-float cf2" data-i18n="chip_ok">✓ Проверено</span>
+      <span class="chip-float cf3" data-i18n="chip_inv">💼 Виден <b>инвесторам</b></span>
+      <div class="rcard">
+        <div class="rcard-top">
+          <div>
+            <small data-i18n="rc_no">Отчёт № LS-0002</small>
+            <h3 data-i18n="rc_title">Копицентр · Джизак</h3>
+            <p data-i18n="rc_sub">Нужно 80 млн сум · аренда 6 млн/мес</p>
+          </div>
+          <span class="tag-demo" data-i18n="ex">Пример</span>
+        </div>
+        <div class="rcard-body">
+          <div class="map">
+            <svg viewBox="0 0 160 160" role="img" aria-label="Map">
+              <rect width="160" height="160" fill="#1a2036"/>
+              <g stroke="#2a3354" stroke-width="10" stroke-linecap="square"><path d="M0 52H160"/><path d="M0 116H160"/><path d="M48 0V160"/><path d="M118 0V160"/></g>
+              <g fill="#222a46"><rect x="58" y="62" width="50" height="44" rx="4"/><rect x="0" y="62" width="38" height="44" rx="4"/><rect x="128" y="0" width="32" height="42" rx="4"/><rect x="58" y="0" width="50" height="42" rx="4"/><rect x="58" y="126" width="50" height="34" rx="4"/></g>
+              <circle cx="80" cy="84" r="34" fill="none" stroke="#8b97ff" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>
+              <g fill="#3fd0a3"><rect x="124" y="122" width="12" height="12" rx="2"/><rect x="10" y="8" width="12" height="12" rx="2"/></g>
+              <circle cx="80" cy="84" r="8" fill="#8b97ff" stroke="#fff" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="gauge">
+            <svg viewBox="0 0 220 132" role="img" aria-label="78 / 100">
+              <path d="M20 112 A90 90 0 0 1 200 112" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16" stroke-linecap="round"/>
+              <path d="M20 112 A90 90 0 0 1 200 112" fill="none" stroke="#3fd0a3" stroke-width="16" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="62"/>
+              <text x="110" y="100" text-anchor="middle" class="g-val num">78</text>
+              <text x="110" y="124" text-anchor="middle" class="g-lbl" data-i18n="gauge">ШАНС ВЫЖИТЬ</text>
+            </svg>
+            <span class="pill pill-ok" data-i18n="v_ok">Шанс высокий</span>
+          </div>
+        </div>
+        <div class="rcard-rows">
+          <div><span data-i18n="r_comp">Конкуренты рядом</span><b class="num">0</b></div>
+          <div><span data-i18n="r_pay">Окупаемость</span><b class="num" data-i18n="m15">≈ 15 мес</b></div>
+          <div><span data-i18n="r_near">Рядом</span><b data-i18n="r_uni">Университет</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="roles">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" data-i18n="ro_k">Для кого</span><h2 data-i18n="ro_t">Один отчёт — три стороны сделки</h2></div>
+    <div class="roles">
+      <div class="role rv"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/></svg></span><h3 data-i18n="ro1">Предприниматель</h3><p data-i18n="ro1p">Узнаёт шанс до вложений и получает пакет документов для банка или инвестора.</p><a href="#order" data-i18n="ro1a">Проверить идею →</a></div>
+      <div class="role rv"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg></span><h3 data-i18n="ro2">Банк и МФО</h3><p data-i18n="ro2p">Получает проверенных заёмщиков с оценкой риска и следит за выручкой после выдачи.</p><a href="#banks" data-i18n="ro2a">Подключить банк →</a></div>
+      <div class="role rv"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3 data-i18n="ro3">Инвестор</h3><p data-i18n="ro3p">Выбирает проекты на витрине по шансу выжить, сумме и городу.</p><a href="#investors" data-i18n="ro3a">Смотреть витрину →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="how">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" data-i18n="nav_how">Как работает</span><h2 data-i18n="how_t">От идеи до денег на запуск</h2></div>
+    <div class="steps four">
+      <div class="step rv"><h3 data-i18n="s1">Заявка</h3><p data-i18n="s1p">Вид бизнеса, адрес и бюджет.</p><span class="time" data-i18n="s1t">2 минуты</span></div>
+      <div class="step rv"><h3 data-i18n="s2">Анализ</h3><p data-i18n="s2p">Конкуренты, спрос, аренда, проверка улицы на месте.</p><span class="time" data-i18n="s2t">1–2 дня</span></div>
+      <div class="step rv"><h3 data-i18n="s3">Отчёт</h3><p data-i18n="s3p">Шанс выжить, окупаемость, совет и бизнес-план.</p><span class="time" data-i18n="s3t">Telegram или PDF</span></div>
+      <div class="step rv"><h3 data-i18n="s4">Деньги</h3><p data-i18n="s4p">С вашего согласия передаём проект банку или инвесторам.</p><span class="time" data-i18n="s4t">Если шанс высокий</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="check">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" data-i18n="c_k">Быстрый расчёт</span><h2 data-i18n="c_t">Прикиньте шанс за минуту</h2><p data-i18n="c_p">Упрощённая модель. Точный ответ даст отчёт.</p></div>
+    <div class="tool">
+      <form class="panel" id="demoForm" aria-label="Calculator">
+        <div class="field"><label for="bizType" data-i18n="l_biz">Вид бизнеса</label>
+          <select id="bizType">
+            <option value="bakery" selected data-i18n="b_bakery">Пекарня</option>
+            <option value="coffee" data-i18n="b_coffee">Кофейня</option>
+            <option value="pharmacy" data-i18n="b_pharmacy">Аптека</option>
+            <option value="copy" data-i18n="b_copy">Копицентр</option>
+            <option value="beauty" data-i18n="b_beauty">Салон красоты</option>
+            <option value="clothes" data-i18n="b_clothes">Магазин одежды</option>
+          </select></div>
+        <div class="field"><label for="city" data-i18n="l_city">Город</label>
+          <select id="city">
+            <option value="tashkent" data-i18n="c_tashkent">Ташкент</option>
+            <option value="jizzakh" selected data-i18n="c_jizzakh">Джизак</option>
+            <option value="samarkand" data-i18n="c_samarkand">Самарканд</option>
+            <option value="namangan" data-i18n="c_namangan">Наманган</option>
+          </select></div>
+        <div class="field"><label for="comp" data-i18n="l_comp">Похожих точек в радиусе 500 м</label>
+          <div class="range-row"><input type="range" id="comp" min="0" max="10" value="5"><output id="compOut" for="comp">5</output></div></div>
+        <div class="field"><span class="flabel" id="trafficLbl" data-i18n="l_traffic">Поток людей</span>
+          <div class="seg" role="radiogroup" aria-labelledby="trafficLbl">
+            <input type="radio" name="traffic" id="t1" value="low"><label for="t1" data-i18n="t_low">Мало</label>
+            <input type="radio" name="traffic" id="t2" value="mid" checked><label for="t2" data-i18n="t_mid">Средне</label>
+            <input type="radio" name="traffic" id="t3" value="high"><label for="t3" data-i18n="t_high">Много</label>
+          </div></div>
+        <div class="two">
+          <div class="field" style="margin-bottom:0"><label for="budget" data-i18n="l_budget">Бюджет, млн сум</label><input type="number" id="budget" min="5" max="2000" step="5" value="80"></div>
+          <div class="field" style="margin-bottom:0"><label for="rent" data-i18n="l_rent">Аренда/мес, млн</label><input type="number" id="rent" min="0" max="200" step="0.5" value="6"></div>
+        </div>
+      </form>
+      <div class="panel" aria-live="polite">
+        <div class="result-head">
+          <div><h3 id="resTitle">Пекарня · Джизак</h3><p data-i18n="res_sub">Предварительный расчёт</p></div>
+          <span class="verdict v-bad" id="verdict">Риск высокий</span>
+        </div>
+        <div class="score-wrap">
+          <svg viewBox="0 0 220 132" role="img" aria-labelledby="scoreTxt">
+            <path d="M20 112 A90 90 0 0 1 200 112" fill="none" stroke="var(--line)" stroke-width="16" stroke-linecap="round"/>
+            <path id="arc" d="M20 112 A90 90 0 0 1 200 112" fill="none" stroke="var(--bad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="215" style="transition:stroke-dashoffset .5s,stroke .3s"/>
+            <text id="scoreTxt" x="110" y="100" text-anchor="middle" class="score-val num">24</text>
+            <text x="110" y="124" text-anchor="middle" class="score-cap" data-i18n="gauge100">ШАНС ВЫЖИТЬ ИЗ 100</text>
+          </svg>
+          <div class="metrics">
+            <div class="metric"><span data-i18n="m_clients">Покупателей в день</span><b id="mClients">≈ 43</b></div>
+            <div class="metric"><span data-i18n="m_rev">Выручка в месяц</span><b id="mRev">≈ 31,9 млн</b></div>
+            <div class="metric"><span data-i18n="m_profit">Прибыль в месяц</span><b id="mProfit">≈ 2,0 млн</b></div>
+            <div class="metric"><span data-i18n="r_pay">Окупаемость</span><b id="mPayback">≈ 40 мес</b></div>
+          </div>
+        </div>
+        <ul class="advice" id="advice"></ul>
+        <div class="loan" id="loan">
+          <div class="loan-h"><b id="lnT"></b><span id="lnV" class="verdict"></span></div>
+          <div class="loan-g"><div><span id="lnL1"></span><b id="lnAmt"></b></div><div><span id="lnL2"></span><b id="lnPay"></b></div><div><span id="lnL3"></span><b id="lnCov"></b></div></div>
+          <p class="disclaimer" id="lnN" style="margin:8px 0 0"></p>
+        </div>
+        <div class="no-print acts-c"><a class="btn btn-brand" href="#order" id="toOrder" data-i18n="c_order">Заказать точный отчёт</a>
+          <button type="button" class="btn btn-ghost" id="scSave"></button><button type="button" class="btn btn-ghost" id="scShare"></button><button type="button" class="btn btn-ghost" id="scPrint"></button></div>
+        <div class="scen no-print" id="scen" hidden><div class="scen-h"><b id="scT"></b><button type="button" id="scClr"></button></div><div class="scen-t"><table id="scTab"></table></div></div>
+        <p class="disclaimer" data-i18n="c_disc">Ориентир на средних чеках и наценках, не анализ рынка и не финансовая рекомендация.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="method">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" data-i18n="mt_k">Методика</span><h2 data-i18n="mt_t">Как считается балл 0–100</h2><p data-i18n="mt_p">Пять факторов с разным весом. Каждый оценивается по местным данным и проверке на месте.</p></div>
+    <div class="method">
+      <div class="weights rv">
+        <div class="w-row"><div class="w-lbl"><b data-i18n="w1">Конкуренция рядом</b><span data-i18n="w1p">Похожие точки в 500 м и 1 км</span></div><div class="w-bar"><i style="width:30%"></i></div><b class="w-pct num">30%</b></div>
+        <div class="w-row"><div class="w-lbl"><b data-i18n="w2">Спрос и поток людей</b><span data-i18n="w2p">Жители, вузы, офисы, рынки</span></div><div class="w-bar"><i style="width:25%"></i></div><b class="w-pct num">25%</b></div>
+        <div class="w-row"><div class="w-lbl"><b data-i18n="w3">Окупаемость</b><span data-i18n="w3p">Выручка минус расходы, срок возврата</span></div><div class="w-bar"><i style="width:25%"></i></div><b class="w-pct num">25%</b></div>
+        <div class="w-row"><div class="w-lbl"><b data-i18n="w4">Аренда к выручке</b><span data-i18n="w4p">Доля аренды в обороте</span></div><div class="w-bar"><i style="width:10%"></i></div><b class="w-pct num">10%</b></div>
+        <div class="w-row"><div class="w-lbl"><b data-i18n="w5">Устойчивость</b><span data-i18n="w5p">Сезонность, плохой сценарий, запас денег</span></div><div class="w-bar"><i style="width:10%"></i></div><b class="w-pct num">10%</b></div>
+      </div>
+      <div class="scale-box rv">
+        <h3 data-i18n="sc_t">Шкала</h3>
+        <div class="scale"><span class="s-bad">0–39</span><span class="s-mid">40–64</span><span class="s-ok">65–100</span></div>
+        <ul class="scale-list">
+          <li><i class="d-bad"></i><span data-i18n="sc1"><b>Риск высокий.</b> Советуем другое место или формат.</span></li>
+          <li><i class="d-mid"></i><span data-i18n="sc2"><b>Шанс средний.</b> Можно открывать после доработки плана.</span></li>
+          <li><i class="d-ok"></i><span data-i18n="sc3"><b>Шанс высокий.</b> Проект можно передать банку и инвесторам.</span></li>
+        </ul>
+        <h3 style="margin-top:20px" data-i18n="ds_t">Источники данных</h3>
+        <div class="data-src" style="margin-top:10px"><span class="chip" data-i18n="ds1">Карты: Яндекс, Google, 2GIS</span><span class="chip">narx.stat.uz</span><span class="chip" data-i18n="ds3">Статистика районов</span><span class="chip" data-i18n="ds4">Объявления об аренде</span><span class="chip" data-i18n="ds5">Проверка на месте</span></div>
+        <p class="ex-note" data-i18n="mt_v">Версия методики 1.0. Веса уточняются по мере накопления реальных отчётов и результатов открытых бизнесов.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sample">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" data-i18n="sm_k">Образец отчёта</span><h2 data-i18n="sm_t">Так выглядит отчёт, который получает клиент</h2></div>
+    <article class="doc rv" aria-label="Sample report">
+      <header class="doc-head">
+        <div><div class="doc-brand"><span class="logo-mark" style="width:26px;height:26px;border-radius:8px"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238b97ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232f3cb8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M116%20340a140%20140%200%200%201%20280%200%22%20fill%3D%22none%22%20stroke%3D%22rgba(255%2C255%2C255%2C.35)%22%20stroke-width%3D%2238%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M116%20340a140%20140%200%200%201%20238-100%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2238%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M256%20340l86-118%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22340%22%20r%3D%2230%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M370%20124l12%2030%2030%2012-30%2012-12%2030-12-30-30-12%2030-12z%22%20fill%3D%22%23d9ddff%22%2F%3E%3C%2Fsvg%3E" alt="" style="width:100%;height:100%;display:block"></span>LaunchScore</div><h3 data-i18n="d_title">Отчёт № LS-0002 · Копицентр · Джизак</h3><p data-i18n="d_meta">Адрес: ул. Шараф Рашидова (у университета) · бюджет 80 млн сум · аренда 6 млн/мес</p></div>
+        <span class="tag-demo" data-i18n="ex">Пример</span>
+      </header>
+      <div class="doc-grid">
+        <div class="doc-sec doc-sum">
+          <small data-i18n="d1">1. Итог</small>
+          <div class="doc-score"><b class="num">78</b><span>/100</span></div>
+          <span class="verdict v-ok" data-i18n="v_ok">Шанс высокий</span>
+          <p data-i18n="d1p">Свободная ниша рядом с крупным потоком студентов. Рекомендуем открывать.</p>
+        </div>
+        <div class="doc-sec">
+          <small data-i18n="d2">2. Локация и конкуренты</small>
+          <table class="mini"><tbody>
+            <tr><td data-i18n="d2a">Похожих точек в 500 м</td><td class="r num">0</td></tr>
+            <tr><td data-i18n="d2b">Похожих точек в 1 км</td><td class="r num">2</td></tr>
+            <tr><td data-i18n="d2c">Ближайший конкурент</td><td class="r" data-i18n="d2cv">≈ 650 м</td></tr>
+            <tr><td data-i18n="d2d">Якоря рядом</td><td class="r" data-i18n="d2dv">Вуз, 2 школы</td></tr>
+          </tbody></table>
+        </div>
+        <div class="doc-sec">
+          <small data-i18n="d3">3. Спрос</small>
+          <table class="mini"><tbody>
+            <tr><td data-i18n="d3a">Поток мимо точки, чел./час</td><td class="r num">≈ 220</td></tr>
+            <tr><td data-i18n="m_clients">Покупателей в день</td><td class="r num">≈ 63</td></tr>
+            <tr><td data-i18n="d3c">Средний чек</td><td class="r" data-i18n="d3cv">15 тыс. сум</td></tr>
+            <tr><td data-i18n="d3d">Сезонность</td><td class="r" data-i18n="d3dv">Спад летом −30%</td></tr>
+          </tbody></table>
+        </div>
+        <div class="doc-sec doc-fin">
+          <small data-i18n="d4">4. Финансы, в месяц</small>
+          <table class="mini"><tbody>
+            <tr><td data-i18n="m_rev">Выручка в месяц</td><td class="r num" data-i18n="d4a">28,4 млн</td></tr>
+            <tr><td data-i18n="d4b">Себестоимость и зарплаты</td><td class="r num" data-i18n="d4bv">− 17,1 млн</td></tr>
+            <tr><td data-i18n="d4c">Аренда</td><td class="r num" data-i18n="d4cv">− 6,0 млн</td></tr>
+            <tr class="tot"><td data-i18n="m_profit">Прибыль в месяц</td><td class="r num" data-i18n="pk3v">≈ 5,3 млн сум</td></tr>
+            <tr><td data-i18n="r_pay">Окупаемость</td><td class="r num" data-i18n="m15">≈ 15 мес</td></tr>
+            <tr><td data-i18n="pk6">Плохой сценарий</td><td class="r num" data-i18n="m26">≈ 26 мес</td></tr>
+          </tbody></table>
+        </div>
+        <div class="doc-sec">
+          <small data-i18n="d5">5. Риски</small>
+          <ul class="doc-list">
+            <li data-i18n="d5a">Летом студентов меньше: выручка падает на треть</li>
+            <li data-i18n="d5b">Конкурент может открыться ближе к вузу</li>
+            <li data-i18n="d5c">Рост аренды при продлении договора</li>
+          </ul>
+        </div>
+        <div class="doc-sec">
+          <small data-i18n="d6">6. Рекомендации</small>
+          <ul class="doc-list ok">
+            <li data-i18n="d6a">Договор аренды минимум на 2 года с фиксированной ценой</li>
+            <li data-i18n="d6b">Летом добавить печать для бизнеса и доставку</li>
+            <li data-i18n="d6c">Запас денег на 4 месяца аренды</li>
+          </ul>
+        </div>
+      </div>
+      <footer class="doc-foot"><span data-i18n="d_foot">Расчёт проверен экспертом-экономистом · Отчёт можно передать банку и инвесторам с согласия клиента</span></footer>
+    </article>
+  </div>
+</section>
+
+<section class="band band-alt" id="banks">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" data-i18n="bk_k">Банкам и МФО</span><h2 data-i18n="bk_t">Проверенные заёмщики малого бизнеса</h2><p data-i18n="bk_p">Вы получаете не просто заявку, а готовый пакет с оценкой риска проекта.</p></div>
+    <div class="bank">
+      <div class="pack rv">
+        <div class="pack-head"><div><small data-i18n="pk_k">Пакет для банка · пример</small><h3 data-i18n="rc_title">Копицентр · Джизак</h3></div><span class="pill" style="color:var(--ok);background:var(--ok-bg)" data-i18n="pk_risk">Риск низкий</span></div>
+        <div class="pack-rows">
+          <div class="pack-row"><span data-i18n="pk1">Запрашиваемая сумма</span><b data-i18n="pk1v">80 млн сум</b></div>
+          <div class="pack-row"><span data-i18n="pk2">Шанс выжить</span><b>78 / 100</b></div>
+          <div class="pack-row"><span data-i18n="pk3">Прибыль в месяц (прогноз)</span><b data-i18n="pk3v">≈ 5,3 млн сум</b></div>
+          <div class="pack-row"><span data-i18n="r_pay">Окупаемость</span><b data-i18n="m15">≈ 15 мес</b></div>
+          <div class="pack-row"><span data-i18n="pk5">Конкуренты в 500 м</span><b>0</b></div>
+          <div class="pack-row"><span data-i18n="pk6">Плохой сценарий</span><b data-i18n="m26">≈ 26 мес</b></div>
+        </div>
+        <div class="pack-foot"><span class="chip" data-i18n="pkc1">Бизнес-план</span><span class="chip" data-i18n="pkc2">Фото улицы</span><span class="chip" data-i18n="pkc3">Расчёт выручки</span></div>
+      </div>
+      <div class="feat-list">
+        <div class="bfeat rv"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3 data-i18n="bf1">Оценка риска проекта</h3><p data-i18n="bf1p">Шанс выжить 0–100 по местным данным, а не по анкете.</p></div></div>
+        <div class="bfeat rv"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><div><h3 data-i18n="bf2">Документы в формате банка</h3><p data-i18n="bf2p">Бизнес-план и расчёт окупаемости готовы к кредитному комитету.</p></div></div>
+        <div class="bfeat rv"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><div><h3 data-i18n="bf3">Мониторинг после выдачи</h3><p data-i18n="bf3p">Ежемесячная выручка заёмщика с его согласия: проблему видно заранее.</p></div></div>
+        <div class="bfeat rv"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><div><h3 data-i18n="bf4">Поток клиентов</h3><p data-i18n="bf4p">Проекты с высоким шансом мы сами направляем к банкам-партнёрам.</p></div></div>
+      </div>
+    </div>
+    <div class="pilot rv"><div><h3 data-i18n="pl_t">Бесплатный пилот для банка</h3><p data-i18n="pl_p">Проверим первые 10 заявок вашего банка, МФО или фонда без оплаты.</p></div><a class="btn btn-sky" href="#order" data-role="bank" data-i18n="pl_b">Подключить банк</a></div>
+  </div>
+</section>
+
+<section class="band" id="investors">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" data-i18n="nav_inv">Инвесторам</span><h2 data-i18n="iv_t">Витрина проверенных проектов</h2><p data-i18n="iv_p">Только бизнесы с высоким шансом выжить. Прогноз и риски видны до вложения.</p></div>
+    <div class="filters rv"><span class="on" data-i18n="fl1">Шанс ≥ 65</span><span data-i18n="fl2">До 100 млн сум</span><span data-i18n="c_jizzakh">Джизак</span><span data-i18n="c_samarkand">Самарканд</span><span data-i18n="fl5">Халяль</span></div>
+    <div class="projects">
+      <div class="proj rv"><div class="proj-top"><div><small data-i18n="p1k">Джизак · копицентр</small><h3 data-i18n="p1">Копицентр у университета</h3></div><span class="seal" data-i18n="chip_ok">✓ Проверено</span></div><div><div class="meter"><i style="width:78%"></i></div></div><dl><div><dt data-i18n="pk2">Шанс выжить</dt><dd>78</dd></div><div><dt data-i18n="r_pay">Окупаемость</dt><dd data-i18n="m15">≈ 15 мес</dd></div></dl><div class="need"><span data-i18n="need">Нужно</span><b data-i18n="pk1v">80 млн сум</b></div></div>
+      <div class="proj rv"><div class="proj-top"><div><small data-i18n="p2k">Самарканд · кофейня</small><h3 data-i18n="p2">Кофейня рядом с офисами</h3></div><span class="seal" data-i18n="chip_ok">✓ Проверено</span></div><div><div class="meter"><i style="width:71%"></i></div></div><dl><div><dt data-i18n="pk2">Шанс выжить</dt><dd>71</dd></div><div><dt data-i18n="r_pay">Окупаемость</dt><dd data-i18n="m18">≈ 18 мес</dd></div></dl><div class="need"><span data-i18n="need">Нужно</span><b data-i18n="v120">120 млн сум</b></div></div>
+      <div class="proj rv"><div class="proj-top"><div><small data-i18n="p3k">Наманган · аптека</small><h3 data-i18n="p3">Аптека в новом микрорайоне</h3></div><span class="seal" data-i18n="chip_ok">✓ Проверено</span></div><div><div class="meter"><i class="mid" style="width:66%"></i></div></div><dl><div><dt data-i18n="pk2">Шанс выжить</dt><dd>66</dd></div><div><dt data-i18n="r_pay">Окупаемость</dt><dd data-i18n="m22">≈ 22 мес</dd></div></dl><div class="need"><span data-i18n="need">Нужно</span><b data-i18n="v150">150 млн сум</b></div></div>
+    </div>
+    <p class="ex-note" data-i18n="iv_ex">Карточки — примеры того, как будет выглядеть витрина. Реальные проекты появятся после запуска.</p>
+    <div class="models">
+      <div class="model rv"><small data-i18n="md1k">Модель 1</small><h3 data-i18n="md1">Заём</h3><p data-i18n="md1p">Фиксированный возврат по графику.</p></div>
+      <div class="model halal-m rv"><small data-i18n="md2k">Модель 2 · халяль</small><h3 data-i18n="md2">Доля в прибыли</h3><p data-i18n="md2p">Партнёрство по закону об исламском банкинге (с июня 2026): доход из прибыли, без процентов.</p></div>
+      <div class="model rv"><small data-i18n="md3k">Модель 3</small><h3 data-i18n="md3">Доля в бизнесе</h3><p data-i18n="md3p">Инвестор становится совладельцем.</p></div>
+    </div>
+    <div class="protect">
+      <div><b data-i18n="pr1">Только проверенные</b><span data-i18n="pr1p">Шанс выжить от 65</span></div>
+      <div><b data-i18n="pr2">Деньги частями</b><span data-i18n="pr2p">Остаток после открытия</span></div>
+      <div><b data-i18n="pr3">Выручка каждый месяц</b><span data-i18n="pr3p">По электронным чекам</span></div>
+      <div><b data-i18n="pr4">Наставник</b><span data-i18n="pr4p">Сопровождение первые месяцы</span></div>
+    </div>
+    <div class="inv-cta rv">
+      <div><h3 data-i18n="wl_t">Витрина откроется скоро</h3><p data-i18n="wl_p">Оставьте контакт, и мы пришлём первые проекты.</p></div>
+      <form class="waitlist" id="waitForm" novalidate>
+        <label for="wlContact" style="position:absolute;left:-9999px" data-i18n="l_contact">Telegram или телефон</label>
+        <input id="wlContact" type="text" placeholder="Telegram или телефон" data-i18n-ph="l_contact" autocomplete="tel">
+        <button class="btn btn-sky" type="submit" data-i18n="wl_b">Получить проекты</button>
+        <p class="wl-msg" id="wlMsg" hidden style="flex-basis:100%;margin:0"></p>
+      </form>
+    </div>
+    <p class="legal" data-i18n="legal">Сейчас мы только знакомим проекты с инвесторами и банками и сами деньги не принимаем. Приём инвестиций — после получения необходимых разрешений.</p>
+  </div>
+</section>
+
+<section class="band band-alt" id="market">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" data-i18n="mk_k">Рынок</span><h2 data-i18n="mk_t">Почему сейчас</h2></div>
+    <div class="mk-grid">
+      <div class="mk rv"><b class="num" data-i18n="mk1n">86 000</b><h3 data-i18n="mk1">новых малых бизнесов за год</h3><p data-i18n="mk1p">в регионах Узбекистана, и каждому нужен расчёт до открытия</p></div>
+      <div class="mk rv"><b class="num mk-bad" data-i18n="mk2n">15 000</b><h3 data-i18n="mk2">закрылись меньше чем за год</h3><p data-i18n="mk2p">17% — потерянные сбережения и плохие кредиты</p></div>
+      <div class="mk rv"><b class="num" data-i18n="mk3n">$19 млрд</b><h3 data-i18n="mk3">долг населения перед банками</h3><p data-i18n="mk3p">Центробанк предупреждает о риске, банкам нужна точная оценка заёмщиков</p></div>
+      <div class="mk rv"><b class="num" data-i18n="mk4n">Июнь 2026</b><h3 data-i18n="mk4">закон об исламском банкинге</h3><p data-i18n="mk4p">новый капитал для партнёрских вложений в малый бизнес</p></div>
+    </div>
+    <div class="som rv">
+      <div><small data-i18n="som_k">Оценка ближайшего рынка</small><h3 data-i18n="som_t">10% новых бизнесов × 300 тыс. сум ≈ 2,6 млрд сум в год</h3><p data-i18n="som_p">Только подробные отчёты в регионах, без банков, сетей и инвесторов. Это расчёт, а не прогноз.</p></div>
+    </div>
+    <p class="src" data-i18n="mk_src">Источники: доклад на совещании у Президента 3.09.2026 (Euronews); Центральный банк, август 2026 (Kun.uz); закон об исламском банкинге, вступил в силу в июне 2026 (KPMG).</p>
+  </div>
+</section>
+
+<section class="band" id="compete">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" data-i18n="cp_k">Конкуренты</span><h2 data-i18n="cp_t">Чем мы отличаемся</h2></div>
+    <p class="swipe" id="swipeHint"></p><div class="table-wrap rv">
+      <table class="cmp">
+        <thead><tr><th></th><th class="us">LaunchScore</th><th data-i18n="cp_a">ИИ-генераторы бизнес-планов</th><th data-i18n="cp_b">Анкета в банке</th><th data-i18n="cp_c">Консалтинг</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="cp1">Местные данные по улице</td><td class="us">✓</td><td class="no">✕</td><td class="no">✕</td><td>✓</td></tr>
+          <tr><td data-i18n="cp2">Проверка на месте</td><td class="us">✓</td><td class="no">✕</td><td class="no">✕</td><td>✓</td></tr>
+          <tr><td data-i18n="cp3">Балл риска 0–100</td><td class="us">✓</td><td class="no">✕</td><td data-i18n="cp_part">Частично</td><td class="no">✕</td></tr>
+          <tr><td data-i18n="cp4">Связь с банками и инвесторами</td><td class="us">✓</td><td class="no">✕</td><td data-i18n="cp_one">Один банк</td><td class="no">✕</td></tr>
+          <tr><td data-i18n="cp5">Срок</td><td class="us" data-i18n="f2n">1–2 дня</td><td data-i18n="cp_min">Минуты</td><td data-i18n="cp_wk">1–2 недели</td><td data-i18n="cp_wks">Недели</td></tr>
+          <tr><td data-i18n="cp6">Цена для предпринимателя</td><td class="us" data-i18n="cp_ours">0–300 тыс. сум</td><td data-i18n="cp_sub">Подписка</td><td data-i18n="cp_free">Бесплатно</td><td data-i18n="cp_exp">Дорого</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="status">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" data-i18n="st_k">Статус проекта</span><h2 data-i18n="st_t">Что сделано и что дальше</h2></div>
+    <div class="road2">
+      <div class="r2 done rv"><small data-i18n="st1k">Готово</small><h3 data-i18n="st1">MVP</h3><ul><li data-i18n="st1a">Сайт на 3 языках</li><li data-i18n="st1b">Калькулятор шанса</li><li data-i18n="st1c">Методика v1.0</li><li data-i18n="st1d">Образец отчёта</li></ul></div>
+      <div class="r2 now rv"><small data-i18n="st2k">Следующие 3 месяца</small><h3 data-i18n="st2">Пилот</h3><ul><li data-i18n="st2a">10 бесплатных отчётов в Джизаке</li><li data-i18n="st2b">Пилот с 1 МФО или банком</li><li data-i18n="st2c">Telegram-бот для заявок</li></ul></div>
+      <div class="r2 rv"><small data-i18n="st3k">3–9 месяцев</small><h3 data-i18n="st3">Продажи</h3><ul><li data-i18n="st3a">Платные отчёты</li><li data-i18n="st3b">Онлайн-оплата Click / Payme</li><li data-i18n="st3c">Витрина для инвесторов</li></ul></div>
+      <div class="r2 rv"><small data-i18n="st4k">9–18 месяцев</small><h3 data-i18n="st4">Масштаб</h3><ul><li data-i18n="st4a">Подключение банков через API</li><li data-i18n="st4b">Автосбор данных с карт</li><li data-i18n="st4c">Все регионы, затем Казахстан</li></ul></div>
+    </div>
+    <div class="ask rv">
+      <div><small data-i18n="ask_k">Что мы ищем</small><h3 data-i18n="ask_t">Партнёров для пилота</h3></div>
+      <ul>
+        <li data-i18n="ask1"><b>Банк или МФО</b> — проверить 10 заявок бесплатно</li>
+        <li data-i18n="ask2"><b>Ментор</b> — опыт в кредитовании малого бизнеса</li>
+        <li data-i18n="ask3"><b>Посевные инвестиции или грант</b> — на автоматизацию и запуск в регионах</li>
+      </ul>
+      <a class="btn btn-sky" href="#order" data-role="inv" data-i18n="ask_b">Обсудить партнёрство</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" data-i18n="nav_price">Цены</span><h2 data-i18n="pc_t">Начните бесплатно</h2></div>
+    <div class="pricing">
+      <div class="price rv"><span class="who" data-i18n="pc1w">Старт</span><h3 data-i18n="pc1">Базовый</h3><div class="amt num" data-i18n="pc1a">0 <small>сум</small></div><ul><li data-i18n="pc1l1">Конкуренты рядом</li><li data-i18n="pk2">Шанс выжить</li></ul><div class="cta-row"><a class="btn btn-line" href="#order" data-role="biz" data-i18n="pc1b">Проверить</a></div></div>
+      <div class="price feat rv"><span class="badge" data-i18n="pc_pop">Чаще выбирают</span><span class="who" data-i18n="pc2w">Предпринимателям</span><h3 data-i18n="pc2">Подробный</h3><div class="amt num" data-i18n="pc2a">300 тыс. <small>сум</small></div><ul><li data-i18n="pc2l1">Окупаемость и прогноз</li><li data-i18n="pc2l2">Проверка улицы</li><li data-i18n="pc2l3">Бизнес-план для банка</li><li data-i18n="pc2l4">Передача банку и инвесторам</li></ul><div class="cta-row"><a class="btn btn-brand" href="#order" data-role="biz" data-i18n="pc2b">Заказать</a></div></div>
+      <div class="price rv"><span class="who" data-i18n="bk_k">Банкам и МФО</span><h3 data-i18n="pc3">Проверка заявок</h3><div class="amt" data-i18n="pc3a">Подписка</div><ul><li data-i18n="pc3l1">Отчёт по каждой заявке</li><li data-i18n="pc3l2">Мониторинг выручки</li><li data-i18n="pc3l3">Пилот 10 заявок бесплатно</li></ul><div class="cta-row"><a class="btn btn-line" href="#order" data-role="bank" data-i18n="pc3b">Подключить</a></div></div>
+      <div class="price rv"><span class="who" data-i18n="nav_inv">Инвесторам</span><h3 data-i18n="pc4">Витрина</h3><div class="amt" data-i18n="pc4a">По запросу</div><ul><li data-i18n="pc4l1">Проверенные проекты</li><li data-i18n="pc4l2">Ежемесячные отчёты</li><li data-i18n="pc4l3">Халяль-партнёрство</li></ul><div class="cta-row"><a class="btn btn-line" href="#order" data-role="inv" data-i18n="cta_apply">Оставить заявку</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker">FAQ</span><h2 data-i18n="fq_t">Частые вопросы</h2></div>
+    <div class="faq">
+      <details open><summary data-i18n="q1">Насколько точен прогноз?</summary><p data-i18n="a1">Мы показываем риски заранее, но не гарантируем успех. В каждом отчёте есть плохой сценарий.</p></details>
+      <details><summary data-i18n="q2">Как проект попадает к банку или инвестору?</summary><p data-i18n="a2">Только с вашего согласия и только если шанс выжить высокий. Мы отправляем банку-партнёру пакет документов или размещаем проект на витрине.</p></details>
+      <details><summary data-i18n="q3">Банк обязательно даст кредит?</summary><p data-i18n="a3">Нет, решение принимает банк. Наш отчёт помогает ему быстрее и увереннее оценить проект.</p></details>
+      <details><summary data-i18n="q4">Мою идею никто не узнает?</summary><p data-i18n="a4">Данные видят только аналитики, которые готовят отчёт. Банкам и инвесторам передаём проект только с вашего согласия.</p></details>
+      <details><summary data-i18n="q5">Как оплатить?</summary><p data-i18n="a5">После заявки свяжемся в Telegram и пришлём реквизиты для Click или Payme.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="order">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow" data-i18n="o_k">Заявка</span>
+      <h2 style="margin-top:14px" data-i18n="o_t">Начнём с вашего проекта</h2>
+      <p data-i18n="o_p">Ответим в Telegram в течение рабочего дня.</p>
+      <div class="contacts">
+        <div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg></span><span>Telegram: <b>@mikchuo</b></span></div>
+        <div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/></svg></span><span data-i18n="o_loc">Джизак, Узбекистан</span></div>
+      </div>
+    </div>
+    <div>
+      <form class="form rv" id="orderForm" novalidate>
+        <div class="row"><span style="font-size:14px;font-weight:700;color:var(--hero-ink)" id="roleLbl" data-i18n="o_i">Я</span>
+          <div class="plans-pick" role="radiogroup" aria-labelledby="roleLbl">
+            <input type="radio" name="role" id="rBiz" value="biz" checked><label for="rBiz" data-i18n="ro1">Предприниматель</label>
+            <input type="radio" name="role" id="rBank" value="bank"><label for="rBank" data-i18n="o_bank">Банк / МФО</label>
+            <input type="radio" name="role" id="rInv" value="inv"><label for="rInv" data-i18n="ro3">Инвестор</label>
+          </div></div>
+        <div class="two">
+          <div class="row"><label for="oName" data-i18n="o_name">Имя</label><input id="oName" type="text" placeholder="Дилшод" autocomplete="name"></div>
+          <div class="row"><label for="oContact" data-i18n="l_contact">Telegram или телефон</label><input id="oContact" type="text" placeholder="@username" autocomplete="tel"></div>
+        </div>
+        <div id="bizFields">
+          <div class="two">
+            <div class="row"><label for="oBiz" data-i18n="o_biz">Бизнес</label><select id="oBiz"><option value="bakery" data-i18n="b_bakery">Пекарня</option><option value="coffee" data-i18n="b_coffee">Кофейня</option><option value="pharmacy" data-i18n="b_pharmacy">Аптека</option><option value="copy" data-i18n="b_copy">Копицентр</option><option value="beauty" data-i18n="b_beauty">Салон красоты</option><option value="clothes" data-i18n="b_clothes">Магазин одежды</option><option value="other" data-i18n="b_other">Другое</option></select></div>
+            <div class="row"><label for="oBudget" data-i18n="l_budget">Бюджет, млн сум</label><input id="oBudget" type="number" min="0" step="5" placeholder="80"></div>
+          </div>
+          <div class="row" style="margin-top:14px"><label for="oAddr" data-i18n="o_addr">Город и адрес</label><input id="oAddr" type="text" placeholder="Джизак, ул. Шараф Рашидова, 12" data-i18n-ph="o_addr_ph"></div>
+        </div>
+        <div class="row" id="orgRow" hidden><label for="oOrg" data-i18n="o_org">Организация</label><input id="oOrg" type="text" placeholder="Название банка, МФО или фонда" data-i18n-ph="o_org_ph"></div>
+        <div class="row"><label for="oNote" data-i18n="o_note">Комментарий</label><textarea id="oNote" placeholder="Необязательно" data-i18n-ph="o_note_ph"></textarea></div>
+        <p class="field-err" id="oErr" hidden></p>
+        <button class="btn btn-sky" type="submit" data-i18n="o_send">Отправить заявку</button>
+      </form>
+      <div class="form order-ok" id="orderOk" hidden>
+        <span class="ticket" id="oTicket"></span>
+        <h3 data-i18n="ok_t">Отправьте заявку в Telegram</h3>
+        <p class="contact" style="font-size:15px;margin:0" data-i18n="ok_p">Нажмите «Открыть Telegram»: текст подставится сам. Если нет, скопируйте его и отправьте <b>@mikchuo</b>.</p>
+        <pre id="oText"></pre>
+        <div class="acts">
+          <a class="btn btn-sky" id="oTg" href="https://t.me/mikchuo" target="_blank" rel="noopener" data-i18n="ok_tg">Открыть Telegram</a>
+          <button class="btn btn-ghost" type="button" id="oCopy" data-i18n="ok_copy">Скопировать</button>
+          <button class="btn btn-ghost" type="button" id="oNew" data-i18n="ok_new">Новая заявка</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div><a class="logo" href="#top"><span class="logo-mark"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238b97ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232f3cb8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M116%20340a140%20140%200%200%201%20280%200%22%20fill%3D%22none%22%20stroke%3D%22rgba(255%2C255%2C255%2C.35)%22%20stroke-width%3D%2238%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M116%20340a140%20140%200%200%201%20238-100%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2238%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M256%20340l86-118%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22340%22%20r%3D%2230%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M370%20124l12%2030%2030%2012-30%2012-12%2030-12-30-30-12%2030-12z%22%20fill%3D%22%23d9ddff%22%2F%3E%3C%2Fsvg%3E" alt="" style="width:100%;height:100%;display:block"></span><span>Launch<b>Score</b></span></a><p style="margin-top:12px;max-width:26em" data-i18n="ft_p">Проверка бизнеса до открытия и связь с банками и инвесторами.</p></div>
+    <div><h4 data-i18n="ft_s">Сервис</h4><a href="#check" data-i18n="c_k">Быстрый расчёт</a><a href="#pricing" data-i18n="nav_price">Цены</a><a href="#faq">FAQ</a></div>
+    <div><h4 data-i18n="ft_p2">Партнёрам</h4><a href="#banks" data-i18n="bk_k">Банкам и МФО</a><a href="#investors" data-i18n="nav_inv">Инвесторам</a><span style="display:block;padding:3px 0">Telegram: @mikchuo</span></div>
+  </div>
+  <div class="foot-bottom"><div class="wrap"><span>© 2026 LaunchScore</span><a href="#top" data-i18n="ft_top">Наверх ↑</a></div></div>
+</footer><div class="mcta no-print" id="mcta"><a class="btn btn-brand" href="#check" id="mctaBtn"></a></div>
+
+<script>
+(function(){
+var I={
+nav_how:{uz:'Qanday ishlaydi',en:'How it works'},nav_check:{uz:'Hisob-kitob',en:'Calculator'},nav_banks:{uz:'Banklarga',en:'For banks'},nav_inv:{uz:'Investorlarga',en:'For investors'},nav_price:{uz:'Narxlar',en:'Pricing'},
+cta_apply:{uz:'Ariza qoldirish',en:'Get in touch'},
+h_eyebrow:{uz:'Tadbirkor · Bank · Investor',en:'Entrepreneur · Bank · Investor'},
+h_title:{uz:'Biznesni ochishdan oldin tekshiring va <em>ishga tushirish uchun pul oling</em>',en:'Check your business before you open and <em>get funding to launch</em>'},
+h_lead:{uz:'Manzil, raqobatchilar va xarajatlar boʻyicha omon qolish ehtimolini baholaymiz. Yaxshi hisobotli loyihalarni banklar va investorlarga yuboramiz.',en:'We score your chance of survival from the address, competitors and costs. Projects with a strong report go to banks and investors.'},
+h_cta1:{uz:'Gʻoyani bepul tekshirish',en:'Check my idea for free'},h_cta2:{uz:'Men bank yoki investorman',en:'I’m a bank or investor'},
+f1n:{uz:'6 tadan 1',en:'1 in 6'},f1:{uz:'yangi biznes bir yilda yopiladi',en:'new businesses close within a year'},f2n:{uz:'1–2 kun',en:'1–2 days'},f2:{uz:'hisobot uchun',en:'to get a report'},f3n:{uz:'0 soʻm',en:'Free'},f3:{uz:'asosiy tekshiruv',en:'basic check'},
+chip_bank:{uz:'🏦 <b>Bankka</b> yuborildi',en:'🏦 Sent to a <b>bank</b>'},chip_ok:{uz:'✓ Tekshirilgan',en:'✓ Verified'},chip_inv:{uz:'💼 <b>Investorlarga</b> koʻrinadi',en:'💼 Visible to <b>investors</b>'},
+rc_no:{uz:'Hisobot № LS-0002',en:'Report No. LS-0002'},rc_title:{uz:'Nusxa markazi · Jizzax',en:'Copy center · Jizzakh'},rc_sub:{uz:'80 mln soʻm kerak · ijara 6 mln/oy',en:'Needs 80M UZS · rent 6M/month'},ex:{uz:'Namuna',en:'Example'},
+gauge:{uz:'OMON QOLISH',en:'SURVIVAL SCORE'},gauge100:{uz:'OMON QOLISH, 100 DAN',en:'SURVIVAL SCORE OF 100'},
+v_ok:{uz:'Ehtimol yuqori',en:'High chance'},r_comp:{uz:'Yaqin raqobatchilar',en:'Competitors nearby'},r_pay:{uz:'Oʻzini oqlash',en:'Payback'},r_near:{uz:'Yaqinida',en:'Nearby'},r_uni:{uz:'Universitet',en:'University'},
+m15:{uz:'≈ 15 oy',en:'≈ 15 mo'},m18:{uz:'≈ 18 oy',en:'≈ 18 mo'},m22:{uz:'≈ 22 oy',en:'≈ 22 mo'},m26:{uz:'≈ 26 oy',en:'≈ 26 mo'},
+ro_k:{uz:'Kim uchun',en:'Who it’s for'},ro_t:{uz:'Bitta hisobot — bitimning uch tomoni',en:'One report, three sides of the deal'},
+ro1:{uz:'Tadbirkor',en:'Entrepreneur'},ro1p:{uz:'Pul tikishdan oldin ehtimolni biladi va bank yoki investor uchun hujjatlar toʻplamini oladi.',en:'Learns the odds before investing and gets a document pack for a bank or investor.'},ro1a:{uz:'Gʻoyani tekshirish →',en:'Check my idea →'},
+ro2:{uz:'Bank va MMT',en:'Banks and MFIs'},ro2p:{uz:'Risk bahosi bilan tekshirilgan qarz oluvchilarni oladi va kreditdan keyin tushumni kuzatadi.',en:'Gets vetted borrowers with a risk score and tracks revenue after the loan.'},ro2a:{uz:'Bankni ulash →',en:'Connect a bank →'},
+ro3:{uz:'Investor',en:'Investor'},ro3p:{uz:'Vitrinadan loyihalarni ehtimol, summa va shahar boʻyicha tanlaydi.',en:'Picks projects on the showcase by score, amount and city.'},ro3a:{uz:'Vitrinani koʻrish →',en:'See the showcase →'},
+how_t:{uz:'Gʻoyadan ishga tushirish uchun pulgacha',en:'From idea to launch funding'},
+s1:{uz:'Ariza',en:'Request'},s1p:{uz:'Biznes turi, manzil va byudjet.',en:'Business type, address and budget.'},s1t:{uz:'2 daqiqa',en:'2 minutes'},
+s2:{uz:'Tahlil',en:'Analysis'},s2p:{uz:'Raqobatchilar, talab, ijara, koʻchani joyida tekshirish.',en:'Competitors, demand, rent and an on-site street check.'},s2t:{uz:'1–2 kun',en:'1–2 days'},
+s3:{uz:'Hisobot',en:'Report'},s3p:{uz:'Omon qolish ehtimoli, oʻzini oqlash, maslahat va biznes-reja.',en:'Survival score, payback, advice and a business plan.'},s3t:{uz:'Telegram yoki PDF',en:'Telegram or PDF'},
+s4:{uz:'Pul',en:'Funding'},s4p:{uz:'Roziligingiz bilan loyihani bank yoki investorlarga yuboramiz.',en:'With your consent, we pass the project to banks or investors.'},s4t:{uz:'Ehtimol yuqori boʻlsa',en:'If the score is high'},
+c_k:{uz:'Tezkor hisob',en:'Quick estimate'},c_t:{uz:'Bir daqiqada ehtimolni baholang',en:'Estimate your odds in a minute'},c_p:{uz:'Soddalashtirilgan model. Aniq javobni hisobot beradi.',en:'A simplified model. The report gives the exact answer.'},
+l_biz:{uz:'Biznes turi',en:'Business type'},l_city:{uz:'Shahar',en:'City'},l_comp:{uz:'500 m radiusdagi oʻxshash nuqtalar',en:'Similar shops within 500 m'},l_traffic:{uz:'Odamlar oqimi',en:'Foot traffic'},t_low:{uz:'Kam',en:'Low'},t_mid:{uz:'Oʻrtacha',en:'Medium'},t_high:{uz:'Koʻp',en:'High'},
+l_budget:{uz:'Byudjet, mln soʻm',en:'Budget, M UZS'},l_rent:{uz:'Ijara/oy, mln',en:'Rent/month, M'},
+b_bakery:{uz:'Novvoyxona',en:'Bakery'},b_coffee:{uz:'Qahvaxona',en:'Coffee shop'},b_pharmacy:{uz:'Dorixona',en:'Pharmacy'},b_copy:{uz:'Nusxa markazi',en:'Copy center'},b_beauty:{uz:'Goʻzallik saloni',en:'Beauty salon'},b_clothes:{uz:'Kiyim doʻkoni',en:'Clothing store'},b_other:{uz:'Boshqa',en:'Other'},
+c_tashkent:{uz:'Toshkent',en:'Tashkent'},c_jizzakh:{uz:'Jizzax',en:'Jizzakh'},c_samarkand:{uz:'Samarqand',en:'Samarkand'},c_namangan:{uz:'Namangan',en:'Namangan'},
+res_sub:{uz:'Dastlabki hisob',en:'Preliminary estimate'},m_clients:{uz:'Kunlik xaridorlar',en:'Customers per day'},m_rev:{uz:'Oylik tushum',en:'Monthly revenue'},m_profit:{uz:'Oylik foyda',en:'Monthly profit'},
+c_order:{uz:'Aniq hisobot buyurtma qilish',en:'Order an exact report'},c_disc:{uz:'Oʻrtacha chek va ustamalarga asoslangan moʻljal. Bu bozor tahlili yoki moliyaviy tavsiya emas.',en:'A rough guide based on average tickets and margins. Not market research or financial advice.'},
+bk_k:{uz:'Banklar va MMT',en:'Banks and MFIs'},bk_t:{uz:'Kichik biznesning tekshirilgan qarz oluvchilari',en:'Vetted small-business borrowers'},bk_p:{uz:'Siz oddiy ariza emas, loyiha riski baholangan tayyor toʻplamni olasiz.',en:'You get more than an application: a ready pack with the project’s risk score.'},
+pk_k:{uz:'Bank uchun toʻplam · namuna',en:'Bank pack · example'},pk_risk:{uz:'Risk past',en:'Low risk'},pk1:{uz:'Soʻralgan summa',en:'Amount requested'},pk1v:{uz:'80 mln soʻm',en:'80M UZS'},pk2:{uz:'Omon qolish ehtimoli',en:'Survival score'},pk3:{uz:'Oylik foyda (prognoz)',en:'Monthly profit (forecast)'},pk3v:{uz:'≈ 5,3 mln soʻm',en:'≈ 5.3M UZS'},pk5:{uz:'500 m dagi raqobatchilar',en:'Competitors within 500 m'},pk6:{uz:'Yomon ssenariy',en:'Bad-case scenario'},
+pkc1:{uz:'Biznes-reja',en:'Business plan'},pkc2:{uz:'Koʻcha surati',en:'Street photos'},pkc3:{uz:'Tushum hisobi',en:'Revenue model'},
+bf1:{uz:'Loyiha riskini baholash',en:'Project risk score'},bf1p:{uz:'Anketa emas, mahalliy maʼlumotlar asosida 0–100 ball.',en:'A 0–100 score from local data, not a questionnaire.'},
+bf2:{uz:'Bank formatidagi hujjatlar',en:'Bank-ready documents'},bf2p:{uz:'Biznes-reja va oʻzini oqlash hisobi kredit qoʻmitasiga tayyor.',en:'Business plan and payback model ready for the credit committee.'},
+bf3:{uz:'Kreditdan keyingi monitoring',en:'Post-loan monitoring'},bf3p:{uz:'Qarz oluvchi roziligi bilan oylik tushum: muammo oldindan koʻrinadi.',en:'Monthly revenue with the borrower’s consent, so problems show early.'},
+bf4:{uz:'Mijozlar oqimi',en:'Deal flow'},bf4p:{uz:'Ehtimoli yuqori loyihalarni oʻzimiz hamkor banklarga yoʻnaltiramiz.',en:'We send high-scoring projects to partner banks ourselves.'},
+pl_t:{uz:'Bank uchun bepul pilot',en:'Free pilot for banks'},pl_p:{uz:'Bankingiz, MMT yoki fondingizning dastlabki 10 ta arizasini bepul tekshiramiz.',en:'We’ll check the first 10 applications from your bank, MFI or fund for free.'},pl_b:{uz:'Bankni ulash',en:'Connect a bank'},
+iv_t:{uz:'Tekshirilgan loyihalar vitrinasi',en:'Showcase of verified projects'},iv_p:{uz:'Faqat omon qolish ehtimoli yuqori bizneslar. Prognoz va risklar sarmoyadan oldin koʻrinadi.',en:'Only businesses with a high survival score. Forecast and risks are visible before you invest.'},
+fl1:{uz:'Ehtimol ≥ 65',en:'Score ≥ 65'},fl2:{uz:'100 mln soʻmgacha',en:'Up to 100M UZS'},fl5:{uz:'Halol',en:'Halal'},
+p1k:{uz:'Jizzax · nusxa markazi',en:'Jizzakh · copy center'},p1:{uz:'Universitet yonidagi nusxa markazi',en:'Copy center next to a university'},p2k:{uz:'Samarqand · qahvaxona',en:'Samarkand · coffee shop'},p2:{uz:'Ofislar yonidagi qahvaxona',en:'Coffee shop near offices'},p3k:{uz:'Namangan · dorixona',en:'Namangan · pharmacy'},p3:{uz:'Yangi mavzedagi dorixona',en:'Pharmacy in a new district'},
+need:{uz:'Kerak',en:'Needs'},v120:{uz:'120 mln soʻm',en:'120M UZS'},v150:{uz:'150 mln soʻm',en:'150M UZS'},
+iv_ex:{uz:'Kartochkalar — vitrina qanday koʻrinishiga misol. Haqiqiy loyihalar ishga tushirilgandan keyin paydo boʻladi.',en:'These cards show how the showcase will look. Real projects will appear after launch.'},
+md1k:{uz:'1-model',en:'Model 1'},md1:{uz:'Qarz',en:'Loan'},md1p:{uz:'Jadval boʻyicha qatʼiy qaytarish.',en:'Fixed repayment on a schedule.'},
+md2k:{uz:'2-model · halol',en:'Model 2 · halal'},md2:{uz:'Foydadagi ulush',en:'Profit share'},md2p:{uz:'Islomiy bank faoliyati toʻgʻrisidagi qonun (2026-yil iyundan) boʻyicha sheriklik: foizsiz, foydadan daromad.',en:'Partnership under the Islamic banking law (since June 2026): returns from profit, no interest.'},
+md3k:{uz:'3-model',en:'Model 3'},md3:{uz:'Biznesdagi ulush',en:'Equity'},md3p:{uz:'Investor biznesning sherik egasiga aylanadi.',en:'The investor becomes a co-owner.'},
+pr1:{uz:'Faqat tekshirilgan',en:'Verified only'},pr1p:{uz:'Ehtimol 65 dan yuqori',en:'Score of 65 or more'},pr2:{uz:'Pul qismlarda',en:'Staged funding'},pr2p:{uz:'Qolgani ochilgandan keyin',en:'The rest after opening'},pr3:{uz:'Har oy tushum',en:'Monthly revenue'},pr3p:{uz:'Elektron cheklar boʻyicha',en:'From e-receipts'},pr4:{uz:'Murabbiy',en:'Mentor'},pr4p:{uz:'Dastlabki oylarda kuzatuv',en:'Support in the first months'},
+wl_t:{uz:'Vitrina tez orada ochiladi',en:'The showcase opens soon'},wl_p:{uz:'Kontaktingizni qoldiring, birinchi loyihalarni yuboramiz.',en:'Leave your contact and we’ll send the first projects.'},wl_b:{uz:'Loyihalarni olish',en:'Get projects'},
+l_contact:{uz:'Telegram yoki telefon',en:'Telegram or phone'},
+legal:{uz:'Hozircha biz faqat loyihalarni investorlar va banklar bilan tanishtiramiz, pulni oʻzimiz qabul qilmaymiz. Investitsiyalarni qabul qilish — kerakli ruxsatlar olingandan keyin.',en:'For now we only introduce projects to investors and banks and do not hold any money ourselves. We’ll accept investments once we have the required licenses.'},
+pc_t:{uz:'Bepul boshlang',en:'Start for free'},pc1w:{uz:'Boshlash',en:'Start'},pc1:{uz:'Asosiy',en:'Basic'},pc1a:{uz:'0 <small>soʻm</small>',en:'0 <small>UZS</small>'},pc1l1:{uz:'Yaqin raqobatchilar',en:'Competitors nearby'},pc1b:{uz:'Tekshirish',en:'Check'},
+pc_pop:{uz:'Koʻp tanlanadi',en:'Most popular'},pc2w:{uz:'Tadbirkorlarga',en:'For entrepreneurs'},pc2:{uz:'Batafsil',en:'Full report'},pc2a:{uz:'300 ming <small>soʻm</small>',en:'300K <small>UZS</small>'},pc2l1:{uz:'Oʻzini oqlash va prognoz',en:'Payback and forecast'},pc2l2:{uz:'Koʻchani tekshirish',en:'Street check'},pc2l3:{uz:'Bank uchun biznes-reja',en:'Business plan for a bank'},pc2l4:{uz:'Bank va investorlarga yuborish',en:'Intro to banks and investors'},pc2b:{uz:'Buyurtma',en:'Order'},
+pc3:{uz:'Arizalarni tekshirish',en:'Application checks'},pc3a:{uz:'Obuna',en:'Subscription'},pc3l1:{uz:'Har bir ariza boʻyicha hisobot',en:'A report for every application'},pc3l2:{uz:'Tushum monitoringi',en:'Revenue monitoring'},pc3l3:{uz:'10 ta arizalik bepul pilot',en:'Free pilot for 10 applications'},pc3b:{uz:'Ulash',en:'Connect'},
+pc4:{uz:'Vitrina',en:'Showcase'},pc4a:{uz:'Soʻrov boʻyicha',en:'On request'},pc4l1:{uz:'Tekshirilgan loyihalar',en:'Verified projects'},pc4l2:{uz:'Oylik hisobotlar',en:'Monthly reports'},pc4l3:{uz:'Halol sheriklik',en:'Halal partnership'},
+fq_t:{uz:'Koʻp beriladigan savollar',en:'Frequently asked questions'},
+q1:{uz:'Prognoz qanchalik aniq?',en:'How accurate is the forecast?'},a1:{uz:'Biz risklarni oldindan koʻrsatamiz, lekin muvaffaqiyatni kafolatlamaymiz. Har bir hisobotda yomon ssenariy bor.',en:'We show the risks in advance but don’t guarantee success. Every report includes a bad-case scenario.'},
+q2:{uz:'Loyiha bank yoki investorga qanday yetadi?',en:'How does a project reach a bank or investor?'},a2:{uz:'Faqat roziligingiz bilan va faqat ehtimol yuqori boʻlsa. Hamkor bankka hujjatlar toʻplamini yuboramiz yoki loyihani vitrinaga joylaymiz.',en:'Only with your consent and only if the score is high. We send the document pack to a partner bank or list the project on the showcase.'},
+q3:{uz:'Bank albatta kredit beradimi?',en:'Will the bank definitely lend?'},a3:{uz:'Yoʻq, qarorni bank qabul qiladi. Hisobotimiz unga loyihani tezroq va ishonchliroq baholashga yordam beradi.',en:'No, the bank makes the decision. Our report helps it assess the project faster and with more confidence.'},
+q4:{uz:'Gʻoyamni hech kim bilmaydimi?',en:'Will my idea stay private?'},a4:{uz:'Maʼlumotlarni faqat hisobotni tayyorlaydigan tahlilchilar koʻradi. Loyihani bank va investorlarga faqat roziligingiz bilan beramiz.',en:'Only the analysts preparing the report see your data. We share the project with banks and investors only with your consent.'},
+q5:{uz:'Qanday toʻlash mumkin?',en:'How do I pay?'},a5:{uz:'Arizadan keyin Telegram orqali bogʻlanamiz va Click yoki Payme rekvizitlarini yuboramiz.',en:'After your request we’ll contact you on Telegram and send Click or Payme details.'},
+o_k:{uz:'Ariza',en:'Request'},o_t:{uz:'Loyihangizdan boshlaymiz',en:'Let’s start with your project'},o_p:{uz:'Ish kuni davomida Telegramda javob beramiz.',en:'We reply on Telegram within one business day.'},o_loc:{uz:'Jizzax, Oʻzbekiston',en:'Jizzakh, Uzbekistan'},
+o_i:{uz:'Men',en:'I am'},o_bank:{uz:'Bank / MMT',en:'Bank / MFI'},o_name:{uz:'Ism',en:'Name'},o_biz:{uz:'Biznes',en:'Business'},o_addr:{uz:'Shahar va manzil',en:'City and address'},o_addr_ph:{uz:'Jizzax, Sharaf Rashidov koʻchasi, 12',en:'Jizzakh, Sharaf Rashidov St, 12'},
+o_org:{uz:'Tashkilot',en:'Organization'},o_org_ph:{uz:'Bank, MMT yoki fond nomi',en:'Bank, MFI or fund name'},o_note:{uz:'Izoh',en:'Comment'},o_note_ph:{uz:'Majburiy emas',en:'Optional'},o_send:{uz:'Arizani yuborish',en:'Send request'},
+ok_t:{uz:'Arizani Telegramga yuboring',en:'Send the request on Telegram'},ok_p:{uz:'«Telegramni ochish» tugmasini bosing: matn oʻzi qoʻyiladi. Qoʻyilmasa, nusxalab <b>@mikchuo</b> ga yuboring.',en:'Tap “Open Telegram” and the text fills in. If it doesn’t, copy it and send it to <b>@mikchuo</b>.'},ok_tg:{uz:'Telegramni ochish',en:'Open Telegram'},ok_copy:{uz:'Nusxalash',en:'Copy'},ok_new:{uz:'Yangi ariza',en:'New request'},
+nav_method:{uz:'Metodika',en:'Method'},nav_market:{uz:'Bozor',en:'Market'},
+mt_k:{uz:'Metodika',en:'Methodology'},mt_t:{uz:'0–100 ball qanday hisoblanadi',en:'How the 0–100 score works'},mt_p:{uz:'Turli vaznli beshta omil. Har biri mahalliy maʼlumotlar va joyida tekshiruv asosida baholanadi.',en:'Five weighted factors, each scored from local data and an on-site check.'},
+w1:{uz:'Yaqin raqobat',en:'Nearby competition'},w1p:{uz:'500 m va 1 km dagi oʻxshash nuqtalar',en:'Similar shops within 500 m and 1 km'},
+w2:{uz:'Talab va odamlar oqimi',en:'Demand and foot traffic'},w2p:{uz:'Aholi, oliygohlar, ofislar, bozorlar',en:'Residents, universities, offices, markets'},
+w3:{uz:'Oʻzini oqlash',en:'Payback'},w3p:{uz:'Tushum minus xarajatlar, qaytarish muddati',en:'Revenue minus costs, time to pay back'},
+w4:{uz:'Ijaraning tushumga nisbati',en:'Rent-to-revenue'},w4p:{uz:'Aylanmadagi ijara ulushi',en:'Share of rent in turnover'},
+w5:{uz:'Barqarorlik',en:'Resilience'},w5p:{uz:'Mavsumiylik, yomon ssenariy, pul zaxirasi',en:'Seasonality, bad case, cash buffer'},
+sc_t:{uz:'Shkala',en:'Scale'},
+sc1:{uz:'<b>Risk yuqori.</b> Boshqa joy yoki format tavsiya qilamiz.',en:'<b>High risk.</b> We suggest another location or format.'},
+sc2:{uz:'<b>Ehtimol oʻrtacha.</b> Rejani yaxshilagach ochish mumkin.',en:'<b>Medium chance.</b> Open after improving the plan.'},
+sc3:{uz:'<b>Ehtimol yuqori.</b> Loyihani bank va investorlarga berish mumkin.',en:'<b>High chance.</b> The project can go to banks and investors.'},
+ds_t:{uz:'Maʼlumot manbalari',en:'Data sources'},ds1:{uz:'Xaritalar: Yandex, Google, 2GIS',en:'Maps: Yandex, Google, 2GIS'},ds3:{uz:'Tumanlar statistikasi',en:'District statistics'},ds4:{uz:'Ijara eʼlonlari',en:'Rental listings'},ds5:{uz:'Joyida tekshiruv',en:'On-site check'},
+mt_v:{uz:'Metodika versiyasi 1.0. Vaznlar haqiqiy hisobotlar va ochilgan bizneslar natijalari toʻplangan sari aniqlashtiriladi.',en:'Methodology v1.0. Weights are refined as real reports and outcomes of opened businesses accumulate.'},
+sm_k:{uz:'Hisobot namunasi',en:'Sample report'},sm_t:{uz:'Mijoz oladigan hisobot shunday koʻrinadi',en:'This is what a client receives'},
+d_title:{uz:'Hisobot № LS-0002 · Nusxa markazi · Jizzax',en:'Report No. LS-0002 · Copy center · Jizzakh'},
+d_meta:{uz:'Manzil: Sharaf Rashidov koʻchasi (universitet yonida) · byudjet 80 mln soʻm · ijara 6 mln/oy',en:'Address: Sharaf Rashidov St (by the university) · budget 80M UZS · rent 6M/month'},
+d1:{uz:'1. Xulosa',en:'1. Summary'},d1p:{uz:'Talabalar oqimi katta joyda boʻsh nisha. Ochishni tavsiya qilamiz.',en:'An empty niche next to a large student flow. We recommend opening.'},
+d2:{uz:'2. Joylashuv va raqobatchilar',en:'2. Location and competitors'},d2a:{uz:'500 m dagi oʻxshash nuqtalar',en:'Similar shops within 500 m'},d2b:{uz:'1 km dagi oʻxshash nuqtalar',en:'Similar shops within 1 km'},d2c:{uz:'Eng yaqin raqobatchi',en:'Nearest competitor'},d2cv:{uz:'≈ 650 m',en:'≈ 650 m'},d2d:{uz:'Yaqindagi tayanch joylar',en:'Anchors nearby'},d2dv:{uz:'Oliygoh, 2 maktab',en:'University, 2 schools'},
+d3:{uz:'3. Talab',en:'3. Demand'},d3a:{uz:'Nuqta yonidan oqim, kishi/soat',en:'Passers-by per hour'},d3c:{uz:'Oʻrtacha chek',en:'Average ticket'},d3cv:{uz:'15 ming soʻm',en:'15K UZS'},d3d:{uz:'Mavsumiylik',en:'Seasonality'},d3dv:{uz:'Yozda −30%',en:'−30% in summer'},
+d4:{uz:'4. Moliya, oyiga',en:'4. Finances, per month'},d4a:{uz:'28,4 mln',en:'28.4M'},d4b:{uz:'Tannarx va ish haqi',en:'Cost of goods and wages'},d4bv:{uz:'− 17,1 mln',en:'− 17.1M'},d4c:{uz:'Ijara',en:'Rent'},d4cv:{uz:'− 6,0 mln',en:'− 6.0M'},
+d5:{uz:'5. Risklar',en:'5. Risks'},d5a:{uz:'Yozda talabalar kamayadi: tushum uchdan birga tushadi',en:'Fewer students in summer: revenue drops by a third'},d5b:{uz:'Raqobatchi oliygohga yaqinroq ochilishi mumkin',en:'A competitor may open closer to the university'},d5c:{uz:'Shartnoma uzaytirilganda ijara oshishi',en:'Rent increase when the lease is renewed'},
+d6:{uz:'6. Tavsiyalar',en:'6. Recommendations'},d6a:{uz:'Kamida 2 yillik qatʼiy narxli ijara shartnomasi',en:'A lease of at least 2 years at a fixed price'},d6b:{uz:'Yozda biznes uchun chop etish va yetkazib berishni qoʻshish',en:'Add business printing and delivery in summer'},d6c:{uz:'4 oylik ijara uchun pul zaxirasi',en:'A cash buffer for 4 months of rent'},
+d_foot:{uz:'Hisob iqtisodchi-ekspert tomonidan tekshirilgan · Mijoz roziligi bilan hisobotni bank va investorlarga berish mumkin',en:'Checked by an expert economist · Can be shared with banks and investors with the client’s consent'},
+mk_k:{uz:'Bozor',en:'Market'},mk_t:{uz:'Nega aynan hozir',en:'Why now'},
+mk1n:{uz:'86 000',en:'86,000'},mk1:{uz:'bir yilda yangi kichik biznes',en:'new small businesses a year'},mk1p:{uz:'Oʻzbekiston hududlarida, har biriga ochishdan oldin hisob kerak',en:'in Uzbekistan’s regions, each needing numbers before opening'},
+mk2n:{uz:'15 000',en:'15,000'},mk2:{uz:'bir yilga yetmay yopilgan',en:'closed within a year'},mk2p:{uz:'17% — yoʻqotilgan jamgʻarmalar va yomon kreditlar',en:'17%: lost savings and bad loans'},
+mk3n:{uz:'$19 mlrd',en:'$19B'},mk3:{uz:'aholining banklardan qarzi',en:'household debt to banks'},mk3p:{uz:'Markaziy bank risk haqida ogohlantiradi, banklarga qarz oluvchilarni aniq baholash kerak',en:'The Central Bank warns of risk; banks need accurate borrower assessment'},
+mk4n:{uz:'2026-yil iyun',en:'June 2026'},mk4:{uz:'islomiy bank faoliyati toʻgʻrisidagi qonun',en:'Islamic banking law'},mk4p:{uz:'kichik biznesga sheriklik sarmoyalari uchun yangi kapital',en:'new capital for partnership investment in small business'},
+som_k:{uz:'Yaqin bozor bahosi',en:'Near-term market estimate'},som_t:{uz:'Yangi bizneslarning 10% × 300 ming soʻm ≈ yiliga 2,6 mlrd soʻm',en:'10% of new businesses × 300K UZS ≈ 2.6B UZS a year'},som_p:{uz:'Faqat hududlardagi batafsil hisobotlar, bank, tarmoq va investorlarsiz. Bu prognoz emas, hisob.',en:'Full reports in the regions only, excluding banks, chains and investors. A calculation, not a forecast.'},
+mk_src:{uz:'Manbalar: Prezident huzuridagi yigʻilishdagi maʼruza, 3.09.2026 (Euronews); Markaziy bank, 2026-yil avgust (Kun.uz); islomiy bank faoliyati toʻgʻrisidagi qonun, 2026-yil iyundan kuchga kirgan (KPMG).',en:'Sources: report at a presidential meeting, 3 Sep 2026 (Euronews); Central Bank, Aug 2026 (Kun.uz); Islamic banking law in force since June 2026 (KPMG).'},
+cp_k:{uz:'Raqobatchilar',en:'Competition'},cp_t:{uz:'Biz nimasi bilan farq qilamiz',en:'How we’re different'},cp_a:{uz:'SI biznes-reja generatorlari',en:'AI business-plan generators'},cp_b:{uz:'Bankdagi anketa',en:'Bank questionnaire'},cp_c:{uz:'Konsalting',en:'Consulting'},
+cp1:{uz:'Koʻcha boʻyicha mahalliy maʼlumot',en:'Street-level local data'},cp2:{uz:'Joyida tekshiruv',en:'On-site check'},cp3:{uz:'0–100 risk balli',en:'0–100 risk score'},cp4:{uz:'Bank va investorlar bilan aloqa',en:'Link to banks and investors'},cp5:{uz:'Muddat',en:'Turnaround'},cp6:{uz:'Tadbirkor uchun narx',en:'Price for entrepreneurs'},
+cp_part:{uz:'Qisman',en:'Partly'},cp_one:{uz:'Bitta bank',en:'One bank'},cp_min:{uz:'Daqiqalar',en:'Minutes'},cp_wk:{uz:'1–2 hafta',en:'1–2 weeks'},cp_wks:{uz:'Haftalar',en:'Weeks'},cp_ours:{uz:'0–300 ming soʻm',en:'0–300K UZS'},cp_sub:{uz:'Obuna',en:'Subscription'},cp_free:{uz:'Bepul',en:'Free'},cp_exp:{uz:'Qimmat',en:'Expensive'},
+st_k:{uz:'Loyiha holati',en:'Project status'},st_t:{uz:'Nima qilindi va keyin nima',en:'Done so far and what’s next'},
+st1k:{uz:'Tayyor',en:'Done'},st1:{uz:'MVP',en:'MVP'},st1a:{uz:'3 tildagi sayt',en:'Website in 3 languages'},st1b:{uz:'Ehtimol kalkulyatori',en:'Score calculator'},st1c:{uz:'Metodika v1.0',en:'Methodology v1.0'},st1d:{uz:'Hisobot namunasi',en:'Sample report'},
+st2k:{uz:'Keyingi 3 oy',en:'Next 3 months'},st2:{uz:'Pilot',en:'Pilot'},st2a:{uz:'Jizzaxda 10 ta bepul hisobot',en:'10 free reports in Jizzakh'},st2b:{uz:'1 ta MMT yoki bank bilan pilot',en:'Pilot with one MFI or bank'},st2c:{uz:'Arizalar uchun Telegram-bot',en:'Telegram bot for requests'},
+st3k:{uz:'3–9 oy',en:'3–9 months'},st3:{uz:'Sotuvlar',en:'Sales'},st3a:{uz:'Pullik hisobotlar',en:'Paid reports'},st3b:{uz:'Click / Payme orqali onlayn toʻlov',en:'Online payment via Click / Payme'},st3c:{uz:'Investorlar uchun vitrina',en:'Investor showcase'},
+st4k:{uz:'9–18 oy',en:'9–18 months'},st4:{uz:'Kengayish',en:'Scale'},st4a:{uz:'Banklarni API orqali ulash',en:'Bank integration via API'},st4b:{uz:'Xaritalardan avtomatik maʼlumot yigʻish',en:'Automated map data collection'},st4c:{uz:'Barcha hududlar, keyin Qozogʻiston',en:'All regions, then Kazakhstan'},
+ask_k:{uz:'Biz nimani izlaymiz',en:'What we’re looking for'},ask_t:{uz:'Pilot uchun hamkorlar',en:'Pilot partners'},
+ask1:{uz:'<b>Bank yoki MMT</b> — 10 ta arizani bepul tekshirish',en:'<b>A bank or MFI</b> to test 10 applications for free'},ask2:{uz:'<b>Murabbiy</b> — kichik biznesni kreditlash tajribasi bilan',en:'<b>A mentor</b> with small-business lending experience'},ask3:{uz:'<b>Boshlangʻich investitsiya yoki grant</b> — avtomatlashtirish va hududlarda ishga tushirish uchun',en:'<b>Seed investment or a grant</b> for automation and regional launch'},ask_b:{uz:'Hamkorlikni muhokama qilish',en:'Discuss a partnership'},
+ft_p:{uz:'Biznesni ochishdan oldin tekshirish hamda banklar va investorlar bilan bogʻlash.',en:'Pre-launch business checks and introductions to banks and investors.'},ft_s:{uz:'Xizmat',en:'Service'},ft_p2:{uz:'Hamkorlarga',en:'Partners'},ft_top:{uz:'Yuqoriga ↑',en:'Back to top ↑'}
+};
+var D={
+ru:{mln:'млн',mo:'мес',loss:'убыток',never:'не окупится',vok:'Шанс высокий',vmid:'Шанс средний',vbad:'Риск высокий',
+ a_many:function(n){return 'Рядом уже '+n+' похожих точек. Поищите улицу, где их меньше, или другой формат.'},a_none:'Конкурентов нет. Проверьте, есть ли спрос.',a_some:'Конкуренция умеренная: выделитесь ценой или ассортиментом.',a_rent:'Аренда съедает больше половины прибыли. Ищите помещение дешевле.',a_loss:'При таких параметрах бизнес убыточен.',a_slow:'Окупаемость дольше двух лет: заложите запас минимум на 6 месяцев.',a_fast:'Окупаемость меньше года. С таким отчётом проще получить кредит или инвестиции.',a_fund:'Проект подходит для передачи банку и инвесторам.',
+ err_biz:'Укажите имя, контакт и адрес.',err_other:'Укажите имя и контакт.',req:'Заявка',role:{biz:'Предприниматель: проверка бизнеса',bank:'Банк / МФО: подключение и пилот',inv:'Инвестор: доступ к витрине'},
+ f_biz:'Бизнес',f_addr:'Адрес',f_budget:'Бюджет',f_org:'Организация',f_name:'Имя',f_contact:'Контакт',f_note:'Комментарий',copied:'Скопировано',selected:'Выделено: Ctrl+C',
+ wl_err:'Укажите Telegram или телефон.',wl_ok:'Отправьте нам сообщение, чтобы мы прислали проекты: ',wl_msg:'Хочу получать проекты витрины LaunchScore. Контакт: ',open_tg:'Открыть Telegram ↗',name_ph:'Дилшод'},
+uz:{mln:'mln',mo:'oy',loss:'zarar',never:'oʻzini oqlamaydi',vok:'Ehtimol yuqori',vmid:'Ehtimol oʻrtacha',vbad:'Risk yuqori',
+ a_many:function(n){return 'Yaqinda allaqachon '+n+' ta oʻxshash nuqta bor. Ular kamroq koʻchani yoki boshqa formatni qidiring.'},a_none:'Raqobatchilar yoʻq. Talab bor-yoʻqligini tekshiring.',a_some:'Raqobat oʻrtacha: narx yoki assortiment bilan ajralib turing.',a_rent:'Ijara foydaning yarmidan koʻpini olmoqda. Arzonroq joy qidiring.',a_loss:'Bunday koʻrsatkichlarda biznes zararda ishlaydi.',a_slow:'Oʻzini oqlash ikki yildan uzoq: kamida 6 oylik zaxira qoʻying.',a_fast:'Bir yildan kam muddatda oʻzini oqlaydi. Bunday hisobot bilan kredit yoki investitsiya olish osonroq.',a_fund:'Loyiha bank va investorlarga yuborish uchun mos.',
+ err_biz:'Ism, kontakt va manzilni kiriting.',err_other:'Ism va kontaktni kiriting.',req:'Ariza',role:{biz:'Tadbirkor: biznesni tekshirish',bank:'Bank / MMT: ulanish va pilot',inv:'Investor: vitrinaga kirish'},
+ f_biz:'Biznes',f_addr:'Manzil',f_budget:'Byudjet',f_org:'Tashkilot',f_name:'Ism',f_contact:'Kontakt',f_note:'Izoh',copied:'Nusxalandi',selected:'Belgilandi: Ctrl+C',
+ wl_err:'Telegram yoki telefonni kiriting.',wl_ok:'Loyihalarni yuborishimiz uchun bizga xabar yozing: ',wl_msg:'LaunchScore vitrinasi loyihalarini olmoqchiman. Kontakt: ',open_tg:'Telegramni ochish ↗',name_ph:'Dilshod'},
+en:{mln:'M',mo:'mo',loss:'loss',never:'never pays back',vok:'High chance',vmid:'Medium chance',vbad:'High risk',
+ a_many:function(n){return 'There are already '+n+' similar shops nearby. Look for a street with fewer, or try another format.'},a_none:'No competitors nearby. Check that there is demand.',a_some:'Moderate competition: stand out on price or range.',a_rent:'Rent eats more than half of the profit. Look for a cheaper space.',a_loss:'With these inputs the business runs at a loss.',a_slow:'Payback is over two years: keep a cash buffer for at least 6 months.',a_fast:'Pays back in under a year. A report like this makes a loan or investment easier.',a_fund:'This project qualifies for an intro to banks and investors.',
+ err_biz:'Enter your name, contact and address.',err_other:'Enter your name and contact.',req:'Request',role:{biz:'Entrepreneur: business check',bank:'Bank / MFI: connection and pilot',inv:'Investor: showcase access'},
+ f_biz:'Business',f_addr:'Address',f_budget:'Budget',f_org:'Organization',f_name:'Name',f_contact:'Contact',f_note:'Comment',copied:'Copied',selected:'Selected: press Ctrl+C',
+ wl_err:'Enter your Telegram or phone.',wl_ok:'Send us a message so we can share the projects: ',wl_msg:'I’d like to receive LaunchScore showcase projects. Contact: ',open_tg:'Open Telegram ↗',name_ph:'Dilshod'}
+};
+var $=function(id){return document.getElementById(id)};
+var lang='ru', root=document.documentElement;
+var els=[].slice.call(document.querySelectorAll('[data-i18n]')), phs=[].slice.call(document.querySelectorAll('[data-i18n-ph]'));
+els.forEach(function(e){e.__ru=e.innerHTML;}); phs.forEach(function(e){e.__ru=e.getAttribute('placeholder');});
+function tr(k){return lang==='ru'?null:(I[k]&&I[k][lang]);}
+function applyLang(l){
+  lang=l; root.setAttribute('lang',l);
+  els.forEach(function(e){var v=tr(e.getAttribute('data-i18n')); e.innerHTML=v||e.__ru;});
+  phs.forEach(function(e){var v=tr(e.getAttribute('data-i18n-ph')); e.setAttribute('placeholder',v||e.__ru);});
+  $('oName').setAttribute('placeholder',D[l].name_ph);
+  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l));});
+  try{localStorage.setItem('ls-lang',l);}catch(e){}
+  calc(); if(!$('orderOk').hidden) buildOrder();
+}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang'));});});
+
+function cur(){var t=root.getAttribute('data-theme'); if(t) return t; return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+try{var saved=localStorage.getItem('ls-theme'); if(saved) root.setAttribute('data-theme',saved);}catch(e){}
+$('themeBtn').addEventListener('click',function(){var n=cur()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{localStorage.setItem('ls-theme',n);}catch(e){}});
+var mb=$('menuBtn'), nav=$('nav');
+mb.addEventListener('click',function(){var o=nav.classList.toggle('open'); mb.setAttribute('aria-expanded',o);});
+nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');}});
+
+var T={bakery:{check:25,f:1.3,m:.25},coffee:{check:35,f:1.0,m:.28},pharmacy:{check:60,f:.8,m:.18},copy:{check:15,f:.7,m:.40},beauty:{check:120,f:.18,m:.35},clothes:{check:250,f:.15,m:.30}};
+var C={tashkent:1.25,jizzakh:1,samarkand:1.1,namangan:1.05};
+var TR={low:45,mid:90,high:160};
+function optText(sel){return sel.options[sel.selectedIndex].textContent;}
+function fmt(x){return x.toLocaleString(lang==='en'?'en-US':'ru-RU',{maximumFractionDigits:1,minimumFractionDigits:1});}
+function calc(){
+  var d=D[lang], t=T[$('bizType').value], k=C[$('city').value], comp=+$('comp').value;
+  var trf=(document.querySelector('input[name=traffic]:checked')||{}).value||'mid';
+  var budget=Math.max(1,+$('budget').value||0), rent=Math.max(0,+$('rent').value||0);
+  $('compOut').textContent=comp;
+  var clients=TR[trf]*t.f*k/(1+comp*0.35), rev=clients*t.check*30/1000, profit=rev*t.m-rent;
+  var payback=profit>0?budget/profit:Infinity, bonus=trf==='high'?6:trf==='low'?-6:0;
+  var score=profit<=0?6:Math.round(Math.max(5,Math.min(97,100-payback*1.5-comp*3+bonus)));
+  $('resTitle').textContent=optText($('bizType'))+' · '+optText($('city'));
+  $('mClients').textContent='≈ '+Math.round(clients);
+  $('mRev').textContent='≈ '+fmt(rev)+' '+d.mln;
+  $('mProfit').textContent=profit>0?'≈ '+fmt(profit)+' '+d.mln:d.loss;
+  $('mPayback').textContent=isFinite(payback)?'≈ '+Math.round(payback)+' '+d.mo:d.never;
+  $('scoreTxt').textContent=score;
+  var arc=$('arc'); arc.style.strokeDashoffset=(282.7*(1-score/100)).toFixed(1);
+  var v=$('verdict'), cls, txt, col;
+  if(score>=65){cls='v-ok';txt=d.vok;col='var(--ok)';}else if(score>=40){cls='v-warn';txt=d.vmid;col='var(--warn)';}else{cls='v-bad';txt=d.vbad;col='var(--bad)';}
+  v.className='verdict '+cls; v.textContent=txt; arc.style.stroke=col;
+  var a=[];
+  if(comp>=4) a.push(d.a_many(comp)); else if(comp===0) a.push(d.a_none); else a.push(d.a_some);
+  if(profit>0 && rent>rev*t.m*0.5) a.push(d.a_rent);
+  if(profit<=0) a.push(d.a_loss); else if(payback>24) a.push(d.a_slow); else if(payback<=12) a.push(d.a_fast);
+  if(score>=65) a.push(d.a_fund);
+  var ul=$('advice'); ul.textContent=''; a.forEach(function(s){var li=document.createElement('li'); li.textContent=s; ul.appendChild(li);});
+  last={t:$('resTitle').textContent,score:score,rev:rev,profit:profit,payback:payback,budget:budget}; extra();
+}
+// --- loan check, scenarios, share, print. Strings: [ru, uz, en]
+var last=null, Y={
+ lnT:['Если взять кредит в банке','Bankdan kredit olsangiz','If you take a bank loan'],
+ l1:['Кредит (70% бюджета)','Kredit (byudjetning 70%)','Loan (70% of budget)'],l2:['Платёж в месяц','Oylik toʻlov','Monthly payment'],l3:['Прибыль / платёж','Foyda / toʻlov','Profit / payment'],
+ n:['Условно: 24% годовых, 36 месяцев. Банки обычно хотят, чтобы прибыль была в 1,25 раза больше платежа.','Shartli: yillik 24%, 36 oy. Banklar odatda foyda toʻlovdan 1,25 baravar koʻp boʻlishini xohlaydi.','Assumed: 24% a year, 36 months. Banks usually want profit at least 1.25× the payment.'],
+ ok:['Банк, скорее всего, одобрит','Bank katta ehtimol bilan maʼqullaydi','A bank will likely approve'],mid:['На грани: нужен залог','Chegarada: garov kerak','Borderline: collateral needed'],bad:['Платёж не тянет','Toʻlovni koʻtarmaydi','Can’t cover the payment'],
+ save:['Сохранить сценарий','Ssenariyni saqlash','Save scenario'],share:['Поделиться','Ulashish','Share'],print:['Печать / PDF','Chop etish / PDF','Print / PDF'],
+ scT:['Сравнение сценариев','Ssenariylarni solishtirish','Scenario comparison'],clr:['Очистить','Tozalash','Clear'],
+ cols:[['Сценарий','Балл','Прибыль/мес','Окупаемость','Бюджет'],['Ssenariy','Ball','Foyda/oy','Oʻzini oqlash','Byudjet'],['Scenario','Score','Profit/mo','Payback','Budget']],
+ copied:['Ссылка на расчёт скопирована','Hisob havolasi nusxalandi','Link to this estimate copied'],saved:['Сохранено. Измените вводные и сохраните ещё один вариант.','Saqlandi. Maʼlumotlarni oʻzgartirib, yana bir variantni saqlang.','Saved. Change the inputs and save another option.'],
+ max:['Можно сравнить до 4 сценариев','4 tagacha ssenariyni solishtirish mumkin','Up to 4 scenarios'],
+ cta:['Проверить идею бесплатно','Gʻoyani bepul tekshirish','Check your idea for free'],swipe:['Листайте таблицу →','Jadvalni suring →','Swipe the table →']
+};
+// mobile sticky CTA: hidden on the hero, the calculator and the order form, where the action is already on screen
+(function(){var m=document.getElementById('mcta');if(!m||!('IntersectionObserver' in window))return;var vis={};
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id||'hero']=e.isIntersecting});m.classList.toggle('hide',!!(vis.hero||vis.check||vis.order))},{threshold:0.15});
+  var hero=document.querySelector('main section, section');if(hero)io.observe(hero);['check','order'].forEach(function(id){var e=document.getElementById(id);if(e)io.observe(e)});})();
+function y(k){return Y[k][{ru:0,uz:1,en:2}[lang]]}
+var scen=[];try{scen=JSON.parse(localStorage.getItem('ls-scen')||'[]')}catch(e){}
+function extra(){if(!last)return;var d=D[lang],loanAmt=last.budget*0.7,r=0.24/12,n=36,pay=loanAmt*r/(1-Math.pow(1+r,-n)),cov=last.profit>0?last.profit/pay:0;
+  $('lnT').textContent=y('lnT');$('lnL1').textContent=y('l1');$('lnL2').textContent=y('l2');$('lnL3').textContent=y('l3');$('lnN').textContent=y('n');
+  $('lnAmt').textContent=fmt(loanAmt)+' '+d.mln;$('lnPay').textContent='≈ '+fmt(pay)+' '+d.mln;$('lnCov').textContent=cov.toFixed(2).replace('.',lang==='en'?'.':',')+'×';
+  var v=$('lnV');v.className='verdict '+(cov>=1.25?'v-ok':cov>=1?'v-warn':'v-bad');v.textContent=y(cov>=1.25?'ok':cov>=1?'mid':'bad');
+  var mb=$('mctaBtn');if(mb)mb.textContent=y('cta');var sw=$('swipeHint');if(sw)sw.textContent=y('swipe');
+  $('scSave').textContent=y('save');$('scShare').textContent=y('share');$('scPrint').textContent=y('print');$('scT').textContent=y('scT');$('scClr').textContent=y('clr');drawScen();}
+function drawScen(){var box=$('scen'),tb=$('scTab'),d=D[lang];box.hidden=!scen.length;tb.textContent='';if(!scen.length)return;
+  var best=Math.max.apply(null,scen.map(function(s){return s.score})),h=tb.insertRow();y('cols').forEach(function(c){var th=document.createElement('th');th.textContent=c;h.appendChild(th)});
+  scen.forEach(function(s){var r=tb.insertRow();[s.t,s.score,s.profit>0?fmt(s.profit)+' '+d.mln:d.loss,s.payback?Math.round(s.payback)+' '+d.mo:d.never,fmt(s.budget)+' '+d.mln].forEach(function(v,i){var c=r.insertCell();c.textContent=v;if(i===1&&s.score===best)c.className='best'})});}
+function stateStr(){var trf=(document.querySelector('input[name=traffic]:checked')||{}).value||'mid';return ['bizType','city','comp','budget','rent'].map(function(id){return $(id).value}).concat(trf).join(',')}
+$('scSave').addEventListener('click',function(){if(scen.length>=4){toastLS(y('max'));return}scen.push({t:last.t,score:last.score,profit:last.profit,payback:isFinite(last.payback)?last.payback:0,budget:last.budget});try{localStorage.setItem('ls-scen',JSON.stringify(scen))}catch(e){}drawScen();toastLS(y('saved'))});
+$('scClr').addEventListener('click',function(){scen=[];try{localStorage.removeItem('ls-scen')}catch(e){}drawScen()});
+$('scPrint').addEventListener('click',function(){window.print()});
+$('scShare').addEventListener('click',function(){var u=location.href.split('#')[0]+'#calc='+stateStr();try{history.replaceState(null,'','#calc='+stateStr())}catch(e){}try{navigator.clipboard.writeText(u).then(function(){toastLS(y('copied'))},function(){toastLS(u)})}catch(e){toastLS(u)}});
+function toastLS(s){var t=$('lsToast');if(!t){t=document.createElement('div');t.id='lsToast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#111827;color:#fff;font-weight:600;font-size:14px;padding:11px 18px;border-radius:12px;max-width:90vw;text-align:center';document.body.appendChild(t)}t.textContent=s;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(function(){t.hidden=true},2600)}
+// restore a shared estimate from #calc=biz,city,comp,budget,rent,traffic
+(function(){var m=location.hash.match(/^#calc=([^#]+)/);if(!m)return;var p=decodeURIComponent(m[1]).split(',');if(p.length!==6)return;
+  [['bizType',0],['city',1]].forEach(function(x){var s=$(x[0]);if([].some.call(s.options,function(o){return o.value===p[x[1]]}))s.value=p[x[1]]});
+  var c=Math.min(10,Math.max(0,parseInt(p[2],10)||0));$('comp').value=c;var b=parseFloat(p[3]);if(b>0&&b<=2000)$('budget').value=b;var r=parseFloat(p[4]);if(r>=0&&r<=200)$('rent').value=r;
+  var tr={low:'t1',mid:'t2',high:'t3'}[p[5]];if(tr)$(tr).checked=true;setTimeout(function(){var el=$('check');el&&el.scrollIntoView()},300)})();
+['bizType','city','comp','budget','rent'].forEach(function(id){$(id).addEventListener('input',calc);});
+document.querySelectorAll('input[name=traffic]').forEach(function(r){r.addEventListener('change',calc);});
+$('demoForm').addEventListener('submit',function(e){e.preventDefault();});
+
+function setRole(r){$({biz:'rBiz',bank:'rBank',inv:'rInv'}[r]).checked=true; syncRole();}
+function syncRole(){var r=(document.querySelector('input[name=role]:checked')||{}).value; $('bizFields').hidden=(r!=='biz'); $('orgRow').hidden=(r==='biz');}
+document.querySelectorAll('input[name=role]').forEach(function(x){x.addEventListener('change',syncRole);});
+document.querySelectorAll('[data-role]').forEach(function(a){a.addEventListener('click',function(){setRole(a.getAttribute('data-role'));});});
+$('toOrder').addEventListener('click',function(){setRole('biz'); $('oBiz').value=$('bizType').value; $('oBudget').value=$('budget').value; if(!$('oAddr').value) $('oAddr').value=optText($('city'))+', ';});
+
+var ticketId='';
+function newTicket(){var dt=new Date(), p=function(n){return (n<10?'0':'')+n}; return 'LS-'+p(dt.getDate())+p(dt.getMonth()+1)+'-'+Math.floor(1000+Math.random()*9000);}
+function buildOrder(){
+  var d=D[lang], role=(document.querySelector('input[name=role]:checked')||{}).value||'biz';
+  var lines=[d.req+' '+ticketId+' — LaunchScore',d.role[role]];
+  if(role==='biz'){lines.push(d.f_biz+': '+optText($('oBiz')),d.f_addr+': '+$('oAddr').value.trim()); if($('oBudget').value) lines.push(d.f_budget+': '+$('oBudget').value+' '+(lang==='en'?'M UZS':lang==='uz'?'mln soʻm':'млн сум'));}
+  else if($('oOrg').value.trim()) lines.push(d.f_org+': '+$('oOrg').value.trim());
+  lines.push(d.f_name+': '+$('oName').value.trim(),d.f_contact+': '+$('oContact').value.trim());
+  if($('oNote').value.trim()) lines.push(d.f_note+': '+$('oNote').value.trim());
+  var text=lines.join('\n');
+  $('oTicket').textContent=d.req+' '+ticketId; $('oText').textContent=text;
+  $('oTg').href='https://t.me/mikchuo?text='+encodeURIComponent(text);
+}
+$('orderForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=D[lang], role=(document.querySelector('input[name=role]:checked')||{}).value||'biz';
+  var ok=$('oName').value.trim().length>=2&&$('oContact').value.trim().length>=4&&(role!=='biz'||$('oAddr').value.trim().length>=3);
+  var err=$('oErr'); if(!ok){err.hidden=false; err.textContent=role==='biz'?d.err_biz:d.err_other; return;}
+  err.hidden=true; ticketId=newTicket(); buildOrder();
+  $('orderForm').hidden=true; $('orderOk').hidden=false;
+});
+$('oCopy').addEventListener('click',function(){
+  var btn=this, d=D[lang], text=$('oText').textContent;
+  function sel(){var r=document.createRange(); r.selectNodeContents($('oText')); var s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent=d.selected;}
+  try{navigator.clipboard.writeText(text).then(function(){btn.textContent=d.copied;},sel);}catch(e){sel();}
+});
+$('oNew').addEventListener('click',function(){$('orderOk').hidden=true; $('orderForm').hidden=false; $('orderForm').reset(); syncRole(); applyLang(lang);});
+
+$('waitForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=D[lang], v=$('wlContact').value.trim(), m=$('wlMsg'); m.hidden=false; m.textContent='';
+  if(v.length<4){m.style.color='#ffd166'; m.textContent=d.wl_err; return;}
+  m.style.color='';
+  var a=document.createElement('a'); a.href='https://t.me/mikchuo?text='+encodeURIComponent(d.wl_msg+v); a.target='_blank'; a.rel='noopener'; a.textContent=d.open_tg;
+  m.appendChild(document.createTextNode(d.wl_ok)); m.appendChild(a);
+});
+
+var start='ru'; try{var sl=localStorage.getItem('ls-lang'); if(sl&&D[sl]) start=sl;}catch(e){}
+applyLang(start);
+
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  [].slice.call(document.querySelectorAll('.rv')).forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io.observe(el);}});
+}
+})();
+</script>
+</body></html>
