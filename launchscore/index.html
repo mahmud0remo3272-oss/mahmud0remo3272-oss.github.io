@@ -684,6 +684,36 @@ body.partners .pricing{grid-template-columns:repeat(2,1fr);max-width:760px;margi
 .o-points{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
 .o-points li{display:flex;gap:10px;align-items:flex-start;color:var(--hero-muted,#c9cde6)}
 .o-points li::before{content:"";flex:0 0 18px;height:18px;margin-top:2px;border-radius:50%;background:#3fd0a3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e1220' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+/* quiz */
+.qz{max-width:860px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:40px clamp(20px,5vw,48px);box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+.qz::before{content:"";position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(closest-side,rgba(139,151,255,.18),transparent);pointer-events:none}
+.qz h2{margin:10px 0 8px}.qz-intro p{color:var(--muted);max-width:30em;margin:0 auto 22px}
+.qz-saved{margin-top:18px;font-size:14px;color:var(--muted)}.qz-saved button{background:none;border:0;color:var(--brand);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.qz-run,.qz-res{animation:qz-in .35s ease both}
+@keyframes qz-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qz-top{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted);font-weight:600}
+.qz-back{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;cursor:pointer;padding:4px 0}.qz-back:disabled{visibility:hidden}
+.qz-bar{height:6px;border-radius:99px;background:var(--line);margin:12px 0 26px;overflow:hidden}.qz-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8b97ff,#3fd0a3);transition:width .4s ease}
+.qz h3{font-size:clamp(20px,2.6vw,26px);font-weight:600;margin:0 0 22px}
+.qz-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.qz-opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font:600 15.5px var(--f-body);color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s,background .2s}
+.qz-opt:hover,.qz-opt:focus-visible{border-color:var(--brand);transform:translateY(-2px);outline:none}
+.qz-opt.on{border-color:var(--brand);background:rgba(125,140,255,.14)}
+.qz-opt em{font-style:normal;flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(125,140,255,.14);font-size:18px}
+.qz-opt small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px}
+.qz-res h3{margin-bottom:6px}.qz-res>p{color:var(--muted);margin:0 0 22px}
+.qz-cards{display:grid;gap:12px;text-align:left}
+.qz-card{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.qz-card.top{border-color:var(--brand);box-shadow:0 0 0 4px rgba(125,140,255,.12)}
+.qz-rank{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(125,140,255,.16);color:var(--ink)}
+.qz-card b{font-size:16.5px}.qz-card p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
+.qz-pct{text-align:right;min-width:74px}.qz-pct strong{font-size:22px;font-weight:800;display:block}.qz-pct span{font-size:11.5px;color:var(--muted)}
+.qz-meter{grid-column:2/-1;height:5px;border-radius:99px;background:var(--line);overflow:hidden}.qz-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8b97ff,#3fd0a3);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.qz-note{font-size:12.5px;color:#f3c26b}
+.qz-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.qz-links{margin-top:14px;display:flex;gap:18px;justify-content:center}.qz-links button{background:none;border:0;color:var(--muted);font:600 13.5px var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.qz{padding:28px 18px;border-radius:20px}.qz-opts{grid-template-columns:1fr}.qz-card{grid-template-columns:auto 1fr}.qz-pct{grid-column:2;text-align:left;display:flex;gap:6px;align-items:baseline}.qz-pct strong{display:inline;font-size:18px}.qz-meter{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.qz-run,.qz-res{animation:none}}
 /* motion: hero entrance, slow photo drift, scroll cue, CTA shine, staggered reveals, card hover, pulses */
 @keyframes ls-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes ls-drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
@@ -734,6 +764,7 @@ body.partners .pricing{grid-template-columns:repeat(2,1fr);max-width:760px;margi
     <nav class="nav" id="nav" aria-label="Menu">
       <a class="p-only" href="#top" data-i18n="nav_back">← Предпринимателям</a>
       <a class="c-only" href="#check" data-i18n="nav_check">Расчёт</a>
+      <a class="c-only" href="#quiz" data-i18n="nav_quiz">Тест</a>
       <a class="c-only" href="#sample" data-i18n="nav_sample">Пример отчёта</a>
       <a class="c-only" href="#method" data-i18n="nav_method">Методика</a>
       <a class="p-only" href="#banks" data-i18n="nav_banks">Банкам</a>
@@ -849,6 +880,27 @@ body.partners .pricing{grid-template-columns:repeat(2,1fr);max-width:760px;margi
       <div class="step rv"><h3 data-i18n="s2">Анализ</h3><p data-i18n="s2p">Конкуренты, спрос, аренда, проверка улицы по панорамам и вашим фото.</p><span class="time" data-i18n="s2t">1–2 дня</span></div>
       <div class="step rv"><h3 data-i18n="s3">Отчёт</h3><p data-i18n="s3p">Шанс выжить, окупаемость, совет и бизнес-план.</p><span class="time" data-i18n="s3t">Telegram или PDF</span></div>
       <div class="step rv"><h3 data-i18n="s4">Деньги</h3><p data-i18n="s4p">С вашего согласия передаём проект банку или инвесторам.</p><span class="time" data-i18n="s4t">Если шанс высокий</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band c-only" id="quiz">
+  <div class="wrap">
+    <div class="qz rv" id="qz" aria-live="polite">
+      <div class="qz-intro" id="qzIntro">
+        <span class="kicker" id="qzK">Тест · 1 минута</span>
+        <h2 id="qzT">Какой бизнес вам подходит</h2>
+        <p id="qzP">8 коротких вопросов — подберём 3 формата под ваш бюджет, время и характер.</p>
+        <button class="btn btn-sky" type="button" id="qzStart">Начать тест</button>
+        <div class="qz-saved" id="qzSaved" hidden></div>
+      </div>
+      <div class="qz-run" id="qzRun" hidden>
+        <div class="qz-top"><button type="button" class="qz-back" id="qzBack"></button><span id="qzStep"></span></div>
+        <div class="qz-bar"><i id="qzBar"></i></div>
+        <h3 id="qzQ"></h3>
+        <div class="qz-opts" id="qzOpts"></div>
+      </div>
+      <div class="qz-res" id="qzRes" hidden></div>
     </div>
   </div>
 </section>
@@ -1232,7 +1284,7 @@ body.partners .pricing{grid-template-columns:repeat(2,1fr);max-width:760px;margi
 <script>
 (function(){
 var I={
-o_agree:{uz:'Ariza yuborib, siz <a href="https://mahmud0remo3272-oss.github.io/launchscore/offer.html" target="_blank" rel="noopener">ommaviy oferta shartlarini</a> qabul qilasiz.',en:'By sending a request you accept the <a href="https://mahmud0remo3272-oss.github.io/launchscore/offer.html" target="_blank" rel="noopener">public offer terms</a>.'},pc5w:{uz:'Joy tanlayapsizmi',en:'Choosing premises'},pc5:{uz:'Joy tanlash',en:'Location choice'},pc5a:{uz:'750 ming <small>soʻm</small>',en:'750k <small>UZS</small>'},pc5l1:{uz:'3 manzil — 3 hisobot',en:'3 addresses — 3 reports'},pc5l2:{uz:'Solishtirish va eng yaxshi manzil',en:'Comparison and the best address'},pc5l3:{uz:'Ijara boʻyicha qayerda savdolashish',en:'Where to negotiate the rent'},pc5l4:{uz:'Yana bir manzil — +200 ming',en:'Extra address — +200k'},pc5b:{uz:'Manzillarni solishtirish',en:'Compare addresses'},o_place:{uz:'«Joy tanlash» xizmati: 3 manzilni solishtirish. Manzillar: ',en:'«Location choice»: compare 3 addresses. Addresses: '},hdr_bot:{uz:'Bepul tekshirish',en:'Check for free'},op1:{uz:'Ish kuni davomida javob beramiz',en:'Reply within a working day'},op2:{uz:'Toʻlov faqat narx va muddat kelishilgandan keyin',en:'Pay only after we agree on price and timing'},op3:{uz:'Hisobot 5 ish kunidan koʻp kechiksa — pulni qaytaramiz',en:'Report late by more than 5 working days — money back'},ft_seller:{uz:'Ijrochi: oʻzini oʻzi band qilgan shaxs Burxanov M. R.',en:'Provider: self-employed Burxanov M. R.'},ft_offer:{uz:'Ommaviy oferta',en:'Public offer'},
+o_agree:{uz:'Ariza yuborib, siz <a href="https://mahmud0remo3272-oss.github.io/launchscore/offer.html" target="_blank" rel="noopener">ommaviy oferta shartlarini</a> qabul qilasiz.',en:'By sending a request you accept the <a href="https://mahmud0remo3272-oss.github.io/launchscore/offer.html" target="_blank" rel="noopener">public offer terms</a>.'},pc5w:{uz:'Joy tanlayapsizmi',en:'Choosing premises'},pc5:{uz:'Joy tanlash',en:'Location choice'},pc5a:{uz:'750 ming <small>soʻm</small>',en:'750k <small>UZS</small>'},pc5l1:{uz:'3 manzil — 3 hisobot',en:'3 addresses — 3 reports'},pc5l2:{uz:'Solishtirish va eng yaxshi manzil',en:'Comparison and the best address'},pc5l3:{uz:'Ijara boʻyicha qayerda savdolashish',en:'Where to negotiate the rent'},pc5l4:{uz:'Yana bir manzil — +200 ming',en:'Extra address — +200k'},pc5b:{uz:'Manzillarni solishtirish',en:'Compare addresses'},o_place:{uz:'«Joy tanlash» xizmati: 3 manzilni solishtirish. Manzillar: ',en:'«Location choice»: compare 3 addresses. Addresses: '},hdr_bot:{uz:'Bepul tekshirish',en:'Check for free'},op1:{uz:'Ish kuni davomida javob beramiz',en:'Reply within a working day'},op2:{uz:'Toʻlov faqat narx va muddat kelishilgandan keyin',en:'Pay only after we agree on price and timing'},op3:{uz:'Hisobot 5 ish kunidan koʻp kechiksa — pulni qaytaramiz',en:'Report late by more than 5 working days — money back'},nav_quiz:{uz:'Test',en:'Quiz'},ft_seller:{uz:'Ijrochi: oʻzini oʻzi band qilgan shaxs Burxanov M. R.',en:'Provider: self-employed Burxanov M. R.'},ft_offer:{uz:'Ommaviy oferta',en:'Public offer'},
 nav_how:{uz:'Qanday ishlaydi',en:'How it works'},nav_check:{uz:'Hisob-kitob',en:'Calculator'},nav_banks:{uz:'Banklarga',en:'For banks'},nav_inv:{uz:'Investorlarga',en:'For investors'},nav_price:{uz:'Narxlar',en:'Pricing'},
 cta_apply:{uz:'Ariza qoldirish',en:'Get in touch'},
 h_eyebrow:{uz:'Toshkent · Jizzax · butun Oʻzbekiston',en:'Tashkent · Jizzakh · all of Uzbekistan'},
@@ -1366,7 +1418,7 @@ function applyLang(l){
   $('oName').setAttribute('placeholder',D[l].name_ph);
   document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l));});
   try{localStorage.setItem('ls-lang',l);}catch(e){}
-  calc(); if(!$('orderOk').hidden) buildOrder();
+  calc(); quizRender(); if(!$('orderOk').hidden) buildOrder();
 }
 document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang'));});});
 
@@ -1456,7 +1508,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     h.style.setProperty('--a1',(.42+.2*dark).toFixed(3));h.style.setProperty('--a2',(.36+.22*dark).toFixed(3));h.style.setProperty('--a3',(.58+.14*dark).toFixed(3));}
   sky_();setInterval(sky_,60000);})();
 // two views on one page: entrepreneurs by default, partners for #partners and the partner sections
-var P_IDS=['partners','roles','banks','investors','market','compete','status'],C_IDS=['top','how','check','method','sample','trust','faq'];
+var P_IDS=['partners','roles','banks','investors','market','compete','status'],C_IDS=['top','how','quiz','check','method','sample','trust','faq'];
 function route(){var h=location.hash.slice(1).split('=')[0];var p=P_IDS.indexOf(h)>=0?true:(C_IDS.indexOf(h)>=0||h===''||h==='calc')?false:document.body.classList.contains('partners');
   if(document.body.classList.contains('partners')!==p){document.body.classList.toggle('partners',p);if(p)ev('partners');var el=h&&document.getElementById(h);if(el)setTimeout(function(){el.scrollIntoView()},0);else scrollTo(0,0);}}
 addEventListener('hashchange',route);route();
@@ -1539,6 +1591,85 @@ $('waitForm').addEventListener('submit',function(e){
   var a=document.createElement('a'); a.href='https://t.me/mikchuo?text='+encodeURIComponent(d.wl_msg+v); a.target='_blank'; a.rel='noopener'; a.textContent=d.open_tg;
   m.appendChild(document.createTextNode(d.wl_ok)); m.appendChild(a);
 });
+
+// ---------- quiz: «Какой бизнес вам подходит». 8 one-tap questions → top-3 of the calculator's business types ----------
+var QZ={
+ ru:{k:'Тест · 1 минута',t:'Какой бизнес вам подходит',p:'8 коротких вопросов — подберём 3 формата под ваш бюджет, время и характер.',start:'Начать тест',q:'Вопрос',of:'из',back:'← Назад',res:'Вам подходят',resP:'Подбор по вашим ответам. Это ориентир, а не гарантия — точный шанс по адресу покажет отчёт.',again:'Пройти заново',calc:'Посчитать шанс',bot:'Проверить «{b}» в Telegram',share:'Поделиться результатом',copied:'Ссылка скопирована',match:'совпадение',saved:'Ваш прошлый результат: {b} — {p}%.',show:'Показать',lic:'Нужна лицензия и фармацевт',skill:'Нужны навыки мастера',
+  qs:[['Сколько денег готовы вложить на старт?',[['💼','До 30 млн'],['💰','30–80 млн'],['🏦','80–200 млн'],['🚀','Больше 200 млн']]],
+      ['В каком городе планируете?',[['🏙','Ташкент'],['🕌','Самарканд'],['🌿','Наманган'],['🏔','Джизак']]],
+      ['Сколько времени готовы уделять бизнесу?',[['🕐','Часть дня','совмещаю с работой или учёбой'],['🕘','Полный день'],['🔥','Полный день и выходные']]],
+      ['Что вам ближе всего?',[['🤝','Общаться с людьми'],['🍳','Готовить и создавать'],['💻','Техника и цифры'],['📦','Торговля и закупки']]],
+      ['Есть ли опыт?',[['🌱','Нет, начинаю с нуля'],['🧑‍💼','Работал по найму в похожей сфере'],['⭐','Уже был свой бизнес']]],
+      ['Что для вас важнее?',[['⚡','Быстро вернуть вложения'],['🧱','Стабильный доход каждый месяц'],['📈','Рост и новые точки']]],
+      ['Как относитесь к риску?',[['🛡','Осторожно','лучше меньше, но надёжно'],['⚖️','Умеренно'],['🎯','Готов рисковать ради большего']]],
+      ['Сколько людей готовы нанять?',[['👤','Справлюсь сам'],['👥','1–3 помощника'],['🏢','5 и больше']]]]},
+ uz:{k:'Test · 1 daqiqa',t:'Sizga qaysi biznes mos',p:'8 ta qisqa savol — byudjetingiz, vaqtingiz va xarakteringizga mos 3 formatni tanlaymiz.',start:'Testni boshlash',q:'Savol',of:'/',back:'← Orqaga',res:'Sizga mos keladi',resP:'Javoblaringiz boʻyicha tanlov. Bu kafolat emas, moʻljal — manzil boʻyicha aniq ehtimolni hisobot koʻrsatadi.',again:'Qaytadan oʻtish',calc:'Ehtimolni hisoblash',bot:'«{b}»ni Telegram’da tekshirish',share:'Natijani ulashish',copied:'Havola nusxalandi',match:'moslik',saved:'Oldingi natijangiz: {b} — {p}%.',show:'Koʻrsatish',lic:'Litsenziya va farmatsevt kerak',skill:'Usta koʻnikmalari kerak',
+  qs:[['Boshlash uchun qancha pul tikmoqchisiz?',[['💼','30 mln gacha'],['💰','30–80 mln'],['🏦','80–200 mln'],['🚀','200 mln dan koʻp']]],
+      ['Qaysi shaharda?',[['🏙','Toshkent'],['🕌','Samarqand'],['🌿','Namangan'],['🏔','Jizzax']]],
+      ['Biznesga qancha vaqt ajratasiz?',[['🕐','Kunning bir qismi','ish yoki oʻqish bilan birga'],['🕘','Toʻliq kun'],['🔥','Toʻliq kun va dam olish kunlari']]],
+      ['Sizga nima yaqinroq?',[['🤝','Odamlar bilan muloqot'],['🍳','Pishirish va yaratish'],['💻','Texnika va raqamlar'],['📦','Savdo va xarid']]],
+      ['Tajribangiz bormi?',[['🌱','Yoʻq, noldan boshlayman'],['🧑‍💼','Shunga oʻxshash sohada yollanib ishlaganman'],['⭐','Oʻz biznesim boʻlgan']]],
+      ['Siz uchun nima muhimroq?',[['⚡','Pulni tez qaytarish'],['🧱','Har oy barqaror daromad'],['📈','Oʻsish va yangi nuqtalar']]],
+      ['Riskka munosabatingiz?',[['🛡','Ehtiyotkor','kamroq, lekin ishonchli'],['⚖️','Oʻrtacha'],['🎯','Koʻproq uchun riskka tayyorman']]],
+      ['Nechta odam yollashga tayyorsiz?',[['👤','Oʻzim uddalayman'],['👥','1–3 yordamchi'],['🏢','5 va undan koʻp']]]]},
+ en:{k:'Quiz · 1 minute',t:'Which business suits you',p:'8 quick questions — we’ll pick 3 formats for your budget, time and personality.',start:'Start the quiz',q:'Question',of:'of',back:'← Back',res:'Your best matches',resP:'Based on your answers. A guide, not a guarantee — a report shows the real odds for an address.',again:'Take it again',calc:'Calculate the odds',bot:'Check “{b}” on Telegram',share:'Share my result',copied:'Link copied',match:'match',saved:'Your last result: {b} — {p}%.',show:'Show',lic:'Needs a licence and a pharmacist',skill:'Needs a master’s skills',
+  qs:[['How much can you invest to start?',[['💼','Up to 30M UZS'],['💰','30–80M'],['🏦','80–200M'],['🚀','Over 200M']]],
+      ['Which city?',[['🏙','Tashkent'],['🕌','Samarkand'],['🌿','Namangan'],['🏔','Jizzakh']]],
+      ['How much time can you give it?',[['🕐','Part of the day','alongside a job or study'],['🕘','Full day'],['🔥','Full day and weekends']]],
+      ['What do you enjoy most?',[['🤝','Working with people'],['🍳','Cooking and making'],['💻','Tech and numbers'],['📦','Trading and buying']]],
+      ['Any experience?',[['🌱','No, starting from zero'],['🧑‍💼','Worked in a similar field'],['⭐','Had my own business']]],
+      ['What matters more?',[['⚡','Get the money back fast'],['🧱','Steady monthly income'],['📈','Growth and new locations']]],
+      ['How do you feel about risk?',[['🛡','Careful','less, but reliable'],['⚖️','Moderate'],['🎯','Ready to risk for more']]],
+      ['How many people will you hire?',[['👤','I’ll manage alone'],['👥','1–3 helpers'],['🏢','5 or more']]]]}
+};
+// profile per business: b = min budget (M UZS), t = time needed (1..3), i = interests, p = goal it fits, r = risk level (0..2), team (0..2), exp = needs prior skill, rent = typical rent for the bot estimate
+var QP={copy:{b:25,t:1,i:['tech'],p:'quick',r:0,team:0,rent:3},phones:{b:40,t:2,i:['tech','trade','people'],p:'growth',r:1,team:0,rent:5},carwash:{b:50,t:2,i:['tech'],p:'quick',r:1,team:1,rent:6},
+ beauty:{b:45,t:2,i:['people','create'],p:'growth',r:1,team:1,exp:'skill',rent:5},coffee:{b:60,t:3,i:['people','create'],p:'growth',r:2,team:1,rent:6},fastfood:{b:60,t:3,i:['create'],p:'quick',r:2,team:2,rent:7},
+ bakery:{b:80,t:3,i:['create'],p:'stable',r:1,team:2,rent:6},grocery:{b:70,t:3,i:['trade'],p:'stable',r:0,team:1,rent:6},clothes:{b:90,t:2,i:['trade','people'],p:'growth',r:2,team:1,rent:10},pharmacy:{b:120,t:3,i:['trade','people'],p:'stable',r:0,team:2,exp:'lic',rent:8}};
+var QR={copy:['Мало вложений, можно вести одному и рядом с вузами и офисами всегда есть спрос.','Kam sarmoya, bir oʻzingiz yuritasiz, oliygoh va ofislar yonida talab doim bor.','Low investment, you can run it alone, and there is steady demand near universities and offices.'],
+ phones:['Быстрый оборот товара и маржа на аксессуарах; подходит тем, кто любит технику.','Tovar tez aylanadi, aksessuarlarda marja yuqori; texnikani yaxshi koʻrganlar uchun.','Fast stock turnover and good margins on accessories; great if you like tech.'],
+ carwash:['Понятная работа, быстрая окупаемость и спрос круглый год.','Tushunarli ish, tez oʻzini oqlaydi va yil boʻyi talab bor.','Simple operations, quick payback and demand all year.'],
+ beauty:['Высокий средний чек и постоянные клиенты, если есть хорошие мастера.','Oʻrtacha chek yuqori va doimiy mijozlar — yaxshi ustalar boʻlsa.','High average bill and loyal clients if you have good masters.'],
+ coffee:['Растущий спрос и сильный бренд со временем; важно место с потоком людей.','Talab oʻsmoqda, vaqt oʻtib kuchli brend boʻladi; odam oqimi bor joy muhim.','Growing demand and a brand that builds over time; location with foot traffic is key.'],
+ fastfood:['Много покупателей каждый день и быстрая окупаемость при хорошем месте.','Har kuni koʻp xaridor va yaxshi joyda tez oʻzini oqlaydi.','Lots of customers every day and quick payback in a good spot.'],
+ bakery:['Покупают каждый день — стабильная выручка, особенно в жилом районе.','Har kuni xarid qilishadi — barqaror tushum, ayniqsa turar-joy hududida.','People buy daily — steady revenue, especially in residential areas.'],
+ grocery:['Товар первой необходимости: стабильный спрос и низкий риск.','Birinchi zarur tovarlar: barqaror talab va past risk.','Everyday essentials: steady demand and low risk.'],
+ clothes:['Высокая наценка и возможность расти в сеть, но нужен вкус и оборот.','Ustama yuqori va tarmoqqa oʻsish mumkin, lekin did va aylanma kerak.','High markup and room to grow into a chain, but you need taste and turnover.'],
+ pharmacy:['Очень стабильный спрос и доверие покупателей.','Juda barqaror talab va xaridorlar ishonchi.','Very stable demand and customer trust.']};
+var qzA=[],qzI=0,qzLast=null;try{qzLast=JSON.parse(localStorage.getItem('ls-quiz')||'null')}catch(e){}
+function qzL(){return QZ[lang]||QZ.ru}
+function qzName(k){var o=document.querySelector('#bizType option[value='+k+']');return o?o.textContent:k}
+function qzScore(a){var budget=[25,55,140,300][a[0]],avail=a[2]+1,interest=['people','create','tech','trade'][a[3]],goal=['quick','stable','growth'][a[5]];
+  return Object.keys(QP).map(function(k){var p=QP[k],s=50;
+    s+=budget<p.b?-Math.min(40,(p.b-budget)/p.b*60):10; s+=avail>=p.t?8:-12; s+=p.i.indexOf(interest)>=0?20:-6; s+=p.p===goal?10:0;
+    s+=a[6]>=p.r?6:-8; s+=a[7]>=p.team?6:-6; if(p.exp&&a[4]===0)s-=10; if(a[4]===2)s+=3;
+    return {k:k,pct:Math.round(Math.max(35,Math.min(97,s)))};}).sort(function(x,y){return y.pct-x.pct}).slice(0,3);}
+function qzShow(id){['qzIntro','qzRun','qzRes'].forEach(function(x){$(x).hidden=x!==id});}
+function qzRenderQ(){var L=qzL(),q=L.qs[qzI];$('qzStep').textContent=L.q+' '+(qzI+1)+' '+L.of+' '+L.qs.length;$('qzBack').textContent=L.back;$('qzBack').disabled=qzI===0;
+  $('qzBar').style.width=(qzI/L.qs.length*100)+'%';$('qzQ').textContent=q[0];var box=$('qzOpts');box.textContent='';
+  q[1].forEach(function(o,i){var b=document.createElement('button');b.type='button';b.className='qz-opt'+(qzA[qzI]===i?' on':'');var em=document.createElement('em');em.textContent=o[0];var t=document.createElement('span');t.textContent=o[1];if(o[2]){var sm=document.createElement('small');sm.textContent=o[2];t.appendChild(sm);}b.appendChild(em);b.appendChild(t);
+    b.addEventListener('click',function(){qzA[qzI]=i;b.classList.add('on');setTimeout(function(){if(qzI<L.qs.length-1){qzI++;qzShow('qzRun');$('qzRun').style.animation='none';$('qzRun').offsetWidth;$('qzRun').style.animation='';qzRenderQ();}else qzFinish();},180);});box.appendChild(b);});
+  $('qzRun').querySelector('.qz-opt')&&qzI>0&&$('qzRun').querySelector('.qz-opt').focus({preventScroll:true});}
+function qzFinish(){var top=qzScore(qzA);qzLast={a:qzA.slice(),top:top};try{localStorage.setItem('ls-quiz',JSON.stringify(qzLast))}catch(e){}ev('quiz_done');qzRenderRes();}
+function qzRenderRes(){if(!qzLast)return;var L=qzL(),top=qzLast.top,a=qzLast.a,city=['tashkent','samarkand','namangan','jizzakh'][a[1]],budget=[25,55,140,300][a[0]],box=$('qzRes');box.textContent='';
+  var h=document.createElement('h3');h.textContent=L.res;var p=document.createElement('p');p.textContent=L.resP;var cards=document.createElement('div');cards.className='qz-cards';box.appendChild(h);box.appendChild(p);box.appendChild(cards);
+  top.forEach(function(r,i){var c=document.createElement('div');c.className='qz-card'+(i===0?' top':'');var rk=document.createElement('span');rk.className='qz-rank';rk.textContent=i+1;var mid=document.createElement('div');var b=document.createElement('b');b.textContent=qzName(r.k);var d=document.createElement('p');d.textContent=QR[r.k][{ru:0,uz:1,en:2}[lang]];mid.appendChild(b);mid.appendChild(d);
+    var ex=QP[r.k].exp;if(ex){var n=document.createElement('p');n.className='qz-note';n.textContent='⚠ '+(ex==='lic'?L.lic:L.skill);mid.appendChild(n);}
+    var pc=document.createElement('div');pc.className='qz-pct';var st=document.createElement('strong');st.textContent=r.pct+'%';var sp=document.createElement('span');sp.textContent=L.match;pc.appendChild(st);pc.appendChild(sp);
+    var m=document.createElement('div');m.className='qz-meter';var mi=document.createElement('i');m.appendChild(mi);c.appendChild(rk);c.appendChild(mid);c.appendChild(pc);c.appendChild(m);cards.appendChild(c);setTimeout(function(){mi.style.width=r.pct+'%'},60+i*120);});
+  var best=top[0].k,acts=document.createElement('div');acts.className='qz-acts';
+  var bot=document.createElement('a');bot.className='btn btn-sky';bot.target='_blank';bot.rel='noopener';bot.textContent=L.bot.replace('{b}',qzName(best));bot.href='https://t.me/LaunchScore_bot?start=c_'+[best,city,3,'mid',budget,QP[best].rent*10].join('_');
+  var cb=document.createElement('button');cb.type='button';cb.className='btn btn-line';cb.textContent=L.calc;cb.addEventListener('click',function(){$('bizType').value=best;$('city').value=city;$('budget').value=budget;$('rent').value=QP[best].rent;calc();var el=$('check');el&&el.scrollIntoView({behavior:'smooth'});});
+  acts.appendChild(bot);acts.appendChild(cb);box.appendChild(acts);
+  var links=document.createElement('div');links.className='qz-links';var ag=document.createElement('button');ag.type='button';ag.textContent=L.again;ag.addEventListener('click',qzBegin);
+  var sh=document.createElement('button');sh.type='button';sh.textContent=L.share;sh.addEventListener('click',function(){var txt=L.res+': '+top.map(function(r){return qzName(r.k)+' '+r.pct+'%'}).join(', '),u=location.href.split('#')[0].split('?')[0]+'#quiz';
+    if(navigator.share)navigator.share({title:'LaunchScore',text:txt,url:u}).catch(function(){});else{try{navigator.clipboard.writeText(txt+' — '+u).then(function(){toastLS(L.copied)})}catch(e){toastLS(u)}}});
+  links.appendChild(ag);links.appendChild(sh);box.appendChild(links);qzShow('qzRes');}
+function qzBegin(){qzA=[];qzI=0;ev('quiz');qzShow('qzRun');qzRenderQ();}
+function quizRender(){var L=qzL();$('qzK').textContent=L.k;$('qzT').textContent=L.t;$('qzP').textContent=L.p;$('qzStart').textContent=L.start;
+  var sv=$('qzSaved');if(qzLast&&qzLast.top){sv.hidden=false;sv.textContent='';sv.appendChild(document.createTextNode(L.saved.replace('{b}',qzName(qzLast.top[0].k)).replace('{p}',qzLast.top[0].pct)+' '));var sb=document.createElement('button');sb.type='button';sb.textContent=L.show;sb.addEventListener('click',qzRenderRes);sv.appendChild(sb);}else sv.hidden=true;
+  if(!$('qzRun').hidden)qzRenderQ();if(!$('qzRes').hidden)qzRenderRes();}
+$('qzStart').addEventListener('click',qzBegin);$('qzBack').addEventListener('click',function(){if(qzI>0){qzI--;qzRenderQ();}});
 
 var start='ru'; try{var sl=localStorage.getItem('ls-lang'); if(sl&&D[sl]) start=sl;}catch(e){}
 applyLang(start);
