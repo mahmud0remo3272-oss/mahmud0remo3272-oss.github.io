@@ -660,19 +660,29 @@ table.cmp .us{background:rgba(125,140,255,.12)}
   .mcta .btn{width:100%;justify-content:center}
   footer{padding-bottom:84px}
 }
-@media print{.mcta{display:none!important}}.agree{font-size:12.5px;color:var(--muted);margin:0}.agree a{color:inherit;text-decoration:underline;text-underline-offset:2px}.order-ok.sent pre,.order-ok.sent #oCopy{display:none}</style>
+@media print{.mcta{display:none!important}}.agree{font-size:12.5px;color:var(--muted);margin:0}.agree a{color:inherit;text-decoration:underline;text-underline-offset:2px}.order-ok.sent pre,.order-ok.sent #oCopy{display:none}
+/* two views on one page: entrepreneurs (default) and partners (#partners) */
+body:not(.partners) .p-only{display:none!important}body.partners .c-only{display:none!important}
+.pt-acts,.trust .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.trust{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;max-width:880px;margin:0 auto}
+.trust .av{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#8b97ff,#2f3cb8);color:#fff;display:grid;place-items:center;font-weight:800;font-size:30px}
+.trust h3{margin:0 0 6px}.trust p{margin:0;color:var(--muted)}.trust .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.trust .badges span{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--line)}
+@media(max-width:640px){.trust{grid-template-columns:1fr;text-align:center}.trust .av{margin:0 auto}.trust .acts,.trust .badges{justify-content:center}}</style>
 
 <header class="hdr">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="LaunchScore"><span class="logo-mark"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238b97ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232f3cb8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M116%20340a140%20140%200%200%201%20280%200%22%20fill%3D%22none%22%20stroke%3D%22rgba(255%2C255%2C255%2C.35)%22%20stroke-width%3D%2238%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M116%20340a140%20140%200%200%201%20238-100%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2238%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M256%20340l86-118%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22340%22%20r%3D%2230%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M370%20124l12%2030%2030%2012-30%2012-12%2030-12-30-30-12%2030-12z%22%20fill%3D%22%23d9ddff%22%2F%3E%3C%2Fsvg%3E" alt="" style="width:100%;height:100%;display:block"></span><span>Launch<b>Score</b></span></a>
     <nav class="nav" id="nav" aria-label="Menu">
-      <a href="#check" data-i18n="nav_check">Расчёт</a>
-      <a href="#method" data-i18n="nav_method">Методика</a>
-      <a href="#banks" data-i18n="nav_banks">Банкам</a>
-      <a href="#investors" data-i18n="nav_inv">Инвесторам</a>
-      <a href="#market" data-i18n="nav_market">Рынок</a>
+      <a class="p-only" href="#top" data-i18n="nav_back">← Предпринимателям</a>
+      <a class="c-only" href="#check" data-i18n="nav_check">Расчёт</a>
+      <a class="c-only" href="#sample" data-i18n="nav_sample">Пример отчёта</a>
+      <a class="c-only" href="#method" data-i18n="nav_method">Методика</a>
+      <a class="p-only" href="#banks" data-i18n="nav_banks">Банкам</a>
+      <a class="p-only" href="#investors" data-i18n="nav_inv">Инвесторам</a>
+      <a class="p-only" href="#market" data-i18n="nav_market">Рынок</a>
       <a href="#pricing" data-i18n="nav_price">Цены</a>
-      <a href="#faq">FAQ</a>
+      <a class="c-only" href="#faq">FAQ</a>
+      <a class="c-only" href="#partners" data-i18n="nav_partners">Партнёрам</a>
     </nav>
     <div class="hdr-actions">
       <div class="lang" role="group" aria-label="Язык / Til / Language">
@@ -692,7 +702,7 @@ table.cmp .us{background:rgba(125,140,255,.12)}
 </header>
 
 <main id="top">
-<section class="hero">
+<section class="hero c-only">
   <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
   <div class="wrap">
     <div>
@@ -700,8 +710,8 @@ table.cmp .us{background:rgba(125,140,255,.12)}
       <h1 data-i18n="h_title">Проверьте бизнес до открытия и <em>получите деньги на запуск</em></h1>
       <p class="lead" data-i18n="h_lead">Оцениваем шанс выжить по адресу, конкурентам и расходам. Проекты с хорошим отчётом передаём банкам и инвесторам.</p>
       <div class="hero-cta">
-        <a class="btn btn-sky" href="#order" data-i18n="h_cta1">Проверить идею бесплатно</a>
-        <a class="btn btn-ghost" href="#banks" data-i18n="h_cta2">Я банк или инвестор</a>
+        <a class="btn btn-sky" href="https://t.me/LaunchScore_bot?start=hero" target="_blank" rel="noopener" data-i18n="h_cta1">Проверить в Telegram — бесплатно</a>
+        <a class="btn btn-ghost" href="#check" data-i18n="h_cta2">Посчитать на сайте</a>
       </div>
       <div class="hero-facts">
         <div><strong class="num" data-i18n="f1n">1 из 6</strong><span data-i18n="f1">новых бизнесов закрывается за год</span></div>
@@ -754,7 +764,14 @@ table.cmp .us{background:rgba(125,140,255,.12)}
   </div>
 </section>
 
-<section class="band" id="roles">
+<section class="band p-only" id="partners">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" data-i18n="nav_partners">Партнёрам</span><h2 data-i18n="pt_t">LaunchScore для банков, МФО и инвесторов</h2><p data-i18n="pt_p">Проекты малого бизнеса, проверенные до открытия, с оценкой риска 0–100 по местным данным. Для банка — бесплатный пилот на 10 заявок.</p>
+      <div class="pt-acts"><a class="btn btn-brand" href="#banks" data-i18n="bk_k">Банкам и МФО</a><a class="btn btn-line" href="#investors" data-i18n="nav_inv">Инвесторам</a><a class="btn btn-line" href="#order" data-role="bank" data-i18n="pt_b3">Обсудить партнёрство</a></div></div>
+  </div>
+</section>
+
+<section class="band p-only" id="roles">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker" data-i18n="ro_k">Для кого</span><h2 data-i18n="ro_t">Один отчёт — три стороны сделки</h2></div>
     <div class="roles">
@@ -765,7 +782,7 @@ table.cmp .us{background:rgba(125,140,255,.12)}
   </div>
 </section>
 
-<section class="band band-alt" id="how">
+<section class="band band-alt c-only" id="how">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker" data-i18n="nav_how">Как работает</span><h2 data-i18n="how_t">От идеи до денег на запуск</h2></div>
     <div class="steps four">
@@ -777,7 +794,7 @@ table.cmp .us{background:rgba(125,140,255,.12)}
   </div>
 </section>
 
-<section class="band" id="check">
+<section class="band c-only" id="check">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker" data-i18n="c_k">Быстрый расчёт</span><h2 data-i18n="c_t">Прикиньте шанс за минуту</h2><p data-i18n="c_p">Упрощённая модель. Точный ответ даст отчёт.</p></div>
     <div class="tool">
@@ -789,12 +806,12 @@ table.cmp .us{background:rgba(125,140,255,.12)}
             <option value="pharmacy" data-i18n="b_pharmacy">Аптека</option>
             <option value="copy" data-i18n="b_copy">Копицентр</option>
             <option value="beauty" data-i18n="b_beauty">Салон красоты</option>
-            <option value="clothes" data-i18n="b_clothes">Магазин одежды</option>
+            <option value="clothes" data-i18n="b_clothes">Магазин одежды</option><option value="fastfood" data-i18n="b_fastfood">Фастфуд</option><option value="grocery" data-i18n="b_grocery">Продукты</option><option value="carwash" data-i18n="b_carwash">Автомойка</option><option value="phones" data-i18n="b_phones">Телефоны и аксессуары</option>
           </select></div>
         <div class="field"><label for="city" data-i18n="l_city">Город</label>
           <select id="city">
-            <option value="tashkent" data-i18n="c_tashkent">Ташкент</option>
-            <option value="jizzakh" selected data-i18n="c_jizzakh">Джизак</option>
+            <option value="tashkent" selected data-i18n="c_tashkent">Ташкент</option>
+            <option value="jizzakh" data-i18n="c_jizzakh">Джизак</option>
             <option value="samarkand" data-i18n="c_samarkand">Самарканд</option>
             <option value="namangan" data-i18n="c_namangan">Наманган</option>
           </select></div>
@@ -813,7 +830,7 @@ table.cmp .us{background:rgba(125,140,255,.12)}
       </form>
       <div class="panel" aria-live="polite">
         <div class="result-head">
-          <div><h3 id="resTitle">Пекарня · Джизак</h3><p data-i18n="res_sub">Предварительный расчёт</p></div>
+          <div><h3 id="resTitle">Пекарня · Ташкент</h3><p data-i18n="res_sub">Предварительный расчёт</p></div>
           <span class="verdict v-bad" id="verdict">Риск высокий</span>
         </div>
         <div class="score-wrap">
@@ -836,7 +853,7 @@ table.cmp .us{background:rgba(125,140,255,.12)}
           <div class="loan-g"><div><span id="lnL1"></span><b id="lnAmt"></b></div><div><span id="lnL2"></span><b id="lnPay"></b></div><div><span id="lnL3"></span><b id="lnCov"></b></div></div>
           <p class="disclaimer" id="lnN" style="margin:8px 0 0"></p>
         </div>
-        <div class="no-print acts-c"><a class="btn btn-brand" href="#order" id="toOrder" data-i18n="c_order">Заказать точный отчёт</a>
+        <div class="no-print acts-c"><a class="btn btn-sky" href="https://t.me/LaunchScore_bot?start=site" target="_blank" rel="noopener" id="toBot" data-i18n="c_bot">Продолжить в Telegram</a><a class="btn btn-brand" href="#order" id="toOrder" data-i18n="c_order">Заказать точный отчёт</a>
           <button type="button" class="btn btn-ghost" id="scSave"></button><button type="button" class="btn btn-ghost" id="scShare"></button><button type="button" class="btn btn-ghost" id="scPrint"></button></div>
         <div class="scen no-print" id="scen" hidden><div class="scen-h"><b id="scT"></b><button type="button" id="scClr"></button></div><div class="scen-t"><table id="scTab"></table></div></div>
         <p class="disclaimer" data-i18n="c_disc">Ориентир на средних чеках и наценках, не анализ рынка и не финансовая рекомендация.</p>
@@ -845,7 +862,7 @@ table.cmp .us{background:rgba(125,140,255,.12)}
   </div>
 </section>
 
-<section class="band band-alt" id="method">
+<section class="band band-alt c-only" id="method">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker" data-i18n="mt_k">Методика</span><h2 data-i18n="mt_t">Как считается балл 0–100</h2><p data-i18n="mt_p">Пять факторов с разным весом. Каждый оценивается по местным данным и проверке на месте.</p></div>
     <div class="method">
@@ -872,7 +889,7 @@ table.cmp .us{background:rgba(125,140,255,.12)}
   </div>
 </section>
 
-<section class="band" id="sample">
+<section class="band c-only" id="sample">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker" data-i18n="sm_k">Образец отчёта</span><h2 data-i18n="sm_t">Так выглядит отчёт, который получает клиент</h2></div>
     <article class="doc rv" aria-label="Sample report">
@@ -938,7 +955,23 @@ table.cmp .us{background:rgba(125,140,255,.12)}
   </div>
 </section>
 
-<section class="band band-alt" id="banks">
+<section class="band band-alt c-only" id="trust">
+  <div class="wrap">
+    <div class="trust rv">
+      <div class="av" aria-hidden="true">МБ</div>
+      <div>
+        <span class="kicker" data-i18n="tr_k">Кто готовит отчёты</span>
+        <h3 data-i18n="tr_t">Махмуд Бурханов, основатель LaunchScore</h3>
+        <p data-i18n="tr_p">Каждый отчёт я считаю сам по открытой методике v1.0: смотрю конкурентов на картах, аренду в объявлениях и статистику района. Источники и допущения указаны в отчёте. Работаю официально как самозанятый, оплата — по публичной оферте.</p>
+        <div class="badges"><span data-i18n="tr_b1">✓ Самозанятый, свидетельство № 0015075185</span><span data-i18n="tr_b2">✓ Публичная оферта</span><span data-i18n="tr_b3">✓ Возврат, если не успеем в срок</span></div>
+        <div class="acts"><a class="btn btn-brand" href="LaunchScore-primer-otcheta-RU.pdf" target="_blank" rel="noopener" data-ev="pdf" data-i18n="tr_pdf_ru">Пример отчёта PDF (RU)</a><a class="btn btn-line" href="LaunchScore-primer-otcheta-UZ.pdf" target="_blank" rel="noopener" data-ev="pdf" data-i18n="tr_pdf_uz">Hisobot namunasi PDF (UZ)</a></div>
+        <p style="font-size:13px;margin-top:8px" data-i18n="tr_note">В примере — вымышленная кофейня в Ташкенте; так выглядит настоящий отчёт.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt p-only" id="banks">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker" data-i18n="bk_k">Банкам и МФО</span><h2 data-i18n="bk_t">Проверенные заёмщики малого бизнеса</h2><p data-i18n="bk_p">Вы получаете не просто заявку, а готовый пакет с оценкой риска проекта.</p></div>
     <div class="bank">
@@ -965,16 +998,10 @@ table.cmp .us{background:rgba(125,140,255,.12)}
   </div>
 </section>
 
-<section class="band" id="investors">
+<section class="band p-only" id="investors">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker" data-i18n="nav_inv">Инвесторам</span><h2 data-i18n="iv_t">Витрина проверенных проектов</h2><p data-i18n="iv_p">Только бизнесы с высоким шансом выжить. Прогноз и риски видны до вложения.</p></div>
-    <div class="filters rv"><span class="on" data-i18n="fl1">Шанс ≥ 65</span><span data-i18n="fl2">До 100 млн сум</span><span data-i18n="c_jizzakh">Джизак</span><span data-i18n="c_samarkand">Самарканд</span><span data-i18n="fl5">Халяль</span></div>
-    <div class="projects">
-      <div class="proj rv"><div class="proj-top"><div><small data-i18n="p1k">Джизак · копицентр</small><h3 data-i18n="p1">Копицентр у университета</h3></div><span class="seal" data-i18n="chip_ok">✓ Проверено</span></div><div><div class="meter"><i style="width:78%"></i></div></div><dl><div><dt data-i18n="pk2">Шанс выжить</dt><dd>78</dd></div><div><dt data-i18n="r_pay">Окупаемость</dt><dd data-i18n="m15">≈ 15 мес</dd></div></dl><div class="need"><span data-i18n="need">Нужно</span><b data-i18n="pk1v">80 млн сум</b></div></div>
-      <div class="proj rv"><div class="proj-top"><div><small data-i18n="p2k">Самарканд · кофейня</small><h3 data-i18n="p2">Кофейня рядом с офисами</h3></div><span class="seal" data-i18n="chip_ok">✓ Проверено</span></div><div><div class="meter"><i style="width:71%"></i></div></div><dl><div><dt data-i18n="pk2">Шанс выжить</dt><dd>71</dd></div><div><dt data-i18n="r_pay">Окупаемость</dt><dd data-i18n="m18">≈ 18 мес</dd></div></dl><div class="need"><span data-i18n="need">Нужно</span><b data-i18n="v120">120 млн сум</b></div></div>
-      <div class="proj rv"><div class="proj-top"><div><small data-i18n="p3k">Наманган · аптека</small><h3 data-i18n="p3">Аптека в новом микрорайоне</h3></div><span class="seal" data-i18n="chip_ok">✓ Проверено</span></div><div><div class="meter"><i class="mid" style="width:66%"></i></div></div><dl><div><dt data-i18n="pk2">Шанс выжить</dt><dd>66</dd></div><div><dt data-i18n="r_pay">Окупаемость</dt><dd data-i18n="m22">≈ 22 мес</dd></div></dl><div class="need"><span data-i18n="need">Нужно</span><b data-i18n="v150">150 млн сум</b></div></div>
-    </div>
-    <p class="ex-note" data-i18n="iv_ex">Карточки — примеры того, как будет выглядеть витрина. Реальные проекты появятся после запуска.</p>
+    <p class="ex-note" data-i18n="iv_soon">Витрина откроется после первых проверенных проектов. Сейчас мы собираем список инвесторов.</p>
     <div class="models">
       <div class="model rv"><small data-i18n="md1k">Модель 1</small><h3 data-i18n="md1">Заём</h3><p data-i18n="md1p">Фиксированный возврат по графику.</p></div>
       <div class="model halal-m rv"><small data-i18n="md2k">Модель 2 · халяль</small><h3 data-i18n="md2">Доля в прибыли</h3><p data-i18n="md2p">Партнёрство по закону об исламском банкинге (с июня 2026): доход из прибыли, без процентов.</p></div>
@@ -999,7 +1026,7 @@ table.cmp .us{background:rgba(125,140,255,.12)}
   </div>
 </section>
 
-<section class="band band-alt" id="market">
+<section class="band band-alt p-only" id="market">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker" data-i18n="mk_k">Рынок</span><h2 data-i18n="mk_t">Почему сейчас</h2></div>
     <div class="mk-grid">
@@ -1015,7 +1042,7 @@ table.cmp .us{background:rgba(125,140,255,.12)}
   </div>
 </section>
 
-<section class="band" id="compete">
+<section class="band p-only" id="compete">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker" data-i18n="cp_k">Конкуренты</span><h2 data-i18n="cp_t">Чем мы отличаемся</h2></div>
     <p class="swipe" id="swipeHint"></p><div class="table-wrap rv">
@@ -1034,7 +1061,7 @@ table.cmp .us{background:rgba(125,140,255,.12)}
   </div>
 </section>
 
-<section class="band band-alt" id="status">
+<section class="band band-alt p-only" id="status">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker" data-i18n="st_k">Статус проекта</span><h2 data-i18n="st_t">Что сделано и что дальше</h2></div>
     <div class="road2">
@@ -1059,15 +1086,15 @@ table.cmp .us{background:rgba(125,140,255,.12)}
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker" data-i18n="nav_price">Цены</span><h2 data-i18n="pc_t">Начните бесплатно</h2></div>
     <div class="pricing">
-      <div class="price rv"><span class="who" data-i18n="pc1w">Старт</span><h3 data-i18n="pc1">Базовый</h3><div class="amt num" data-i18n="pc1a">0 <small>сум</small></div><ul><li data-i18n="pc1l1">Конкуренты рядом</li><li data-i18n="pk2">Шанс выжить</li></ul><div class="cta-row"><a class="btn btn-line" href="#order" data-role="biz" data-i18n="pc1b">Проверить</a></div></div>
-      <div class="price feat rv"><span class="badge" data-i18n="pc_pop">Чаще выбирают</span><span class="who" data-i18n="pc2w">Предпринимателям</span><h3 data-i18n="pc2">Подробный</h3><div class="amt num" data-i18n="pc2a">300 тыс. <small>сум</small></div><ul><li data-i18n="pc2l1">Окупаемость и прогноз</li><li data-i18n="pc2l2">Проверка улицы</li><li data-i18n="pc2l3">Бизнес-план для банка</li><li data-i18n="pc2l4">Передача банку и инвесторам</li></ul><div class="cta-row"><a class="btn btn-brand" href="#order" data-role="biz" data-i18n="pc2b">Заказать</a></div></div>
-      <div class="price rv"><span class="who" data-i18n="bk_k">Банкам и МФО</span><h3 data-i18n="pc3">Проверка заявок</h3><div class="amt" data-i18n="pc3a">Подписка</div><ul><li data-i18n="pc3l1">Отчёт по каждой заявке</li><li data-i18n="pc3l2">Мониторинг выручки</li><li data-i18n="pc3l3">Пилот 10 заявок бесплатно</li></ul><div class="cta-row"><a class="btn btn-line" href="#order" data-role="bank" data-i18n="pc3b">Подключить</a></div></div>
-      <div class="price rv"><span class="who" data-i18n="nav_inv">Инвесторам</span><h3 data-i18n="pc4">Витрина</h3><div class="amt" data-i18n="pc4a">По запросу</div><ul><li data-i18n="pc4l1">Проверенные проекты</li><li data-i18n="pc4l2">Ежемесячные отчёты</li><li data-i18n="pc4l3">Халяль-партнёрство</li></ul><div class="cta-row"><a class="btn btn-line" href="#order" data-role="inv" data-i18n="cta_apply">Оставить заявку</a></div></div>
+      <div class="price rv c-only"><span class="who" data-i18n="pc1w">Старт</span><h3 data-i18n="pc1">Базовый</h3><div class="amt num" data-i18n="pc1a">0 <small>сум</small></div><ul><li data-i18n="pc1l1">Конкуренты рядом</li><li data-i18n="pk2">Шанс выжить</li></ul><div class="cta-row"><a class="btn btn-line" href="#order" data-role="biz" data-i18n="pc1b">Проверить</a></div></div>
+      <div class="price feat rv c-only"><span class="badge" data-i18n="pc_pop">Чаще выбирают</span><span class="who" data-i18n="pc2w">Предпринимателям</span><h3 data-i18n="pc2">Подробный</h3><div class="amt num" data-i18n="pc2a">300 тыс. <small>сум</small></div><ul><li data-i18n="pc2l1">Окупаемость и прогноз</li><li data-i18n="pc2l2">Проверка улицы</li><li data-i18n="pc2l3">Бизнес-план для банка</li><li data-i18n="pc2l4">Передача банку и инвесторам</li></ul><div class="cta-row"><a class="btn btn-brand" href="#order" data-role="biz" data-i18n="pc2b">Заказать</a></div></div>
+      <div class="price rv p-only"><span class="who" data-i18n="bk_k">Банкам и МФО</span><h3 data-i18n="pc3">Проверка заявок</h3><div class="amt" data-i18n="pc3a">Подписка</div><ul><li data-i18n="pc3l1">Отчёт по каждой заявке</li><li data-i18n="pc3l2">Мониторинг выручки</li><li data-i18n="pc3l3">Пилот 10 заявок бесплатно</li></ul><div class="cta-row"><a class="btn btn-line" href="#order" data-role="bank" data-i18n="pc3b">Подключить</a></div></div>
+      <div class="price rv p-only"><span class="who" data-i18n="nav_inv">Инвесторам</span><h3 data-i18n="pc4">Витрина</h3><div class="amt" data-i18n="pc4a">По запросу</div><ul><li data-i18n="pc4l1">Проверенные проекты</li><li data-i18n="pc4l2">Ежемесячные отчёты</li><li data-i18n="pc4l3">Халяль-партнёрство</li></ul><div class="cta-row"><a class="btn btn-line" href="#order" data-role="inv" data-i18n="cta_apply">Оставить заявку</a></div></div>
     </div>
   </div>
 </section>
 
-<section class="band band-alt" id="faq">
+<section class="band band-alt c-only" id="faq">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker">FAQ</span><h2 data-i18n="fq_t">Частые вопросы</h2></div>
     <div class="faq">
@@ -1088,7 +1115,7 @@ table.cmp .us{background:rgba(125,140,255,.12)}
       <p data-i18n="o_p">Ответим в Telegram в течение рабочего дня.</p>
       <div class="contacts">
         <div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg></span><span>Telegram: <a href="https://t.me/LaunchScore_bot?start=site" target="_blank" rel="noopener"><b>@LaunchScore_bot</b></a> · @mikchuo</span></div>
-        <div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/></svg></span><span data-i18n="o_loc">Джизак, Узбекистан</span></div>
+        <div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/></svg></span><span data-i18n="o_loc">Онлайн по всему Узбекистану · Ташкент, Джизак</span></div>
       </div>
     </div>
     <div>
@@ -1105,10 +1132,10 @@ table.cmp .us{background:rgba(125,140,255,.12)}
         </div>
         <div id="bizFields">
           <div class="two">
-            <div class="row"><label for="oBiz" data-i18n="o_biz">Бизнес</label><select id="oBiz"><option value="bakery" data-i18n="b_bakery">Пекарня</option><option value="coffee" data-i18n="b_coffee">Кофейня</option><option value="pharmacy" data-i18n="b_pharmacy">Аптека</option><option value="copy" data-i18n="b_copy">Копицентр</option><option value="beauty" data-i18n="b_beauty">Салон красоты</option><option value="clothes" data-i18n="b_clothes">Магазин одежды</option><option value="other" data-i18n="b_other">Другое</option></select></div>
+            <div class="row"><label for="oBiz" data-i18n="o_biz">Бизнес</label><select id="oBiz"><option value="bakery" data-i18n="b_bakery">Пекарня</option><option value="coffee" data-i18n="b_coffee">Кофейня</option><option value="pharmacy" data-i18n="b_pharmacy">Аптека</option><option value="copy" data-i18n="b_copy">Копицентр</option><option value="beauty" data-i18n="b_beauty">Салон красоты</option><option value="clothes" data-i18n="b_clothes">Магазин одежды</option><option value="fastfood" data-i18n="b_fastfood">Фастфуд</option><option value="grocery" data-i18n="b_grocery">Продукты</option><option value="carwash" data-i18n="b_carwash">Автомойка</option><option value="phones" data-i18n="b_phones">Телефоны и аксессуары</option><option value="other" data-i18n="b_other">Другое</option></select></div>
             <div class="row"><label for="oBudget" data-i18n="l_budget">Бюджет, млн сум</label><input id="oBudget" type="number" min="0" step="5" placeholder="80"></div>
           </div>
-          <div class="row" style="margin-top:14px"><label for="oAddr" data-i18n="o_addr">Город и адрес</label><input id="oAddr" type="text" placeholder="Джизак, ул. Шараф Рашидова, 12" data-i18n-ph="o_addr_ph"></div>
+          <div class="row" style="margin-top:14px"><label for="oAddr" data-i18n="o_addr">Город и адрес</label><input id="oAddr" type="text" placeholder="Ташкент, Чиланзар, ул. Бунёдкор, 12" data-i18n-ph="o_addr_ph"></div>
         </div>
         <div class="row" id="orgRow" hidden><label for="oOrg" data-i18n="o_org">Организация</label><input id="oOrg" type="text" placeholder="Название банка, МФО или фонда" data-i18n-ph="o_org_ph"></div>
         <div class="row"><label for="oNote" data-i18n="o_note">Комментарий</label><textarea id="oNote" placeholder="Необязательно" data-i18n-ph="o_note_ph"></textarea></div>
@@ -1149,7 +1176,7 @@ cta_apply:{uz:'Ariza qoldirish',en:'Get in touch'},
 h_eyebrow:{uz:'Tadbirkor · Bank · Investor',en:'Entrepreneur · Bank · Investor'},
 h_title:{uz:'Biznesni ochishdan oldin tekshiring va <em>ishga tushirish uchun pul oling</em>',en:'Check your business before you open and <em>get funding to launch</em>'},
 h_lead:{uz:'Manzil, raqobatchilar va xarajatlar boʻyicha omon qolish ehtimolini baholaymiz. Yaxshi hisobotli loyihalarni banklar va investorlarga yuboramiz.',en:'We score your chance of survival from the address, competitors and costs. Projects with a strong report go to banks and investors.'},
-h_cta1:{uz:'Gʻoyani bepul tekshirish',en:'Check my idea for free'},h_cta2:{uz:'Men bank yoki investorman',en:'I’m a bank or investor'},
+h_cta1:{uz:'Telegram’da tekshirish — bepul',en:'Check on Telegram — free'},h_cta2:{uz:'Saytda hisoblash',en:'Calculate on the site'},
 f1n:{uz:'6 tadan 1',en:'1 in 6'},f1:{uz:'yangi biznes bir yilda yopiladi',en:'new businesses close within a year'},f2n:{uz:'1–2 kun',en:'1–2 days'},f2:{uz:'hisobot uchun',en:'to get a report'},f3n:{uz:'0 soʻm',en:'Free'},f3:{uz:'asosiy tekshiruv',en:'basic check'},
 chip_bank:{uz:'🏦 <b>Bankka</b> yuborildi',en:'🏦 Sent to a <b>bank</b>'},chip_ok:{uz:'✓ Tekshirilgan',en:'✓ Verified'},chip_inv:{uz:'💼 <b>Investorlarga</b> koʻrinadi',en:'💼 Visible to <b>investors</b>'},
 rc_no:{uz:'Hisobot № LS-0002',en:'Report No. LS-0002'},rc_title:{uz:'Nusxa markazi · Jizzax',en:'Copy center · Jizzakh'},rc_sub:{uz:'80 mln soʻm kerak · ijara 6 mln/oy',en:'Needs 80M UZS · rent 6M/month'},ex:{uz:'Namuna',en:'Example'},
@@ -1168,7 +1195,7 @@ s4:{uz:'Pul',en:'Funding'},s4p:{uz:'Roziligingiz bilan loyihani bank yoki invest
 c_k:{uz:'Tezkor hisob',en:'Quick estimate'},c_t:{uz:'Bir daqiqada ehtimolni baholang',en:'Estimate your odds in a minute'},c_p:{uz:'Soddalashtirilgan model. Aniq javobni hisobot beradi.',en:'A simplified model. The report gives the exact answer.'},
 l_biz:{uz:'Biznes turi',en:'Business type'},l_city:{uz:'Shahar',en:'City'},l_comp:{uz:'500 m radiusdagi oʻxshash nuqtalar',en:'Similar shops within 500 m'},l_traffic:{uz:'Odamlar oqimi',en:'Foot traffic'},t_low:{uz:'Kam',en:'Low'},t_mid:{uz:'Oʻrtacha',en:'Medium'},t_high:{uz:'Koʻp',en:'High'},
 l_budget:{uz:'Byudjet, mln soʻm',en:'Budget, M UZS'},l_rent:{uz:'Ijara/oy, mln',en:'Rent/month, M'},
-b_bakery:{uz:'Novvoyxona',en:'Bakery'},b_coffee:{uz:'Qahvaxona',en:'Coffee shop'},b_pharmacy:{uz:'Dorixona',en:'Pharmacy'},b_copy:{uz:'Nusxa markazi',en:'Copy center'},b_beauty:{uz:'Goʻzallik saloni',en:'Beauty salon'},b_clothes:{uz:'Kiyim doʻkoni',en:'Clothing store'},b_other:{uz:'Boshqa',en:'Other'},
+b_bakery:{uz:'Novvoyxona',en:'Bakery'},b_coffee:{uz:'Qahvaxona',en:'Coffee shop'},b_pharmacy:{uz:'Dorixona',en:'Pharmacy'},b_copy:{uz:'Nusxa markazi',en:'Copy center'},b_beauty:{uz:'Goʻzallik saloni',en:'Beauty salon'},b_clothes:{uz:'Kiyim doʻkoni',en:'Clothing store'},b_other:{uz:'Boshqa',en:'Other'},b_fastfood:{uz:'Fastfud',en:'Fast food'},b_grocery:{uz:'Oziq-ovqat',en:'Grocery'},b_carwash:{uz:'Avtoyuvish',en:'Car wash'},b_phones:{uz:'Telefon va aksessuarlar',en:'Phones & accessories'},nav_back:{uz:'← Tadbirkorlarga',en:'← For entrepreneurs'},nav_sample:{uz:'Hisobot namunasi',en:'Sample report'},nav_partners:{uz:'Hamkorlarga',en:'Partners'},pt_t:{uz:'Banklar, MMT va investorlar uchun LaunchScore',en:'LaunchScore for banks, MFIs and investors'},pt_p:{uz:'Ochilishdan oldin tekshirilgan kichik biznes loyihalari, mahalliy maʼlumotlar boʻyicha 0–100 risk bahosi bilan. Bank uchun — 10 ta ariza bepul pilot.',en:'Small-business projects checked before launch, with a 0–100 risk score from local data. Free 10-application pilot for banks.'},pt_b3:{uz:'Hamkorlikni muhokama qilish',en:'Discuss a partnership'},iv_soon:{uz:'Vitrina birinchi tekshirilgan loyihalardan keyin ochiladi. Hozir investorlar roʻyxatini yigʻmoqdamiz.',en:'The showcase opens after the first verified projects. We are building the investor list now.'},c_bot:{uz:'Telegram’da davom etish',en:'Continue on Telegram'},tr_k:{uz:'Hisobotlarni kim tayyorlaydi',en:'Who prepares the reports'},tr_t:{uz:'Maxmud Burxanov, LaunchScore asoschisi',en:'Maxmud Burxanov, founder of LaunchScore'},tr_p:{uz:'Har bir hisobotni ochiq v1.0 metodikasi boʻyicha oʻzim hisoblayman: xaritalarda raqobatchilarni, eʼlonlarda ijarani va tuman statistikasini koʻraman. Manbalar va farazlar hisobotda koʻrsatiladi. Oʻzini oʻzi band qilgan shaxs sifatida rasmiy ishlayman, toʻlov — ommaviy oferta boʻyicha.',en:'I calculate every report myself using the open methodology v1.0: competitors on maps, rent from listings and district statistics. Sources and assumptions are listed in the report. I work officially as a self-employed person; payment follows the public offer.'},tr_b1:{uz:'✓ Oʻzini oʻzi band qilgan shaxs, guvohnoma № 0015075185',en:'✓ Registered self-employed, certificate № 0015075185'},tr_b2:{uz:'✓ Ommaviy oferta',en:'✓ Public offer'},tr_b3:{uz:'✓ Muddatga ulgurmasak — pul qaytariladi',en:'✓ Refund if we miss the deadline'},tr_pdf_ru:{uz:'Hisobot namunasi PDF (RU)',en:'Sample report PDF (RU)'},tr_pdf_uz:{uz:'Hisobot namunasi PDF (UZ)',en:'Sample report PDF (UZ)'},tr_note:{uz:'Namunada — Toshkentdagi xayoliy qahvaxona; haqiqiy hisobot shunday koʻrinadi.',en:'The sample uses a fictional coffee shop in Tashkent; a real report looks like this.'},
 c_tashkent:{uz:'Toshkent',en:'Tashkent'},c_jizzakh:{uz:'Jizzax',en:'Jizzakh'},c_samarkand:{uz:'Samarqand',en:'Samarkand'},c_namangan:{uz:'Namangan',en:'Namangan'},
 res_sub:{uz:'Dastlabki hisob',en:'Preliminary estimate'},m_clients:{uz:'Kunlik xaridorlar',en:'Customers per day'},m_rev:{uz:'Oylik tushum',en:'Monthly revenue'},m_profit:{uz:'Oylik foyda',en:'Monthly profit'},
 c_order:{uz:'Aniq hisobot buyurtma qilish',en:'Order an exact report'},c_disc:{uz:'Oʻrtacha chek va ustamalarga asoslangan moʻljal. Bu bozor tahlili yoki moliyaviy tavsiya emas.',en:'A rough guide based on average tickets and margins. Not market research or financial advice.'},
@@ -1202,8 +1229,8 @@ q2:{uz:'Loyiha bank yoki investorga qanday yetadi?',en:'How does a project reach
 q3:{uz:'Bank albatta kredit beradimi?',en:'Will the bank definitely lend?'},a3:{uz:'Yoʻq, qarorni bank qabul qiladi. Hisobotimiz unga loyihani tezroq va ishonchliroq baholashga yordam beradi.',en:'No, the bank makes the decision. Our report helps it assess the project faster and with more confidence.'},
 q4:{uz:'Gʻoyamni hech kim bilmaydimi?',en:'Will my idea stay private?'},a4:{uz:'Maʼlumotlarni faqat hisobotni tayyorlaydigan tahlilchilar koʻradi. Loyihani bank va investorlarga faqat roziligingiz bilan beramiz.',en:'Only the analysts preparing the report see your data. We share the project with banks and investors only with your consent.'},
 q5:{uz:'Qanday toʻlash mumkin?',en:'How do I pay?'},a5:{uz:'Ariza tasdiqlangach @LaunchScore_bot hisob yuboradi: Click, Payme yoki bank ilovasi orqali Humo kartaga oʻtkazma. Toʻlov 100%, hisobot 1–2 ish kunida shu chatga keladi.',en:'Once your request is confirmed, @LaunchScore_bot sends an invoice: a transfer to a Humo card via Click, Payme or your banking app. 100% prepayment; the report arrives in the same chat within 1–2 business days.'},
-o_k:{uz:'Ariza',en:'Request'},o_t:{uz:'Loyihangizdan boshlaymiz',en:'Let’s start with your project'},o_p:{uz:'Ish kuni davomida Telegramda javob beramiz.',en:'We reply on Telegram within one business day.'},o_loc:{uz:'Jizzax, Oʻzbekiston',en:'Jizzakh, Uzbekistan'},
-o_i:{uz:'Men',en:'I am'},o_bank:{uz:'Bank / MMT',en:'Bank / MFI'},o_name:{uz:'Ism',en:'Name'},o_biz:{uz:'Biznes',en:'Business'},o_addr:{uz:'Shahar va manzil',en:'City and address'},o_addr_ph:{uz:'Jizzax, Sharaf Rashidov koʻchasi, 12',en:'Jizzakh, Sharaf Rashidov St, 12'},
+o_k:{uz:'Ariza',en:'Request'},o_t:{uz:'Loyihangizdan boshlaymiz',en:'Let’s start with your project'},o_p:{uz:'Ish kuni davomida Telegramda javob beramiz.',en:'We reply on Telegram within one business day.'},o_loc:{uz:'Butun Oʻzbekiston boʻylab onlayn · Toshkent, Jizzax',en:'Online across Uzbekistan · Tashkent, Jizzakh'},
+o_i:{uz:'Men',en:'I am'},o_bank:{uz:'Bank / MMT',en:'Bank / MFI'},o_name:{uz:'Ism',en:'Name'},o_biz:{uz:'Biznes',en:'Business'},o_addr:{uz:'Shahar va manzil',en:'City and address'},o_addr_ph:{uz:'Toshkent, Chilonzor, Bunyodkor koʻchasi, 12',en:'Tashkent, Chilanzar, Bunyodkor St, 12'},
 o_org:{uz:'Tashkilot',en:'Organization'},o_org_ph:{uz:'Bank, MMT yoki fond nomi',en:'Bank, MFI or fund name'},o_note:{uz:'Izoh',en:'Comment'},o_note_ph:{uz:'Majburiy emas',en:'Optional'},o_send:{uz:'Arizani yuborish',en:'Send request'},
 ok_t:{uz:'Arizani Telegramga yuboring',en:'Send the request on Telegram'},ok_p:{uz:'«Telegramni ochish» tugmasini bosing: matn oʻzi qoʻyiladi. Qoʻyilmasa, nusxalab <b>@mikchuo</b> ga yuboring.',en:'Tap “Open Telegram” and the text fills in. If it doesn’t, copy it and send it to <b>@mikchuo</b>.'},ok_tg:{uz:'Telegramni ochish',en:'Open Telegram'},ok_copy:{uz:'Nusxalash',en:'Copy'},ok_new:{uz:'Yangi ariza',en:'New request'},
 nav_method:{uz:'Metodika',en:'Method'},nav_market:{uz:'Bozor',en:'Market'},
@@ -1288,7 +1315,7 @@ var mb=$('menuBtn'), nav=$('nav');
 mb.addEventListener('click',function(){var o=nav.classList.toggle('open'); mb.setAttribute('aria-expanded',o);});
 nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');}});
 
-var T={bakery:{check:25,f:1.3,m:.25},coffee:{check:35,f:1.0,m:.28},pharmacy:{check:60,f:.8,m:.18},copy:{check:15,f:.7,m:.40},beauty:{check:120,f:.18,m:.35},clothes:{check:250,f:.15,m:.30}};
+var T={bakery:{check:25,f:1.3,m:.25},coffee:{check:35,f:1.0,m:.28},pharmacy:{check:60,f:.8,m:.18},copy:{check:15,f:.7,m:.40},beauty:{check:120,f:.18,m:.35},clothes:{check:250,f:.15,m:.30},fastfood:{check:35,f:1.1,m:.28},grocery:{check:45,f:1.0,m:.15},carwash:{check:50,f:.2,m:.45},phones:{check:90,f:.2,m:.22}}; // keep in sync with ls-server T
 var C={tashkent:1.25,jizzakh:1,samarkand:1.1,namangan:1.05};
 var TR={low:45,mid:90,high:160};
 function optText(sel){return sel.options[sel.selectedIndex].textContent;}
@@ -1318,6 +1345,8 @@ function calc(){
   if(score>=65) a.push(d.a_fund);
   var ul=$('advice'); ul.textContent=''; a.forEach(function(s){var li=document.createElement('li'); li.textContent=s; ul.appendChild(li);});
   last={t:$('resTitle').textContent,score:score,rev:rev,profit:profit,payback:payback,budget:budget}; extra();
+  // the bot repeats this estimate from the /start payload (Telegram allows only [A-Za-z0-9_-], so rent is sent ×10)
+  $('toBot').href='https://t.me/LaunchScore_bot?start=c_'+[$('bizType').value,$('city').value,comp,trf,Math.round(Math.min(budget,2000)),Math.round(Math.min(rent,200)*10)].join('_');
 }
 // --- loan check, scenarios, share, print. Strings: [ru, uz, en]
 var last=null, Y={
@@ -1339,6 +1368,14 @@ var LS_API='https://launchscore-api.kfu-work-api.workers.dev';
 // anonymous visit counter: page + traffic source (utm_source or referrer host), no personal data
 (function(){if(!/github\.io$/.test(location.hostname))return;try{var q=new URLSearchParams(location.search),src=q.get('utm_source')||q.get('src')||(document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'direct');if(src===location.hostname)src='internal';
   var body=JSON.stringify({path:location.pathname,src:src});if(navigator.sendBeacon)navigator.sendBeacon(LS_API+'/hit',body);else fetch(LS_API+'/hit',{method:'POST',body:body,keepalive:true});}catch(e){}})();
+// funnel events (no personal data): calculator used, bot opened, sample PDF, partners view, request sent → /stats in the bot
+var evSent={};function ev(name){if(evSent[name]||!/github\.io$/.test(location.hostname))return;evSent[name]=1;try{var body=JSON.stringify({path:'ev/'+name,src:'site'});if(navigator.sendBeacon)navigator.sendBeacon(LS_API+'/hit',body);else fetch(LS_API+'/hit',{method:'POST',body:body,keepalive:true});}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;if(/t\.me\/LaunchScore_bot/.test(a.href))ev('bot');var n=a.getAttribute('data-ev');if(n)ev(n);});
+// two views on one page: entrepreneurs by default, partners for #partners and the partner sections
+var P_IDS=['partners','roles','banks','investors','market','compete','status'],C_IDS=['top','how','check','method','sample','trust','faq'];
+function route(){var h=location.hash.slice(1).split('=')[0];var p=P_IDS.indexOf(h)>=0?true:(C_IDS.indexOf(h)>=0||h===''||h==='calc')?false:document.body.classList.contains('partners');
+  if(document.body.classList.contains('partners')!==p){document.body.classList.toggle('partners',p);if(p)ev('partners');var el=h&&document.getElementById(h);if(el)setTimeout(function(){el.scrollIntoView()},0);else scrollTo(0,0);}}
+addEventListener('hashchange',route);route();
 // mobile sticky CTA: hidden on the hero, the calculator and the order form, where the action is already on screen
 (function(){var m=document.getElementById('mcta');if(!m||!('IntersectionObserver' in window))return;var vis={};
   var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id||'hero']=e.isIntersecting});m.classList.toggle('hide',!!(vis.hero||vis.check||vis.order))},{threshold:0.15});
@@ -1365,8 +1402,8 @@ function toastLS(s){var t=$('lsToast');if(!t){t=document.createElement('div');t.
   [['bizType',0],['city',1]].forEach(function(x){var s=$(x[0]);if([].some.call(s.options,function(o){return o.value===p[x[1]]}))s.value=p[x[1]]});
   var c=Math.min(10,Math.max(0,parseInt(p[2],10)||0));$('comp').value=c;var b=parseFloat(p[3]);if(b>0&&b<=2000)$('budget').value=b;var r=parseFloat(p[4]);if(r>=0&&r<=200)$('rent').value=r;
   var tr={low:'t1',mid:'t2',high:'t3'}[p[5]];if(tr)$(tr).checked=true;setTimeout(function(){var el=$('check');el&&el.scrollIntoView()},300)})();
-['bizType','city','comp','budget','rent'].forEach(function(id){$(id).addEventListener('input',calc);});
-document.querySelectorAll('input[name=traffic]').forEach(function(r){r.addEventListener('change',calc);});
+['bizType','city','comp','budget','rent'].forEach(function(id){$(id).addEventListener('input',function(){calc();ev('calc');});});
+document.querySelectorAll('input[name=traffic]').forEach(function(r){r.addEventListener('change',function(){calc();ev('calc');});});
 $('demoForm').addEventListener('submit',function(e){e.preventDefault();});
 
 function setRole(r){$({biz:'rBiz',bank:'rBank',inv:'rInv'}[r]).checked=true; syncRole();}
@@ -1399,7 +1436,7 @@ $('orderForm').addEventListener('submit',function(e){
   var payload={role:role,name:$('oName').value.trim(),contact:$('oContact').value.trim(),biz:role==='biz'?optText($('oBiz')):'',addr:$('oAddr').value.trim(),org:$('oOrg').value.trim(),budget:$('oBudget').value?$('oBudget').value+' млн':'',note:$('oNote').value.trim(),lang:lang};
   fetch(LS_API+'/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)})
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-    .then(function(j){ticketId=j.ticket;buildOrder();var ok=$('orderOk');ok.classList.add('sent');ok.querySelector('h3').innerHTML=y('sentT');ok.querySelector('.contact').innerHTML=y('sentP');$('oTg').href='https://t.me/LaunchScore_bot?start=site';$('oTg').textContent=y('botBtn');$('orderForm').hidden=true;ok.hidden=false;})
+    .then(function(j){ev('order');ticketId=j.ticket;buildOrder();var ok=$('orderOk');ok.classList.add('sent');ok.querySelector('h3').innerHTML=y('sentT');ok.querySelector('.contact').innerHTML=y('sentP');$('oTg').href='https://t.me/LaunchScore_bot?start=site';$('oTg').textContent=y('botBtn');$('orderForm').hidden=true;ok.hidden=false;})
     .catch(function(){ticketId=newTicket();buildOrder();$('orderForm').hidden=true;$('orderOk').hidden=false;})
     .then(function(){sendBtn.disabled=false;});
 });
