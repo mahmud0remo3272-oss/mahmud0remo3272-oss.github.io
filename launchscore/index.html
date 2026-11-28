@@ -725,6 +725,7 @@ body.partners .pricing{grid-template-columns:repeat(2,1fr);max-width:760px;margi
 .hero.photo .hero-cta{justify-content:center}
 .hero.photo .hero-facts{border:1px solid rgba(255,255,255,.16);background:rgba(16,22,46,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:18px;padding:18px 26px;max-width:760px;margin:40px auto 0;text-align:left;width:100%}
 @media(max-width:640px){.hero.photo{min-height:auto;background-image:url(hero-day-m.jpg)!important;background-position:center top!important}.hero.photo .sky i{background-position:center top}.hero.photo .wrap{padding-block:56px 36px}.hero.photo .hero-facts{padding:14px 18px}}
+@media(max-width:640px){.hero.photo .sky i.fit{background:url(hero-night.jpg) center 58%/100% auto no-repeat,linear-gradient(180deg,#18284b 0%,#18284b 36%,#0f0b06 74%,#0f0b06 100%);animation:none}} /* landscape photo shown whole on a tall screen; colours sampled from its edges */
 @media (prefers-reduced-motion:reduce){.hero.photo .sky i{transition:none}}
 </style>
 
@@ -1438,7 +1439,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 // Only the two photos being blended are loaded. Preview with ?t=HH:MM and ?d=MM-DD.
 (function(){var h=document.querySelector('.hero.photo');if(!h)return;var sky=document.createElement('div');sky.className='sky';sky.setAttribute('aria-hidden','true');h.insertBefore(sky,h.firstChild);
   var layers={},mob=matchMedia('(max-width:640px)').matches;
-  function layer(k){if(!layers[k]){var i=document.createElement('i');i.style.backgroundImage='url(hero-'+k+(mob?'-m':'')+'.jpg)';sky.appendChild(i);layers[k]=i;}return layers[k];}
+  function layer(k){if(!layers[k]){var i=document.createElement('i');if(mob&&k==='night')i.className='fit';else i.style.backgroundImage='url(hero-'+k+(mob?'-m':'')+'.jpg)';sky.appendChild(i);layers[k]=i;}return layers[k];}
   function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
   function sky_(){var d=new Date(),q=location.search,mt=q.match(/[?&]t=(\d{1,2}):(\d{2})/),md=q.match(/[?&]d=(\d{1,2})-(\d{1,2})/);
     var hr=mt?(+mt[1])+(+mt[2])/60:d.getHours()+d.getMinutes()/60,mon=md?+md[1]:d.getMonth()+1,day=md?+md[2]:d.getDate();
