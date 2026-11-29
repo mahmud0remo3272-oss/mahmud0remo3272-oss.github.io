@@ -788,6 +788,18 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 /* trust pass */
 .amt-note{margin:-6px 0 12px;font-size:13px;color:var(--muted)}
 .mt-pdf{margin-top:10px;font-size:14px}.mt-pdf a{color:var(--sky,#8b97ff);font-weight:700;text-decoration:none}.mt-pdf a:hover{text-decoration:underline}
+/* phone timeline for step blocks */
+@media(max-width:640px){
+  .steps.four{grid-template-columns:1fr!important;gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 18px 4px}
+  .steps.four .step{display:grid;grid-template-columns:34px 1fr;column-gap:14px;align-items:start;background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important;padding:0 0 22px!important;transform:none!important}
+  .steps.four .step::before{grid-row:1/span 3;width:34px;height:34px;border-radius:50%;font-size:15px;position:relative;z-index:1}
+  .steps.four .step::after{content:"";position:absolute;left:16px;top:38px;bottom:4px;width:2px;background:var(--line)}
+  .steps.four .step:last-child::after{display:none}
+  .steps.four .step h3{grid-column:2;margin-top:5px;font-size:17px}
+  .steps.four .step h3 br{display:none}
+  .steps.four .step p{grid-column:2;margin-top:3px;font-size:14px}
+  .steps.four .step .time{grid-column:2;justify-self:start;margin-top:8px;font-size:12px}
+}
 /* motion: hero entrance, slow photo drift, scroll cue, CTA shine, staggered reveals, card hover, pulses */
 @keyframes ls-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes ls-drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
