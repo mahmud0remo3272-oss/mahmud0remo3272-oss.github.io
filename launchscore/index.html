@@ -776,6 +776,15 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .ph-body a{display:inline-block;margin-top:8px;color:#8b97ff;font-weight:700;text-decoration:none}
 .path-note{margin:14px 0 0;font-size:12.5px;color:var(--muted)}
 @media(max-width:560px){.path-top{grid-template-columns:auto 1fr}.path-reset{grid-column:1/-1;justify-self:start}.ph-body{padding-left:0}}
+/* polish pass */
+.nav a{white-space:nowrap}
+.cta .wrap{align-items:start}
+@media(min-width:901px){.path-list{display:grid;grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:44px}.path-list li:nth-child(6){border-bottom:0}}
+@media(max-width:640px){
+  .acts-c{grid-template-columns:1fr 1fr!important;gap:12px 10px}.acts-c #scPrint{grid-column:auto}
+  .acts-c #scSave,.acts-c #scShare,.acts-c #scPrint,.acts-c #scImg{text-align:center;justify-content:center;padding:10px 6px;border:1px solid var(--line)!important;border-radius:12px;text-decoration:none!important}
+  .plans-pick{grid-template-columns:1fr 1fr}.plans-pick label[for=rBiz]{grid-column:1/-1}
+}
 /* motion: hero entrance, slow photo drift, scroll cue, CTA shine, staggered reveals, card hover, pulses */
 @keyframes ls-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes ls-drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
@@ -828,7 +837,6 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
       <a class="p-only" href="#top" data-i18n="nav_back">← Предпринимателям</a>
       <a class="c-only" href="#check" data-i18n="nav_check">Расчёт</a>
       <a class="c-only" href="#quiz" data-i18n="nav_quiz">Тест</a>
-      <a class="c-only" href="#path" data-i18n="nav_path">Мой путь</a>
       <a class="c-only" href="#sample" data-i18n="nav_sample">Пример отчёта</a>
       <a class="c-only" href="#method" data-i18n="nav_method">Методика</a>
       <a class="p-only" href="#banks" data-i18n="nav_banks">Банкам</a>
@@ -985,17 +993,6 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
         <div class="qz-opts" id="qzOpts"></div>
       </div>
       <div class="qz-res" id="qzRes" hidden></div>
-    </div>
-  </div>
-</section>
-
-<section class="band band-alt c-only" id="path">
-  <div class="wrap">
-    <div class="sec-head rv"><span class="kicker" id="phK">Мой путь к открытию</span><h2 id="phT">12 шагов от идеи до первого покупателя</h2><p id="phP">Отмечайте пройденное — прогресс сохранится на этом устройстве, можно вернуться в любой момент.</p></div>
-    <div class="path rv">
-      <div class="path-top"><div class="path-prog"><b id="phCount">0 / 12</b><span id="phLbl">шагов пройдено</span></div><div class="path-bar"><i id="phBar"></i></div><button type="button" class="path-reset" id="phReset">Сбросить</button></div>
-      <ol class="path-list" id="phList"></ol>
-      <p class="path-note" id="phNote"></p>
     </div>
   </div>
 </section>
@@ -1174,7 +1171,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
         <p data-i18n="tr_p">Каждый отчёт я считаю сам по открытой методике v1.0: смотрю конкурентов на картах, аренду в объявлениях и статистику района. Источники и допущения указаны в отчёте. Работаю официально как самозанятый, оплата — по публичной оферте.</p>
         <div class="badges"><span data-i18n="tr_b1">✓ Самозанятый, свидетельство № 0015075185</span><span data-i18n="tr_b2">✓ Публичная оферта</span><span data-i18n="tr_b3">✓ Возврат при задержке больше 5 рабочих дней</span></div>
         <div class="acts"><a class="btn btn-brand" href="LaunchScore-primer-otcheta-RU.pdf" target="_blank" rel="noopener" data-ev="pdf" data-i18n="tr_pdf_ru">Пример отчёта PDF (RU)</a><a class="btn btn-line" href="LaunchScore-primer-otcheta-UZ.pdf" target="_blank" rel="noopener" data-ev="pdf" data-i18n="tr_pdf_uz">Hisobot namunasi PDF (UZ)</a></div>
-        <p style="font-size:13px;margin-top:8px" data-i18n="tr_note">В примере — вымышленная кофейня в Ташкенте; так выглядит настоящий отчёт.</p>
+        <p style="font-size:13px;margin-top:8px" data-i18n="tr_note">Примеры на сайте и в PDF вымышленные — так выглядит настоящий отчёт.</p>
       </div>
     </div>
   </div>
@@ -1360,7 +1357,18 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
   </div>
 </section>
 
-<section class="band band-alt c-only" id="faq">
+<section class="band band-alt c-only" id="path">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kicker" id="phK">Мой путь к открытию</span><h2 id="phT">12 шагов от идеи до первого покупателя</h2><p id="phP">Отмечайте пройденное — прогресс сохранится на этом устройстве, можно вернуться в любой момент.</p></div>
+    <div class="path rv">
+      <div class="path-top"><div class="path-prog"><b id="phCount">0 / 12</b><span id="phLbl">шагов пройдено</span></div><div class="path-bar"><i id="phBar"></i></div><button type="button" class="path-reset" id="phReset">Сбросить</button></div>
+      <ol class="path-list" id="phList"></ol>
+      <p class="path-note" id="phNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band c-only" id="faq">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker">FAQ</span><h2 data-i18n="fq_t">Частые вопросы</h2></div>
     <div class="faq">
@@ -1378,7 +1386,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
     <div class="rv">
       <span class="eyebrow" data-i18n="o_k">Заявка</span>
       <h2 style="margin-top:14px" data-i18n="o_t">Начнём с вашего проекта</h2>
-      <p data-i18n="o_p">Ответим в Telegram в течение рабочего дня.</p>
+      <p data-i18n="o_p">Форма займёт минуту. Удобнее в Telegram — напишите боту.</p>
       <div class="contacts">
         <div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg></span><span>Telegram: <a href="https://t.me/LaunchScore_bot?start=site" target="_blank" rel="noopener"><b>@LaunchScore_bot</b></a> · @mikchuo</span></div>
         <div><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/></svg></span><span data-i18n="o_loc">Онлайн по всему Узбекистану · Ташкент, Джизак</span></div>
@@ -1462,7 +1470,7 @@ s4:{uz:'Pul',en:'Funding'},s4p:{uz:'Roziligingiz bilan loyihani bank yoki invest
 c_k:{uz:'Tezkor hisob',en:'Quick estimate'},c_t:{uz:'Biznes imkoniyatini bir daqiqada bilib oling',en:'See your business odds in a minute'},c_p:{uz:'Soddalashtirilgan model. Aniq javobni hisobot beradi.',en:'A simplified model. The report gives the exact answer.'},
 l_biz:{uz:'Nima ochmoqchisiz?',en:'What are you opening?'},l_city:{uz:'Qaysi shaharda?',en:'Which city?'},l_comp:{uz:'Yaqinda shunday nuqtalar nechta?',en:'How many similar shops nearby?'},l_traffic:{uz:'Yonidan qancha odam oʻtadi?',en:'How many people walk past?'},h_comp:{uz:'500 m radiusda — bu piyoda 5–7 daqiqa. Yandex Xaritalar yoki 2GIS’da sanang.',en:'Within 500 m, about a 5–7 minute walk. Count them on Yandex Maps or 2GIS.'},t_low_h:{uz:'tinch koʻcha',en:'quiet street'},t_mid_h:{uz:'turar-joy hududi',en:'residential area'},t_high_h:{uz:'bozor, metro, OTM',en:'market, metro, university'},o_budget:{uz:'Byudjet, mln soʻm',en:'Budget, M UZS'},u_mln:{uz:'mln soʻm',en:'M UZS'},h_budget:{uz:'taʼmir, uskunalar, birinchi tovar',en:'renovation, equipment, first stock'},h_rent:{uz:'oʻz binongiz boʻlsa — 0 qoʻying',en:'own premises — enter 0'},t_low:{uz:'Kam',en:'Low'},t_mid:{uz:'Oʻrtacha',en:'Medium'},t_high:{uz:'Koʻp',en:'High'},
 l_budget:{uz:'Ochish uchun pul',en:'Money to open'},l_rent:{uz:'Oylik ijara',en:'Monthly rent'},
-b_bakery:{uz:'Novvoyxona',en:'Bakery'},b_coffee:{uz:'Qahvaxona',en:'Coffee shop'},b_pharmacy:{uz:'Dorixona',en:'Pharmacy'},b_copy:{uz:'Nusxa markazi',en:'Copy center'},b_beauty:{uz:'Goʻzallik saloni',en:'Beauty salon'},b_clothes:{uz:'Kiyim doʻkoni',en:'Clothing store'},b_other:{uz:'Boshqa',en:'Other'},b_fastfood:{uz:'Fastfud',en:'Fast food'},b_grocery:{uz:'Oziq-ovqat',en:'Grocery'},b_carwash:{uz:'Avtoyuvish',en:'Car wash'},b_phones:{uz:'Telefon va aksessuarlar',en:'Phones & accessories'},nav_back:{uz:'← Tadbirkorlarga',en:'← For entrepreneurs'},nav_sample:{uz:'Hisobot namunasi',en:'Sample report'},nav_partners:{uz:'Hamkorlarga',en:'Partners'},pt_t:{uz:'Banklar, MMT va investorlar uchun LaunchScore',en:'LaunchScore for banks, MFIs and investors'},pt_p:{uz:'Ochilishdan oldin tekshirilgan kichik biznes loyihalari, mahalliy maʼlumotlar boʻyicha 0–100 risk bahosi bilan. Bank uchun — 10 ta ariza bepul pilot.',en:'Small-business projects checked before launch, with a 0–100 risk score from local data. Free 10-application pilot for banks.'},pt_b3:{uz:'Hamkorlikni muhokama qilish',en:'Discuss a partnership'},iv_soon:{uz:'Vitrina birinchi tekshirilgan loyihalardan keyin ochiladi. Hozir investorlar roʻyxatini yigʻmoqdamiz.',en:'The showcase opens after the first verified projects. We are building the investor list now.'},c_bot:{uz:'Telegram’da davom etish — bepul',en:'Continue on Telegram — free'},tr_k:{uz:'Hisobotlarni kim tayyorlaydi',en:'Who prepares the reports'},tr_t:{uz:'Maxmud Burxanov, LaunchScore asoschisi',en:'Maxmud Burxanov, founder of LaunchScore'},tr_p:{uz:'Har bir hisobotni ochiq v1.0 metodikasi boʻyicha oʻzim hisoblayman: xaritalarda raqobatchilarni, eʼlonlarda ijarani va tuman statistikasini koʻraman. Manbalar va farazlar hisobotda koʻrsatiladi. Oʻzini oʻzi band qilgan shaxs sifatida rasmiy ishlayman, toʻlov — ommaviy oferta boʻyicha.',en:'I calculate every report myself using the open methodology v1.0: competitors on maps, rent from listings and district statistics. Sources and assumptions are listed in the report. I work officially as a self-employed person; payment follows the public offer.'},tr_b1:{uz:'✓ Oʻzini oʻzi band qilgan shaxs, guvohnoma № 0015075185',en:'✓ Registered self-employed, certificate № 0015075185'},tr_b2:{uz:'✓ Ommaviy oferta',en:'✓ Public offer'},tr_b3:{uz:'✓ 5 ish kunidan koʻp kechiksa — pul qaytariladi',en:'✓ Refund if more than 5 working days late'},tr_pdf_ru:{uz:'Hisobot namunasi PDF (RU)',en:'Sample report PDF (RU)'},tr_pdf_uz:{uz:'Hisobot namunasi PDF (UZ)',en:'Sample report PDF (UZ)'},tr_note:{uz:'Namunada — Toshkentdagi xayoliy qahvaxona; haqiqiy hisobot shunday koʻrinadi.',en:'The sample uses a fictional coffee shop in Tashkent; a real report looks like this.'},
+b_bakery:{uz:'Novvoyxona',en:'Bakery'},b_coffee:{uz:'Qahvaxona',en:'Coffee shop'},b_pharmacy:{uz:'Dorixona',en:'Pharmacy'},b_copy:{uz:'Nusxa markazi',en:'Copy center'},b_beauty:{uz:'Goʻzallik saloni',en:'Beauty salon'},b_clothes:{uz:'Kiyim doʻkoni',en:'Clothing store'},b_other:{uz:'Boshqa',en:'Other'},b_fastfood:{uz:'Fastfud',en:'Fast food'},b_grocery:{uz:'Oziq-ovqat',en:'Grocery'},b_carwash:{uz:'Avtoyuvish',en:'Car wash'},b_phones:{uz:'Telefon va aksessuarlar',en:'Phones & accessories'},nav_back:{uz:'← Tadbirkorlarga',en:'← For entrepreneurs'},nav_sample:{uz:'Hisobot namunasi',en:'Sample report'},nav_partners:{uz:'Hamkorlarga',en:'Partners'},pt_t:{uz:'Banklar, MMT va investorlar uchun LaunchScore',en:'LaunchScore for banks, MFIs and investors'},pt_p:{uz:'Ochilishdan oldin tekshirilgan kichik biznes loyihalari, mahalliy maʼlumotlar boʻyicha 0–100 risk bahosi bilan. Bank uchun — 10 ta ariza bepul pilot.',en:'Small-business projects checked before launch, with a 0–100 risk score from local data. Free 10-application pilot for banks.'},pt_b3:{uz:'Hamkorlikni muhokama qilish',en:'Discuss a partnership'},iv_soon:{uz:'Vitrina birinchi tekshirilgan loyihalardan keyin ochiladi. Hozir investorlar roʻyxatini yigʻmoqdamiz.',en:'The showcase opens after the first verified projects. We are building the investor list now.'},c_bot:{uz:'Telegram’da davom etish — bepul',en:'Continue on Telegram — free'},tr_k:{uz:'Hisobotlarni kim tayyorlaydi',en:'Who prepares the reports'},tr_t:{uz:'Maxmud Burxanov, LaunchScore asoschisi',en:'Maxmud Burxanov, founder of LaunchScore'},tr_p:{uz:'Har bir hisobotni ochiq v1.0 metodikasi boʻyicha oʻzim hisoblayman: xaritalarda raqobatchilarni, eʼlonlarda ijarani va tuman statistikasini koʻraman. Manbalar va farazlar hisobotda koʻrsatiladi. Oʻzini oʻzi band qilgan shaxs sifatida rasmiy ishlayman, toʻlov — ommaviy oferta boʻyicha.',en:'I calculate every report myself using the open methodology v1.0: competitors on maps, rent from listings and district statistics. Sources and assumptions are listed in the report. I work officially as a self-employed person; payment follows the public offer.'},tr_b1:{uz:'✓ Oʻzini oʻzi band qilgan shaxs, guvohnoma № 0015075185',en:'✓ Registered self-employed, certificate № 0015075185'},tr_b2:{uz:'✓ Ommaviy oferta',en:'✓ Public offer'},tr_b3:{uz:'✓ 5 ish kunidan koʻp kechiksa — pul qaytariladi',en:'✓ Refund if more than 5 working days late'},tr_pdf_ru:{uz:'Hisobot namunasi PDF (RU)',en:'Sample report PDF (RU)'},tr_pdf_uz:{uz:'Hisobot namunasi PDF (UZ)',en:'Sample report PDF (UZ)'},tr_note:{uz:'Saytdagi va PDF dagi namunalar xayoliy — haqiqiy hisobot shunday koʻrinadi.',en:'The samples on this page and in the PDFs are fictional — a real report looks like this.'},
 c_tashkent:{uz:'Toshkent',en:'Tashkent'},c_jizzakh:{uz:'Jizzax',en:'Jizzakh'},c_samarkand:{uz:'Samarqand',en:'Samarkand'},c_namangan:{uz:'Namangan',en:'Namangan'},
 res_sub:{uz:'Dastlabki hisob',en:'Preliminary estimate'},m_clients:{uz:'Kunlik xaridorlar',en:'Customers per day'},m_rev:{uz:'Oylik tushum',en:'Monthly revenue'},m_profit:{uz:'Oylik foyda',en:'Monthly profit'},
 c_order:{uz:'Aniq hisobot buyurtma qilish',en:'Order an exact report'},c_disc:{uz:'Oʻrtacha chek va ustamalarga asoslangan moʻljal. Bu bozor tahlili yoki moliyaviy tavsiya emas.',en:'A rough guide based on average tickets and margins. Not market research or financial advice.'},
@@ -1496,7 +1504,7 @@ q2:{uz:'Loyiha bank yoki investorga qanday yetadi?',en:'How does a project reach
 q3:{uz:'Bank albatta kredit beradimi?',en:'Will the bank definitely lend?'},a3:{uz:'Yoʻq, qarorni bank qabul qiladi. Hisobotimiz unga loyihani tezroq va ishonchliroq baholashga yordam beradi.',en:'No, the bank makes the decision. Our report helps it assess the project faster and with more confidence.'},
 q4:{uz:'Gʻoyamni hech kim bilmaydimi?',en:'Will my idea stay private?'},a4:{uz:'Maʼlumotlarni faqat hisobotni tayyorlaydigan tahlilchilar koʻradi. Loyihani bank va investorlarga faqat roziligingiz bilan beramiz.',en:'Only the analysts preparing the report see your data. We share the project with banks and investors only with your consent.'},
 q5:{uz:'Qanday toʻlash mumkin?',en:'How do I pay?'},a5:{uz:'Ariza tasdiqlangach @LaunchScore_bot hisob yuboradi: Click, Payme yoki bank ilovasi orqali Humo kartaga oʻtkazma. Toʻlov 100%, hisobot 1–2 ish kunida shu chatga keladi.',en:'Once your request is confirmed, @LaunchScore_bot sends an invoice: a transfer to a Humo card via Click, Payme or your banking app. 100% prepayment; the report arrives in the same chat within 1–2 business days.'},
-o_k:{uz:'Ariza',en:'Request'},o_t:{uz:'Loyihangizdan boshlaymiz',en:'Let’s start with your project'},o_p:{uz:'Ish kuni davomida Telegramda javob beramiz.',en:'We reply on Telegram within one business day.'},o_loc:{uz:'Butun Oʻzbekiston boʻylab onlayn · Toshkent, Jizzax',en:'Online across Uzbekistan · Tashkent, Jizzakh'},
+o_k:{uz:'Ariza',en:'Request'},o_t:{uz:'Loyihangizdan boshlaymiz',en:'Let’s start with your project'},o_p:{uz:'Forma bir daqiqa oladi. Telegramda qulayroq — botga yozing.',en:'The form takes a minute. Prefer Telegram? Message the bot.'},o_loc:{uz:'Butun Oʻzbekiston boʻylab onlayn · Toshkent, Jizzax',en:'Online across Uzbekistan · Tashkent, Jizzakh'},
 o_i:{uz:'Siz kimsiz',en:'You are'},o_bank:{uz:'Bank / MMT',en:'Bank / MFI'},o_name:{uz:'Ism',en:'Name'},o_biz:{uz:'Biznes',en:'Business'},o_addr:{uz:'Shahar va manzil',en:'City and address'},o_addr_ph:{uz:'Toshkent, Chilonzor, Bunyodkor koʻchasi, 12',en:'Tashkent, Chilanzar, Bunyodkor St, 12'},
 o_org:{uz:'Tashkilot',en:'Organization'},o_org_ph:{uz:'Bank, MMT yoki fond nomi',en:'Bank, MFI or fund name'},o_note:{uz:'Izoh',en:'Comment'},o_note_ph:{uz:'Majburiy emas',en:'Optional'},o_send:{uz:'Arizani yuborish',en:'Send request'},
 ok_t:{uz:'Arizani Telegramga yuboring',en:'Send the request on Telegram'},ok_p:{uz:'«Telegramni ochish» tugmasini bosing: matn oʻzi qoʻyiladi. Qoʻyilmasa, nusxalab <b>@mikchuo</b> ga yuboring.',en:'Tap “Open Telegram” and the text fills in. If it doesn’t, copy it and send it to <b>@mikchuo</b>.'},ok_tg:{uz:'Telegramni ochish',en:'Open Telegram'},ok_copy:{uz:'Nusxalash',en:'Copy'},ok_new:{uz:'Yangi ariza',en:'New request'},
