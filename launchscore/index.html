@@ -380,7 +380,7 @@ footer a{color:var(--hero-muted)}
 .btn{transition:transform 160ms var(--ease-out),background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,filter .2s ease}
 .btn:active{transform:scale(.97)}
 /* drawn ticks instead of the unicode glyph */
-.acard li::before,.price li::before,.r2.done li::before,.steps.four .step.done::before{content:"";display:inline-block;width:.95em;height:.95em;background-color:currentColor;-webkit-mask:var(--chk) center/contain no-repeat;mask:var(--chk) center/contain no-repeat}
+.acard li::before,.price li::before,.r2.done li::before{content:"";display:inline-block;width:.95em;height:.95em;background-color:currentColor;-webkit-mask:var(--chk) center/contain no-repeat;mask:var(--chk) center/contain no-repeat}
 .badges span,.chip-float.cf2{display:inline-flex;align-items:center;gap:6px}
 .badges span::before,.chip-float.cf2::before{content:"";flex:none;width:13px;height:13px;background-color:var(--ok,#3ecf8e);-webkit-mask:var(--chk) center/contain no-repeat;mask:var(--chk) center/contain no-repeat}
 /* browser surfaces carry the palette */
@@ -391,7 +391,62 @@ a{text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.hero h1,.hero .lead,.hero .cta-row{animation:none}.btn:active{transform:none}}
 /* timeline: keep one row down to 861px; below that the 2x2 grid gets no ribbon (it would cut across a card) */
 @media (min-width:861px) and (max-width:1080px){body .steps.four{grid-template-columns:repeat(4,1fr)}}
-@media (min-width:641px) and (max-width:860px){.tl-svg{display:none!important}}</style>
+@media (min-width:641px) and (max-width:860px){.tl-svg{display:none!important}}
+/* ---- comparison (partners): raised LaunchScore column, drawn icons ---- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body #compete .cmpw{display:block!important;overflow:visible;background:none;border:0;border-radius:0}
+body #compete .cmp-cards,body #compete .cmp-toggle,body #compete #swipeHint{display:none!important}
+.cmpw table.cmp{min-width:0;width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+.cmpw .cmp th,.cmpw .cmp td{position:static;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 16px;text-align:center;vertical-align:middle}
+.cmpw .cmp thead th{border-bottom:0;padding:22px 16px 16px;font:600 14px/1.3 var(--f-body);color:var(--muted)}
+.cmpw .cmp tbody th{text-align:left;font:600 15px/1.35 var(--f-body);color:var(--ink);padding-left:4px;width:30%}
+.cmpw .cmp tbody tr:last-child>*{border-bottom:0}
+.cmpw .cmp .sh{display:none}
+/* the one memorable thing: LaunchScore as a lifted column */
+.cmpw .cmp .us{background:color-mix(in srgb,var(--brand) 11%,var(--surface));border-left:1px solid color-mix(in srgb,var(--brand) 45%,transparent);border-right:1px solid color-mix(in srgb,var(--brand) 45%,transparent);border-bottom-color:color-mix(in srgb,var(--brand) 18%,transparent)}
+.cmpw .cmp thead .us{border-top:1px solid color-mix(in srgb,var(--brand) 45%,transparent);border-radius:16px 16px 0 0;color:var(--ink);font-weight:800;font-size:15px;box-shadow:0 -14px 34px -22px color-mix(in srgb,var(--brand) 80%,transparent)}
+.cmpw .cmp tbody tr:last-child .us{border-bottom:1px solid color-mix(in srgb,var(--brand) 45%,transparent);border-radius:0 0 16px 16px;box-shadow:0 18px 34px -24px color-mix(in srgb,var(--brand) 80%,transparent)}
+.cmpw .cmp td.val{font-weight:600;color:var(--muted)}
+.cmpw .cmp td.us.val{color:var(--ink);font-weight:800}
+.cmpw .cmp td.part{color:var(--warn,#f5b84a);font-weight:600}
+.ic{display:inline-block;width:24px;height:24px;border-radius:50%;vertical-align:middle;position:relative}
+.ic::before{content:"";position:absolute;inset:6px;background-color:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.ic.ok{--ico:var(--chk);color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.cmpw .us .ic.ok{color:#fff;background:var(--brand);box-shadow:0 4px 12px -4px color-mix(in srgb,var(--brand) 90%,transparent)}
+.ic.no{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E");color:var(--muted);opacity:.55}
+@media (hover:hover) and (pointer:fine){.cmpw .cmp tbody tr:hover>*:not(.us){background:color-mix(in srgb,var(--ink) 3%,transparent)}}
+/* phones: same table, criteria as row titles above a 4-cell strip */
+@media (max-width:720px){
+  .cmpw .cmp,.cmpw .cmp thead,.cmpw .cmp tbody{display:block}
+  .cmpw .cmp tr{display:grid;grid-template-columns:repeat(4,1fr)}
+  .cmpw .cmp thead tr{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:3;background:var(--bg,#0e1220)}
+  .cmpw .cmp thead th:first-child{display:none}
+  .cmpw .cmp thead th{padding:12px 4px 10px;font-size:12px}
+  .cmpw .cmp thead .us{font-size:12px;border-radius:12px 12px 0 0}
+  .cmpw .cmp .lg{display:none}.cmpw .cmp .sh{display:inline}
+  .cmpw .cmp tbody th{grid-column:1/-1;width:auto;padding:16px 4px 8px;font-size:14px;border-bottom:0}
+  .cmpw .cmp td{padding:6px 4px 14px;font-size:13px;line-height:1.25}
+  .cmpw .cmp tbody tr:last-child td{border-bottom:0}
+  .cmpw .cmp tbody tr:last-child .us{border-radius:0 0 12px 12px}
+  .ic{width:22px;height:22px}
+  .cmpw .cmp .us{border:1px solid color-mix(in srgb,var(--brand) 40%,transparent)!important;border-radius:10px!important;box-shadow:none!important}
+  .cmpw .cmp thead .us{margin-bottom:6px}
+}
+body .rv.pre{transform:none;opacity:1;filter:none}
+body #compete .cmpw{background:transparent!important;border:0!important;box-shadow:none!important}
+.cmpw .cmp tr,.cmpw .cmp thead th:not(.us),.cmpw .cmp tbody th,.cmpw .cmp td:not(.us){background:transparent!important}
+.ic.no::before{inset:5px}.ic.no{opacity:.75}/* timeline: done steps keep their badge (filled circle + drawn tick) at every width */
+:root{--chkw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+body .steps.four .step.done::before{content:""!important;background:var(--brand) var(--chkw) center/16px no-repeat!important;box-shadow:none!important}
+@media(max-width:640px){
+  /* one continuous rail: from this badge's bottom straight into the next badge */
+  body .steps.four .step::after{top:34px!important;bottom:0!important;left:16px;width:2px;border-radius:2px}
+  /* upcoming steps stay aligned and readable; only opacity eases in */
+  body.js-tl .steps.four .step>*,.js-tl body .steps.four .step>*,html.js-tl .steps.four .step>*{transform:none!important;opacity:.62;transition:opacity .5s cubic-bezier(.23,1,.32,1)}
+  body .steps.four .step.lit>*{opacity:1}
+  body .steps.four .step::before{transition:background-color .35s cubic-bezier(.23,1,.32,1),box-shadow .35s cubic-bezier(.23,1,.32,1),transform .35s cubic-bezier(.23,1,.32,1)!important}
+}
+@media(max-width:640px) and (prefers-reduced-motion:reduce){body .steps.four .step>*,body .steps.four .step::before{transition:none!important}}</style>
 
 <style>
 /* hero orbs, floating chips, section accents */
@@ -1440,16 +1495,16 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 <section class="band p-only" id="compete">
   <div class="wrap">
     <div class="sec-head rv"><span class="kicker" data-i18n="cp_k">Конкуренты</span><h2 data-i18n="cp_t">Чем мы отличаемся</h2></div>
-    <p class="swipe" id="swipeHint"></p><div class="table-wrap rv">
+    <div class="table-wrap cmpw rv">
       <table class="cmp">
-        <thead><tr><th></th><th class="us">LaunchScore</th><th data-i18n="cp_a">ИИ-генераторы бизнес-планов</th><th data-i18n="cp_b">Анкета в банке</th><th data-i18n="cp_c">Консалтинг</th></tr></thead>
+        <thead><tr><th><span class="sr" data-i18n="cp_crit">Критерий</span></th><th class="us"><span class="lg">LaunchScore</span><span class="sh">LaunchScore</span></th><th><span class="lg" data-i18n="cp_a">ИИ-генераторы бизнес-планов</span><span class="sh" data-i18n="cp_as">ИИ-планы</span></th><th><span class="lg" data-i18n="cp_b">Анкета в банке</span><span class="sh" data-i18n="cp_bs">Анкета</span></th><th><span class="lg" data-i18n="cp_c">Консалтинг</span><span class="sh" data-i18n="cp_cs">Консалтинг</span></th></tr></thead>
         <tbody>
-          <tr><td data-i18n="cp1">Местные данные по улице</td><td class="us">✓</td><td class="no">✕</td><td class="no">✕</td><td>✓</td></tr>
-          <tr><td data-i18n="cp2">Проверка улицы (панорамы, фото)</td><td class="us">✓</td><td class="no">✕</td><td class="no">✕</td><td>✓</td></tr>
-          <tr><td data-i18n="cp3">Балл риска 0–100</td><td class="us">✓</td><td class="no">✕</td><td data-i18n="cp_part">Частично</td><td class="no">✕</td></tr>
-          <tr><td data-i18n="cp4">Связь с банками и инвесторами</td><td class="us">✓</td><td class="no">✕</td><td data-i18n="cp_one">Один банк</td><td class="no">✕</td></tr>
-          <tr><td data-i18n="cp5">Срок</td><td class="us" data-i18n="f2n">1–2 дня</td><td data-i18n="cp_min">Минуты</td><td data-i18n="cp_wk">1–2 недели</td><td data-i18n="cp_wks">Недели</td></tr>
-          <tr><td data-i18n="cp6">Цена для предпринимателя</td><td class="us" data-i18n="cp_ours">0–300 тыс. сум</td><td data-i18n="cp_sub">Подписка</td><td data-i18n="cp_free">Бесплатно</td><td data-i18n="cp_exp">Дорого</td></tr>
+          <tr><th scope="row" data-i18n="cp1">Местные данные по улице</th><td class="us"><i class="ic ok" aria-hidden="true"></i><span class="sr" data-i18n="cp_y">Есть</span></td><td><i class="ic no" aria-hidden="true"></i><span class="sr" data-i18n="cp_n">Нет</span></td><td><i class="ic no" aria-hidden="true"></i><span class="sr" data-i18n="cp_n">Нет</span></td><td><i class="ic ok" aria-hidden="true"></i><span class="sr" data-i18n="cp_y">Есть</span></td></tr>
+          <tr><th scope="row" data-i18n="cp2">Проверка улицы (панорамы, фото)</th><td class="us"><i class="ic ok" aria-hidden="true"></i><span class="sr" data-i18n="cp_y">Есть</span></td><td><i class="ic no" aria-hidden="true"></i><span class="sr" data-i18n="cp_n">Нет</span></td><td><i class="ic no" aria-hidden="true"></i><span class="sr" data-i18n="cp_n">Нет</span></td><td><i class="ic ok" aria-hidden="true"></i><span class="sr" data-i18n="cp_y">Есть</span></td></tr>
+          <tr><th scope="row" data-i18n="cp3">Балл риска 0–100</th><td class="us"><i class="ic ok" aria-hidden="true"></i><span class="sr" data-i18n="cp_y">Есть</span></td><td><i class="ic no" aria-hidden="true"></i><span class="sr" data-i18n="cp_n">Нет</span></td><td class="part" data-i18n="cp_part">Частично</td><td><i class="ic no" aria-hidden="true"></i><span class="sr" data-i18n="cp_n">Нет</span></td></tr>
+          <tr><th scope="row" data-i18n="cp4">Связь с банками и инвесторами</th><td class="us"><i class="ic ok" aria-hidden="true"></i><span class="sr" data-i18n="cp_y">Есть</span></td><td><i class="ic no" aria-hidden="true"></i><span class="sr" data-i18n="cp_n">Нет</span></td><td class="part" data-i18n="cp_one">Один банк</td><td><i class="ic no" aria-hidden="true"></i><span class="sr" data-i18n="cp_n">Нет</span></td></tr>
+          <tr><th scope="row" data-i18n="cp5">Срок</th><td class="us val" data-i18n="f2n">1–2 дня</td><td class="val" data-i18n="cp_min">Минуты</td><td class="val" data-i18n="cp_wk">1–2 недели</td><td class="val" data-i18n="cp_wks">Недели</td></tr>
+          <tr><th scope="row" data-i18n="cp6">Цена для предпринимателя</th><td class="us val" data-i18n="cp_ours">0–300 тыс. сум</td><td class="val" data-i18n="cp_sub">Подписка</td><td class="val" data-i18n="cp_free">Бесплатно</td><td class="val" data-i18n="cp_exp">Дорого</td></tr>
         </tbody>
       </table>
     </div>
@@ -1730,6 +1785,7 @@ som_k:{uz:'Yaqin bozor bahosi',en:'Near-term market estimate'},som_t:{uz:'Yangi 
 mk_src:{uz:'Manbalar: Prezident huzuridagi yigʻilishdagi maʼruza, 3.09.2026 (Euronews); Markaziy bank, 2026-yil avgust (Kun.uz); islomiy bank faoliyati toʻgʻrisidagi qonun, 2026-yil iyundan kuchga kirgan (KPMG).',en:'Sources: report at a presidential meeting, 3 Sep 2026 (Euronews); Central Bank, Aug 2026 (Kun.uz); Islamic banking law in force since June 2026 (KPMG).'},
 cp_k:{uz:'Raqobatchilar',en:'Competition'},cp_t:{uz:'Biz nimasi bilan farq qilamiz',en:'How we’re different'},cp_a:{uz:'SI biznes-reja generatorlari',en:'AI business-plan generators'},cp_b:{uz:'Bankdagi anketa',en:'Bank questionnaire'},cp_c:{uz:'Konsalting',en:'Consulting'},
 cp1:{uz:'Koʻcha boʻyicha mahalliy maʼlumot',en:'Street-level local data'},cp2:{uz:'Koʻchani tekshirish (panorama, surat)',en:'Street check (panoramas, photos)'},cp3:{uz:'0–100 risk balli',en:'0–100 risk score'},cp4:{uz:'Bank va investorlar bilan aloqa',en:'Link to banks and investors'},cp5:{uz:'Muddat',en:'Turnaround'},cp6:{uz:'Tadbirkor uchun narx',en:'Price for entrepreneurs'},
+cp_y:{uz:'Bor',en:'Yes'},cp_n:{uz:'Yoʻq',en:'No'},cp_crit:{uz:'Mezon',en:'Criterion'},cp_as:{uz:'SI-rejalar',en:'AI plans'},cp_bs:{uz:'Anketa',en:'Bank form'},cp_cs:{uz:'Konsalting',en:'Consulting'},
 cp_part:{uz:'Qisman',en:'Partly'},cp_one:{uz:'Bitta bank',en:'One bank'},cp_min:{uz:'Daqiqalar',en:'Minutes'},cp_wk:{uz:'1–2 hafta',en:'1–2 weeks'},cp_wks:{uz:'Haftalar',en:'Weeks'},cp_ours:{uz:'0–300 ming soʻm',en:'0–300K UZS'},cp_sub:{uz:'Obuna',en:'Subscription'},cp_free:{uz:'Bepul',en:'Free'},cp_exp:{uz:'Qimmat',en:'Expensive'},
 st_k:{uz:'Loyiha holati',en:'Project status'},st_t:{uz:'Nima qilindi va keyin nima',en:'Done so far and what’s next'},
 st1k:{uz:'Tayyor',en:'Done'},st1:{uz:'MVP',en:'MVP'},st1a:{uz:'3 tildagi sayt',en:'Website in 3 languages'},st1b:{uz:'Ehtimol kalkulyatori',en:'Score calculator'},st1c:{uz:'Metodika v1.0',en:'Methodology v1.0'},st1d:{uz:'Hisobot namunasi',en:'Sample report'},st1e:{uz:'Telegram-bot: arizalar, toʻlov, hisobotlar',en:'Telegram bot: requests, payment, reports'},
@@ -1889,7 +1945,7 @@ addEventListener('hashchange',route);route();
   function on(){if(!tick){tick=true;requestAnimationFrame(upd);}}
   document.documentElement.classList.add('js-tl');addEventListener('scroll',on,{passive:true});addEventListener('resize',on);mq.addEventListener&&mq.addEventListener('change',on);upd();setTimeout(upd,400);})();
 // phone comparison cards: one card per criterion, cloned from the table (data-i18n kept, so language switching works)
-(function(){var t=document.querySelector('#compete table.cmp');if(!t)return;var head=[].slice.call(t.querySelectorAll('thead th')),box=document.createElement('div');box.className='cmp-cards';
+(function(){return;/* replaced by the responsive .cmpw table */var t=document.querySelector('#compete table.cmp');if(!t)return;var head=[].slice.call(t.querySelectorAll('thead th')),box=document.createElement('div');box.className='cmp-cards';
   [].slice.call(t.querySelectorAll('tbody tr')).forEach(function(tr){var td=[].slice.call(tr.children),c=document.createElement('div');c.className='cmp-card';
     var h=td[0].cloneNode(true);var h4=document.createElement('h4');[].slice.call(h.attributes).forEach(function(a){h4.setAttribute(a.name,a.value)});h4.innerHTML=h.innerHTML;h4.__ru=td[0].__ru||td[0].innerHTML;c.appendChild(h4);
     td.slice(1).forEach(function(cell,i){var row=document.createElement('div');row.className='cmp-row'+(cell.classList.contains('us')?' us':'');var n=head[i+1].cloneNode(true),v=cell.cloneNode(true);
