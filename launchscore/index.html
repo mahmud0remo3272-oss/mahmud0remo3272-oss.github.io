@@ -1950,7 +1950,9 @@ $('mtMore').addEventListener('click',function(){var b=$('mtBox'),o=b.hidden;b.hi
 // two views on one page: entrepreneurs by default, partners for #partners and the partner sections
 var P_IDS=['partners','banks','pilot','investors','pfaq','market','compete','status','team'],C_IDS=['top','how','quiz','path','check','method','sample','trust','faq'];
 function route(){var h=location.hash.slice(1).split('=')[0];if(/^tgWebApp/.test(h))h='';var p=P_IDS.indexOf(h)>=0?true:(C_IDS.indexOf(h)>=0||h===''||h==='calc')?false:document.body.classList.contains('partners');
-  if(document.body.classList.contains('partners')!==p){document.body.classList.toggle('partners',p);try{var rr=(document.querySelector('input[name=role]:checked')||{}).value;if(p&&rr==='biz')setRole('bank');if(!p&&rr!=='biz')setRole('biz');}catch(e){}if(p)ev('partners');var el=h&&document.getElementById(h);if(el)setTimeout(function(){el.scrollIntoView()},0);else scrollTo(0,0);}}
+  if(document.body.classList.contains('partners')!==p){document.body.classList.toggle('partners',p);try{var rr=(document.querySelector('input[name=role]:checked')||{}).value;if(p&&rr==='biz')setRole('bank');if(!p&&rr!=='biz')setRole('biz');}catch(e){}if(p)ev('partners');var el=(h&&h!=='partners'&&h!=='top')&&document.getElementById(h),de=document.documentElement;
+    // switching views must land instantly, not smooth-scroll from the old position (e.g. from the footer)
+    var I={top:0,left:0,behavior:'instant'};scrollTo(I);setTimeout(function(){if(el)el.scrollIntoView({behavior:'instant'});else scrollTo(I);},0);}}
 addEventListener('hashchange',route);route();
 // step timelines: phones fill a vertical line per step; desktops draw a stroke that wraps the top edge of each card
 (function(){var mq=matchMedia('(max-width:640px)'),still=matchMedia('(prefers-reduced-motion: reduce)'),rows=[].slice.call(document.querySelectorAll('.steps.four'));if(!rows.length)return;
@@ -2308,5 +2310,39 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 })();
 
 </script>
-
+<style id="v5">
+/* the city's story plays when the visitor actually reaches it, not on page load */
+.v4place:not(.v4go) .v2scene,.v4place:not(.v4go) .v2f,.v4place:not(.v4go) .v2pin,.v4place:not(.v4go) .v2ring{animation-play-state:paused!important}
+.v4place .v2pin:nth-of-type(2n){animation-delay:.25s}
+.v4place .v2-comp b{transition:color .4s}
+.v4place.v4go .v2-comp{animation:v2in .8s cubic-bezier(.23,1,.32,1) .9s both,v5flash 1.2s ease-out 1.5s 1}
+@keyframes v5flash{40%{box-shadow:0 0 0 6px rgba(217,115,108,.18),0 18px 40px -20px rgba(0,0,0,.6)}}
+.v4list li{opacity:1}
+.v4place:not(.v4go) .v4list li{opacity:0;transform:translateY(10px)}
+.v4place .v4list li{transition:opacity .45s cubic-bezier(.23,1,.32,1),transform .45s cubic-bezier(.23,1,.32,1)}
+.v4place .v4list li:nth-child(2){transition-delay:.08s}.v4place .v4list li:nth-child(3){transition-delay:.16s}
+/* audit: small text buttons get a full touch target */
+.path-reset,.foot-bottom a[href="#top"]{min-height:44px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion:reduce){.v4place:not(.v4go) .v4list li{opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+  var sec=document.getElementById('place');if(!sec)return;
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(el,to,dec,suffix){
+    if(!el)return;var t0=null,dur=1400,node=el.firstChild;
+    if(rm){return;}
+    function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3),v=to*e;
+      node.nodeValue=(dec?v.toFixed(1).replace('.',','):Math.round(v))+(suffix||'');if(k<1)requestAnimationFrame(f);}
+    node.nodeValue=dec?'0,0':'0';requestAnimationFrame(f);
+  }
+  function go(){
+    sec.classList.add('v4go');
+    var s=sec.querySelector('.v2-score .s');setTimeout(function(){count(s,78);},1300);
+  }
+  if(rm||!('IntersectionObserver' in window)){sec.classList.add('v4go');return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go();io.disconnect();}});},{threshold:.35});
+  io.observe(sec);
+})();
+</script>
 </body></html>
