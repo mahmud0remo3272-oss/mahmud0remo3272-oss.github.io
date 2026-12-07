@@ -636,6 +636,11 @@ table.mini tr.tot td{font-weight:800;color:var(--ok)}
 .doc-list li{display:flex;gap:8px;font-size:14px;color:var(--muted)}
 .doc-list li::before{content:"!";flex:0 0 18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--warn);background:var(--warn-bg)}
 .doc-list.ok li::before{content:"✓";color:var(--ok);background:var(--ok-bg)}
+.doc-loan{grid-column:1/-1;border-right:0!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 22px;align-items:start}
+.doc-loan>small,.doc-loan-v{grid-column:1/-1}.doc-loan .kpi span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}.doc-loan .kpi b{font-size:19px}
+.doc-loan-v{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.doc-loan-v p{flex:1 1 320px;font-size:14px;color:var(--muted);margin:0}
+.sm-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}.sm-cta .btn{min-height:44px}
+@media (max-width:640px){.doc-loan{grid-template-columns:1fr 1fr}.sm-cta .btn{width:100%;white-space:normal;text-align:center}}
 .doc-foot{padding:14px 26px;font-size:13px;color:var(--muted);background:var(--bg-2)}
 /* market */
 .mk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -1416,9 +1421,18 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
             <li data-i18n="d6c">Запас денег на 4 месяца аренды</li>
           </ul>
         </div>
+        <div class="doc-sec doc-loan">
+          <small data-i18n="d7">7. Кредит</small>
+          <div class="kpi"><span data-i18n="d7a">Кредит</span><b data-i18n="d7av">50 млн · 24 мес · 24%</b></div>
+          <div class="kpi"><span data-i18n="d7b">Платёж в месяц</span><b class="num" data-i18n="d7bv">≈ 2,64 млн</b></div>
+          <div class="kpi"><span data-i18n="d7c">Покрытие платежа прибылью</span><b class="num" data-i18n="d7cv">≈ 2,0×</b></div>
+          <div class="kpi"><span data-i18n="d7d">В плохом сценарии</span><b class="num" data-i18n="d7dv">≈ 1,2×</b></div>
+          <div class="doc-loan-v"><span class="verdict v-ok" data-i18n="d7v">Прибыли хватает на платёж</span><p data-i18n="d7p">Банки обычно хотят покрытие от 1,3×. В обычном сценарии запас двойной, в плохом — впритык, поэтому советуем запас денег на 4 месяца (п. 6). Остальные 30 млн — свои деньги.</p></div>
+        </div>
       </div>
       <footer class="doc-foot"><span data-i18n="d_foot">Расчёт по методике LaunchScore v1.0 · Отчёт можно передать банку и инвесторам с согласия клиента</span></footer>
     </article>
+    <div class="sm-cta rv"><a class="btn btn-brand" href="#pricing" data-i18n="sm_cta">Хочу такой отчёт</a><a class="btn btn-line" href="#check" data-i18n="sm_cta2">Сначала бесплатная проверка — 2 минуты</a></div>
   </div>
 </section>
 
@@ -1805,6 +1819,7 @@ d3:{uz:'3. Talab',en:'3. Demand'},d3a:{uz:'Nuqta yonidan oqim, kishi/soat',en:'P
 d4:{uz:'4. Moliya, oyiga',en:'4. Finances, per month'},d4a:{uz:'28,4 mln',en:'28.4M'},d4b:{uz:'Tannarx va ish haqi',en:'Cost of goods and wages'},d4bv:{uz:'− 17,1 mln',en:'− 17.1M'},d4c:{uz:'Ijara',en:'Rent'},d4cv:{uz:'− 6,0 mln',en:'− 6.0M'},
 d5:{uz:'5. Risklar',en:'5. Risks'},d5a:{uz:'Yozda talabalar kamayadi: tushum uchdan birga tushadi',en:'Fewer students in summer: revenue drops by a third'},d5b:{uz:'Raqobatchi oliygohga yaqinroq ochilishi mumkin',en:'A competitor may open closer to the university'},d5c:{uz:'Shartnoma uzaytirilganda ijara oshishi',en:'Rent increase when the lease is renewed'},
 d6:{uz:'6. Tavsiyalar',en:'6. Recommendations'},d6a:{uz:'Kamida 2 yillik qatʼiy narxli ijara shartnomasi',en:'A lease of at least 2 years at a fixed price'},d6b:{uz:'Yozda biznes uchun chop etish va yetkazib berishni qoʻshish',en:'Add business printing and delivery in summer'},d6c:{uz:'4 oylik ijara uchun pul zaxirasi',en:'A cash buffer for 4 months of rent'},
+d7:{uz:'7. Kredit',en:'7. Loan'},d7a:{uz:'Kredit',en:'Loan'},d7av:{uz:'50 mln · 24 oy · 24%',en:'50M · 24 mo · 24%'},d7b:{uz:'Oylik toʻlov',en:'Monthly payment'},d7bv:{uz:'≈ 2,64 mln',en:'≈ 2.64M'},d7c:{uz:'Foyda toʻlovni qoplashi',en:'Payment coverage by profit'},d7cv:{uz:'≈ 2,0×',en:'≈ 2.0×'},d7d:{uz:'Yomon stsenariyda',en:'Bad scenario'},d7dv:{uz:'≈ 1,2×',en:'≈ 1.2×'},d7v:{uz:'Foyda toʻlovga yetadi',en:'Profit covers the payment'},d7p:{uz:'Banklar odatda kamida 1,3× qoplashni soʻraydi. Oddiy stsenariyda zaxira ikki barobar, yomonida — chegarada, shuning uchun 4 oylik pul zaxirasini tavsiya qilamiz (6-band). Qolgan 30 mln — oʻz mablagʻingiz.',en:'Banks usually want coverage of 1.3× or more. In the normal case the buffer is double; in the bad case it is tight, so we recommend a 4-month cash buffer (see 6). The other 30M is your own money.'},sm_cta:{uz:'Shunday hisobot olish',en:'Get a report like this'},sm_cta2:{uz:'Avval bepul tekshiruv — 2 daqiqa',en:'Start with a free check — 2 minutes'},
 d_foot:{uz:'LaunchScore v1.0 metodikasi boʻyicha hisob · Mijoz roziligi bilan hisobotni bank va investorlarga berish mumkin',en:'Calculated with LaunchScore methodology v1.0 · Can be shared with banks and investors with the client’s consent'},
 mk_k:{uz:'Bozor',en:'Market'},mk_t:{uz:'Nega aynan hozir',en:'Why now'},
 mk1n:{uz:'86 000',en:'86,000'},mk1:{uz:'bir yilda yangi kichik biznes',en:'new small businesses a year'},mk1p:{uz:'Oʻzbekiston hududlarida, har biriga ochishdan oldin hisob kerak',en:'in Uzbekistan’s regions, each needing numbers before opening'},
